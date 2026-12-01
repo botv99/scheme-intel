@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-30T03:38:55.803223+00:00",
+  "generated_at": "2026-12-01T11:06:43.668986+00:00",
   "catalysts": [],
   "setups": [],
   "source_errors": [
     {
       "source": "Central Public Procurement Portal (tenders)",
-      "error": "Failed to access Central Public Procurement Portal (tenders): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+      "error": "Failed to access Central Public Procurement Portal (tenders): HTTPSConnectionPool(host='eprocure.gov.in', port=443): Max retries exceeded with url: /eprocure/app (Caused by Connect"
     },
     {
       "source": "ingestion::NSE block deals",
