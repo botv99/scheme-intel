@@ -1,7 +1,7 @@
 # Scheme-Intel Forward Performance & Validation Report
 
-**Generated At:** 2026-12-01T11:07:29.275436+00:00 UTC
-**Data Period:** 2026-12-02 → 2026-12-02
+**Generated At:** 2026-12-02T18:14:35.004509+00:00 UTC
+**Data Period:** 2026-12-03 → 2026-12-03
 **Data Sufficiency Status:** `INSUFFICIENT_SAMPLE` — *Insufficient sample (0 completed trades; minimum 30 required for statistical validity)*
 **Strategy Validation Status:** `INSUFFICIENT DATA`
 
@@ -10,8 +10,8 @@
 ## 1. Setup Lifecycle Sample
 - **Total Setups Recorded:** 7
 - **Qualified Setups:** 2
-- **Waiting Setups:** 2
-- **Rejected Setups (Hard Risk Veto / No Trade):** 3
+- **Waiting Setups:** 3
+- **Rejected Setups (Hard Risk Veto / No Trade):** 2
 - **Triggered Entries:** 0
 - **Untriggered Setups:** 7 *(never counted as losses)*
 - **Currently Active (Open) Trades:** 0
@@ -75,8 +75,8 @@
 ## 6. Breakdown by Archetype
 | Archetype | Setups | Trig | Comp | Win Rate | Avg P&L | Expectancy | PF | Avg MFE | Avg MAE | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Pullback | 3 | 0 | 0 | N/A | N/A | N/A | N/A | N/A | N/A | `INSUFFICIENT_SAMPLE` |
-| Unspecified | 4 | 0 | 0 | N/A | N/A | N/A | N/A | N/A | N/A | `INSUFFICIENT_SAMPLE` |
+| Pullback | 2 | 0 | 0 | N/A | N/A | N/A | N/A | N/A | N/A | `INSUFFICIENT_SAMPLE` |
+| Unspecified | 5 | 0 | 0 | N/A | N/A | N/A | N/A | N/A | N/A | `INSUFFICIENT_SAMPLE` |
 
 ---
 
@@ -108,7 +108,7 @@
 | 21–40 | 0 | 0 | 0 | N/A | N/A | N/A |
 | 41–60 | 0 | 0 | 0 | N/A | N/A | N/A |
 | 61–80 | 0 | 0 | 0 | N/A | N/A | N/A |
-| 81–100 | 3 | 0 | 0 | N/A | N/A | N/A |
+| 81–100 | 2 | 0 | 0 | N/A | N/A | N/A |
 
 ---
 
