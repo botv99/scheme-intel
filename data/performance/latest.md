@@ -1,7 +1,7 @@
 # Scheme-Intel Forward Performance & Validation Report
 
-**Generated At:** 2026-12-02T18:14:35.004509+00:00 UTC
-**Data Period:** 2026-12-03 → 2026-12-03
+**Generated At:** 2026-12-03T21:44:26.601421+00:00 UTC
+**Data Period:** 2026-12-04 → 2026-12-04
 **Data Sufficiency Status:** `INSUFFICIENT_SAMPLE` — *Insufficient sample (0 completed trades; minimum 30 required for statistical validity)*
 **Strategy Validation Status:** `INSUFFICIENT DATA`
 

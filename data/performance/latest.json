@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-02T18:14:35.004509+00:00",
+  "generated_at": "2026-12-03T21:44:26.601421+00:00",
   "data_period": {
-    "start_date": "2026-12-03",
-    "end_date": "2026-12-03"
+    "start_date": "2026-12-04",
+    "end_date": "2026-12-04"
   },
   "data_sufficiency": {
     "status": "INSUFFICIENT_SAMPLE",
@@ -342,7 +342,7 @@
   ],
   "daily_series": [
     {
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "setups_generated": 7,
       "qualified_setups": 2,
       "triggered": 0,

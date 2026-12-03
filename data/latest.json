@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T18:13:39.800907+00:00",
+  "generated_at": "2026-12-03T21:43:44.216785+00:00",
   "catalysts": [],
   "setups": [],
   "source_errors": [
@@ -8,8 +8,12 @@
       "error": "Failed to access Central Public Procurement Portal (tenders): HTTPSConnectionPool(host='eprocure.gov.in', port=443): Max retries exceeded with url: /eprocure/app (Caused by Connect"
     },
     {
+      "source": "NSE corporate filings",
+      "error": "Failed to access NSE corporate filings: 403 Client Error: Forbidden for url: https://www.nseindia.in/companies-listing/corporate-filings-announcements?tabIndex=equity"
+    },
+    {
       "source": "ingestion::NSE block deals",
-      "error": "Expecting value: line 2 column 1 (char 1)"
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/historical/block-deals"
     },
     {
       "source": "ingestion::BSE bulk deals",
@@ -17,7 +21,7 @@
     },
     {
       "source": "ingestion::NSE announcements (tenders/contracts)",
-      "error": "404 Client Error: Not Found for url: https://www.nseindia.in/not-found"
+      "error": "403 Client Error: Forbidden for url: https://www.nseindia.in/api/corporates-announcements?index=equities"
     },
     {
       "source": "ingestion::BSE announcements (tenders/contracts)",
