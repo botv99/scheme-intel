@@ -1,7 +1,7 @@
 {
-  "snapshot_id": "SNAP-20261203-214513",
+  "snapshot_id": "SNAP-20261204-111425",
   "schema_version": "1.0",
-  "generated_at": "2026-12-03T21:45:13.381176+00:00",
+  "generated_at": "2026-12-04T11:14:25.806273+00:00",
   "pipeline_run_id": null,
   "scheme_id": null,
   "scheme_ids": [
@@ -29,7 +29,7 @@
         "Ministry of New and Renewable Energy",
         "Ministry of Jal Shakti"
       ],
-      "last_update": "2026-12-03T21:45:13.381176+00:00",
+      "last_update": "2026-12-04T11:14:25.806273+00:00",
       "source_health": {
         "pib_mopng": "OK",
         "gobardhan_portal": "OK",
@@ -76,7 +76,7 @@
         "PIB National Energy & Infrastructure",
         "Prime Minister's Office Press Releases"
       ],
-      "last_update": "2026-12-03T21:45:13.381176+00:00",
+      "last_update": "2026-12-04T11:14:25.806273+00:00",
       "source_health": {
         "dgh_portal": "OK",
         "pib_mopng_samudra": "OK",
@@ -218,15 +218,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 254.88,
-      "change_pct": 3.16,
-      "volume": 3765009,
+      "price": 256.29,
+      "change_pct": 1.27,
+      "volume": 2102195,
       "volume_change_pct": null,
-      "avg_volume": 3124647,
+      "avg_volume": 3012119,
       "trend": "NEUTRAL",
       "support": 224.01,
-      "resistance": 270.0,
-      "rsi": 46.9,
+      "resistance": 262.97,
+      "rsi": 51.1,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -240,7 +240,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-03T21:45:13.381176+00:00"
+      "updated_at": "2026-12-04T11:14:25.806273+00:00"
     },
     "TRUALT.NS": {
       "symbol": "TRUALT.NS",
@@ -314,15 +314,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 318.35,
-      "change_pct": -2.75,
-      "volume": 98381,
+      "price": 306.85,
+      "change_pct": 1.56,
+      "volume": 181173,
       "volume_change_pct": null,
-      "avg_volume": 156526,
+      "avg_volume": 166136,
       "trend": "BEARISH",
-      "support": 314.0,
+      "support": 296.2,
       "resistance": 379.9,
-      "rsi": 33.1,
+      "rsi": 23.7,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -336,7 +336,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-03T21:45:13.381176+00:00"
+      "updated_at": "2026-12-04T11:14:25.806273+00:00"
     },
     "IONEXCHANG.NS": {
       "symbol": "IONEXCHANG.NS",
@@ -431,15 +431,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 267.4,
-      "change_pct": 1.0,
-      "volume": 398035,
+      "price": 259.55,
+      "change_pct": -1.76,
+      "volume": 362069,
       "volume_change_pct": null,
-      "avg_volume": 608710,
+      "avg_volume": 622127,
       "trend": "BEARISH",
       "support": 258.05,
-      "resistance": 345.5,
-      "rsi": 13.6,
+      "resistance": 335.0,
+      "rsi": 14.0,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -453,7 +453,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-03T21:45:13.381176+00:00"
+      "updated_at": "2026-12-04T11:14:25.806273+00:00"
     },
     "WABAG.NS": {
       "symbol": "WABAG.NS",
@@ -548,15 +548,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 1789.2,
-      "change_pct": -1.55,
-      "volume": 268834,
+      "price": 1842.4,
+      "change_pct": 2.37,
+      "volume": 667211,
       "volume_change_pct": null,
-      "avg_volume": 530919,
+      "avg_volume": 518886,
       "trend": "BEARISH",
       "support": 1760.1,
       "resistance": 2129.0,
-      "rsi": 10.7,
+      "rsi": 24.2,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -570,7 +570,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-03T21:45:13.381176+00:00"
+      "updated_at": "2026-12-04T11:14:25.806273+00:00"
     },
     "KIRLPNU.NS": {
       "symbol": "KIRLPNU.NS",
@@ -665,15 +665,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 638.35,
-      "change_pct": -0.16,
-      "volume": 88129,
+      "price": 655.3,
+      "change_pct": 3.03,
+      "volume": 157708,
       "volume_change_pct": null,
-      "avg_volume": 224344,
+      "avg_volume": 190170,
       "trend": "NEUTRAL",
-      "support": 542.5,
+      "support": 556.0,
       "resistance": 671.85,
-      "rsi": 49.7,
+      "rsi": 48.2,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -687,7 +687,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-03T21:45:13.381176+00:00"
+      "updated_at": "2026-12-04T11:14:25.806273+00:00"
     },
     "GAIL.NS": {
       "symbol": "GAIL.NS",
@@ -782,15 +782,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 189.44,
-      "change_pct": -0.78,
-      "volume": 12978819,
+      "price": 192.28,
+      "change_pct": 1.22,
+      "volume": 10557882,
       "volume_change_pct": null,
-      "avg_volume": 11557706,
+      "avg_volume": 11391642,
       "trend": "BULLISH",
-      "support": 177.0,
+      "support": 183.52,
       "resistance": 192.3,
-      "rsi": 49.2,
+      "rsi": 57.6,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -804,7 +804,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-03T21:45:13.381176+00:00"
+      "updated_at": "2026-12-04T11:14:25.806273+00:00"
     },
     "IOC.NS": {
       "symbol": "IOC.NS",
@@ -899,15 +899,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 141.14,
-      "change_pct": -1.71,
-      "volume": 14817990,
+      "price": 144.31,
+      "change_pct": 1.66,
+      "volume": 10077387,
       "volume_change_pct": null,
-      "avg_volume": 14487718,
+      "avg_volume": 13577974,
       "trend": "NEUTRAL",
-      "support": 135.95,
+      "support": 140.51,
       "resistance": 151.84,
-      "rsi": 38.2,
+      "rsi": 50.5,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -921,7 +921,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-03T21:45:13.381176+00:00"
+      "updated_at": "2026-12-04T11:14:25.806273+00:00"
     },
     "ONGC.NS": {
       "symbol": "ONGC.NS",
@@ -945,15 +945,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 221.0,
-      "change_pct": -0.98,
-      "volume": 11318687,
+      "price": 222.13,
+      "change_pct": -0.59,
+      "volume": 6512522,
       "volume_change_pct": null,
-      "avg_volume": 14633544,
+      "avg_volume": 14315378,
       "trend": "NEUTRAL",
       "support": 217.62,
       "resistance": 228.71,
-      "rsi": 34.2,
+      "rsi": 42.6,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -967,7 +967,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-03T21:45:13.381176+00:00"
+      "updated_at": "2026-12-04T11:14:25.806273+00:00"
     },
     "OIL.NS": {
       "symbol": "OIL.NS",
@@ -991,15 +991,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 436.9,
-      "change_pct": -1.06,
-      "volume": 738775,
+      "price": 425.7,
+      "change_pct": -2.74,
+      "volume": 1072639,
       "volume_change_pct": null,
-      "avg_volume": 2569170,
-      "trend": "NEUTRAL",
+      "avg_volume": 2454995,
+      "trend": "BEARISH",
       "support": 419.05,
-      "resistance": 452.65,
-      "rsi": 48.7,
+      "resistance": 449.1,
+      "rsi": 44.1,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -1013,7 +1013,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-03T21:45:13.381176+00:00"
+      "updated_at": "2026-12-04T11:14:25.806273+00:00"
     },
     "RELIANCE.NS": {
       "symbol": "RELIANCE.NS",
@@ -1037,15 +1037,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 1349.1,
-      "change_pct": -1.46,
-      "volume": 16139138,
+      "price": 1341.6,
+      "change_pct": 0.44,
+      "volume": 16640485,
       "volume_change_pct": null,
-      "avg_volume": 21339568,
+      "avg_volume": 16916403,
       "trend": "NEUTRAL",
-      "support": 1282.0,
+      "support": 1295.0,
       "resistance": 1401.7,
-      "rsi": 54.0,
+      "rsi": 50.5,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -1059,7 +1059,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-03T21:45:13.381176+00:00"
+      "updated_at": "2026-12-04T11:14:25.806273+00:00"
     },
     "VEDL.NS": {
       "symbol": "VEDL.NS",
@@ -1083,15 +1083,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 238.9,
-      "change_pct": -1.9,
-      "volume": 14242055,
+      "price": 237.9,
+      "change_pct": -0.56,
+      "volume": 5901728,
       "volume_change_pct": null,
-      "avg_volume": 11149111,
+      "avg_volume": 10861792,
       "trend": "NEUTRAL",
       "support": 230.8,
       "resistance": 265.0,
-      "rsi": 27.2,
+      "rsi": 29.2,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -1105,7 +1105,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-03T21:45:13.381176+00:00"
+      "updated_at": "2026-12-04T11:14:25.806273+00:00"
     }
   },
   "qualified_setups": [],
@@ -1134,17 +1134,17 @@
     "reason": null
   },
   "indian_sentiment": {
-    "classification": "BEARISH",
-    "score": -22.3,
+    "classification": "NEUTRAL",
+    "score": 9.5,
     "confidence": "LOW",
     "nifty_direction": "UNAVAILABLE",
     "sensex_direction": null,
     "breadth": {
-      "advances": 2,
-      "declines": 9,
+      "advances": 7,
+      "declines": 4,
       "unchanged": 0,
-      "advance_decline_ratio": 0.22,
-      "positive_breadth_pct": 18.2
+      "advance_decline_ratio": 1.75,
+      "positive_breadth_pct": 63.6
     },
     "sector_rotation": [
       "Bio-Energy and Capital Goods domestic capex cycle active",
@@ -1162,7 +1162,7 @@
       "Water Infrastructure",
       "Capital Goods"
     ],
-    "timestamp": "2026-12-03T21:45:15.464401+00:00",
+    "timestamp": "2026-12-04T11:14:27.533235+00:00",
     "evidence": [],
     "methodology": "Deterministic composite: Nifty trend/return weight (40%) + Watchlist breadth (35%) + News/Policy sentiment balance (25%)."
   },
@@ -1187,14 +1187,14 @@
     "evidence": [
       "Baseline macro indicators within historical variance"
     ],
-    "timestamp": "2026-12-03T21:45:15.464434+00:00",
+    "timestamp": "2026-12-04T11:14:27.533271+00:00",
     "methodology": "Deterministic evaluation of reported international indices, commodities, and risk proxies. Missing indicators are explicitly marked None without synthetic fabrication."
   },
   "scheme_impacts": {
     "gobardhan": {
       "scheme_id": "gobardhan",
       "scheme_name": "GOBARdhan (Galvanizing Organic Bio-Agro Resources Dhan)",
-      "indian_sentiment": "BEARISH",
+      "indian_sentiment": "NEUTRAL",
       "global_sentiment": "NEUTRAL",
       "affected_sectors": [
         "Bio-Energy",
@@ -1221,25 +1221,26 @@
         "Core policy mandates remain statutorily locked."
       ],
       "negative_factors": [
-        "Broader domestic market volatility may induce temporary execution delays in private capex."
+        "Execution bottlenecks at state-level permitting remain constant."
       ],
       "neutral_uncertain_factors": [
+        "Domestic sentiment is range-bound; commercial execution remains volume-driven.",
         "Global commodity price range maintains steady feedstock parity without acute inflation."
       ],
-      "estimated_directional_impact": "NEGATIVE",
+      "estimated_directional_impact": "NEUTRAL",
       "confidence": "MEDIUM",
       "supporting_evidence": [
-        "Indian Sentiment: BEARISH (Score: -22.3)",
+        "Indian Sentiment: NEUTRAL (Score: +9.5)",
         "Global Sentiment: NEUTRAL (Score: +0.0)",
         "Active Policy Sectors: Bio-Energy, Engineering, Bio-Energy"
       ],
-      "timestamp": "2026-12-03T21:45:15.464461+00:00",
+      "timestamp": "2026-12-04T11:14:27.533302+00:00",
       "disclaimer": "Analytical interpretation of macro conditions and scheme policy channels. Not an investment recommendation or trade instruction."
     },
     "samudra_manthan": {
       "scheme_id": "samudra_manthan",
       "scheme_name": "Samudra Manthan (National Offshore Exploration Scheme)",
-      "indian_sentiment": "BEARISH",
+      "indian_sentiment": "NEUTRAL",
       "global_sentiment": "NEUTRAL",
       "affected_sectors": [
         "Upstream Oil & Gas",
@@ -1265,19 +1266,20 @@
         "Core policy mandates remain statutorily locked."
       ],
       "negative_factors": [
-        "Domestic market uncertainty may constrain debt syndication for high-risk frontier wells."
+        "Execution bottlenecks at state-level permitting remain constant."
       ],
       "neutral_uncertain_factors": [
+        "Domestic sentiment steady; drilling schedules governed by seasonal monsoon windows.",
         "Global offshore service costs and rig dayrates remain stable across Indian basins."
       ],
-      "estimated_directional_impact": "NEGATIVE",
+      "estimated_directional_impact": "NEUTRAL",
       "confidence": "MEDIUM",
       "supporting_evidence": [
-        "Indian Sentiment: BEARISH (Score: -22.3)",
+        "Indian Sentiment: NEUTRAL (Score: +9.5)",
         "Global Sentiment: NEUTRAL (Score: +0.0)",
         "Active Policy Sectors: Upstream Oil & Gas, Offshore Exploration, Deepwater Drilling"
       ],
-      "timestamp": "2026-12-03T21:45:15.464493+00:00",
+      "timestamp": "2026-12-04T11:14:27.533337+00:00",
       "disclaimer": "Analytical interpretation of macro conditions and scheme policy channels. Not an investment recommendation or trade instruction."
     }
   },
@@ -1287,326 +1289,326 @@
       "short_symbol": "PRAJIND",
       "name": "Praj Industries",
       "scheme_relationship": "HIGH",
-      "indian_market_impact": "NEGATIVE",
+      "indian_market_impact": "NEUTRAL",
       "global_market_impact": "NEUTRAL",
-      "sector_impact": "NEUTRAL",
-      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by NEUTRAL sector trend.",
       "positive_drivers": [
         "Structural multi-year government policy alignment."
       ],
       "negative_drivers": [
-        "Broad market selling pressure may suppress breakout follow-through."
+        "Potential project execution delays."
       ],
       "risks": [
         "Working capital cycle length."
       ],
       "uncertainty": "Offtake volume realization timelines.",
-      "estimated_impact": "Moderate headwind (Market volatility overhang)",
+      "estimated_impact": "Neutral / Wait condition prevailing",
       "confidence": "MEDIUM",
       "evidence": [
-        "Indian Market: BEARISH",
+        "Indian Market: NEUTRAL",
         "Global Sentiment: NEUTRAL",
         "Trend: NEUTRAL"
       ],
-      "timestamp": "2026-12-03T21:45:15.464508+00:00"
+      "timestamp": "2026-12-04T11:14:27.533374+00:00"
     },
     "TRUALT.NS": {
       "stock": "TRUALT.NS",
       "short_symbol": "TRUALT",
       "name": "TruAlt Bioenergy",
       "scheme_relationship": "HIGH",
-      "indian_market_impact": "NEGATIVE",
+      "indian_market_impact": "NEUTRAL",
       "global_market_impact": "NEUTRAL",
-      "sector_impact": "NEUTRAL",
-      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by NEUTRAL sector trend.",
       "positive_drivers": [
         "Structural multi-year government policy alignment."
       ],
       "negative_drivers": [
-        "Broad market selling pressure may suppress breakout follow-through."
+        "Potential project execution delays."
       ],
       "risks": [
         "Overhead technical supply / resistance requires volume confirmation."
       ],
       "uncertainty": "Offtake volume realization timelines.",
-      "estimated_impact": "Moderate headwind (Market volatility overhang)",
+      "estimated_impact": "Neutral / Wait condition prevailing",
       "confidence": "MEDIUM",
       "evidence": [
-        "Indian Market: BEARISH",
+        "Indian Market: NEUTRAL",
         "Global Sentiment: NEUTRAL",
         "Trend: BEARISH"
       ],
-      "timestamp": "2026-12-03T21:45:15.464528+00:00"
+      "timestamp": "2026-12-04T11:14:27.533400+00:00"
     },
     "IONEXCHANG.NS": {
       "stock": "IONEXCHANG.NS",
       "short_symbol": "IONEXCHANG",
       "name": "Ion Exchange",
       "scheme_relationship": "HIGH",
-      "indian_market_impact": "NEGATIVE",
+      "indian_market_impact": "NEUTRAL",
       "global_market_impact": "NEUTRAL",
-      "sector_impact": "NEUTRAL",
-      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by NEUTRAL sector trend.",
       "positive_drivers": [
         "Structural multi-year government policy alignment."
       ],
       "negative_drivers": [
-        "Broad market selling pressure may suppress breakout follow-through."
+        "Potential project execution delays."
       ],
       "risks": [
         "Overhead technical supply / resistance requires volume confirmation."
       ],
       "uncertainty": "Offtake volume realization timelines.",
-      "estimated_impact": "Moderate headwind (Market volatility overhang)",
+      "estimated_impact": "Neutral / Wait condition prevailing",
       "confidence": "MEDIUM",
       "evidence": [
-        "Indian Market: BEARISH",
+        "Indian Market: NEUTRAL",
         "Global Sentiment: NEUTRAL",
         "Trend: BEARISH"
       ],
-      "timestamp": "2026-12-03T21:45:15.464538+00:00"
+      "timestamp": "2026-12-04T11:14:27.533409+00:00"
     },
     "WABAG.NS": {
       "stock": "WABAG.NS",
       "short_symbol": "WABAG",
       "name": "VA Tech Wabag",
       "scheme_relationship": "HIGH",
-      "indian_market_impact": "NEGATIVE",
+      "indian_market_impact": "NEUTRAL",
       "global_market_impact": "NEUTRAL",
-      "sector_impact": "NEUTRAL",
-      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by NEUTRAL sector trend.",
       "positive_drivers": [
         "Structural multi-year government policy alignment."
       ],
       "negative_drivers": [
-        "Broad market selling pressure may suppress breakout follow-through."
+        "Potential project execution delays."
       ],
       "risks": [
         "Overhead technical supply / resistance requires volume confirmation."
       ],
       "uncertainty": "Offtake volume realization timelines.",
-      "estimated_impact": "Moderate headwind (Market volatility overhang)",
+      "estimated_impact": "Neutral / Wait condition prevailing",
       "confidence": "MEDIUM",
       "evidence": [
-        "Indian Market: BEARISH",
+        "Indian Market: NEUTRAL",
         "Global Sentiment: NEUTRAL",
         "Trend: BEARISH"
       ],
-      "timestamp": "2026-12-03T21:45:15.464545+00:00"
+      "timestamp": "2026-12-04T11:14:27.533417+00:00"
     },
     "KIRLPNU.NS": {
       "stock": "KIRLPNU.NS",
       "short_symbol": "KIRLPNU",
       "name": "Kirloskar Pneumatic",
       "scheme_relationship": "HIGH",
-      "indian_market_impact": "NEGATIVE",
+      "indian_market_impact": "NEUTRAL",
       "global_market_impact": "NEUTRAL",
-      "sector_impact": "NEUTRAL",
-      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by NEUTRAL sector trend.",
       "positive_drivers": [
         "Structural multi-year government policy alignment."
       ],
       "negative_drivers": [
-        "Broad market selling pressure may suppress breakout follow-through."
+        "Potential project execution delays."
       ],
       "risks": [
         "Working capital cycle length."
       ],
       "uncertainty": "Offtake volume realization timelines.",
-      "estimated_impact": "Moderate headwind (Market volatility overhang)",
+      "estimated_impact": "Neutral / Wait condition prevailing",
       "confidence": "MEDIUM",
       "evidence": [
-        "Indian Market: BEARISH",
+        "Indian Market: NEUTRAL",
         "Global Sentiment: NEUTRAL",
         "Trend: NEUTRAL"
       ],
-      "timestamp": "2026-12-03T21:45:15.464551+00:00"
+      "timestamp": "2026-12-04T11:14:27.533424+00:00"
     },
     "GAIL.NS": {
       "stock": "GAIL.NS",
       "short_symbol": "GAIL",
       "name": "GAIL (India)",
       "scheme_relationship": "HIGH",
-      "indian_market_impact": "NEGATIVE",
+      "indian_market_impact": "NEUTRAL",
       "global_market_impact": "NEUTRAL",
-      "sector_impact": "NEUTRAL",
-      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by NEUTRAL sector trend.",
       "positive_drivers": [
         "Structural multi-year government policy alignment."
       ],
       "negative_drivers": [
-        "Broad market selling pressure may suppress breakout follow-through."
+        "Potential project execution delays."
       ],
       "risks": [
         "Working capital cycle length."
       ],
       "uncertainty": "Offtake volume realization timelines.",
-      "estimated_impact": "Moderate headwind (Market volatility overhang)",
+      "estimated_impact": "Neutral / Wait condition prevailing",
       "confidence": "MEDIUM",
       "evidence": [
-        "Indian Market: BEARISH",
+        "Indian Market: NEUTRAL",
         "Global Sentiment: NEUTRAL",
         "Trend: BULLISH"
       ],
-      "timestamp": "2026-12-03T21:45:15.464559+00:00"
+      "timestamp": "2026-12-04T11:14:27.533431+00:00"
     },
     "IOC.NS": {
       "stock": "IOC.NS",
       "short_symbol": "IOC",
       "name": "Indian Oil Corporation",
       "scheme_relationship": "HIGH",
-      "indian_market_impact": "NEGATIVE",
+      "indian_market_impact": "NEUTRAL",
       "global_market_impact": "NEUTRAL",
-      "sector_impact": "NEUTRAL",
-      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by NEUTRAL sector trend.",
       "positive_drivers": [
         "Structural multi-year government policy alignment."
       ],
       "negative_drivers": [
-        "Broad market selling pressure may suppress breakout follow-through."
+        "Potential project execution delays."
       ],
       "risks": [
         "Working capital cycle length."
       ],
       "uncertainty": "Offtake volume realization timelines.",
-      "estimated_impact": "Moderate headwind (Market volatility overhang)",
+      "estimated_impact": "Neutral / Wait condition prevailing",
       "confidence": "MEDIUM",
       "evidence": [
-        "Indian Market: BEARISH",
+        "Indian Market: NEUTRAL",
         "Global Sentiment: NEUTRAL",
         "Trend: NEUTRAL"
       ],
-      "timestamp": "2026-12-03T21:45:15.464564+00:00"
+      "timestamp": "2026-12-04T11:14:27.533437+00:00"
     },
     "ONGC.NS": {
       "stock": "ONGC.NS",
       "short_symbol": "ONGC",
       "name": "Oil and Natural Gas Corporation",
       "scheme_relationship": "HIGH",
-      "indian_market_impact": "NEGATIVE",
+      "indian_market_impact": "NEUTRAL",
       "global_market_impact": "NEUTRAL",
-      "sector_impact": "NEUTRAL",
-      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by NEUTRAL sector trend.",
       "positive_drivers": [
         "Structural multi-year government policy alignment."
       ],
       "negative_drivers": [
-        "Broad market selling pressure may suppress breakout follow-through."
+        "Potential project execution delays."
       ],
       "risks": [
         "Working capital cycle length."
       ],
       "uncertainty": "Offtake volume realization timelines.",
-      "estimated_impact": "Moderate headwind (Market volatility overhang)",
+      "estimated_impact": "Neutral / Wait condition prevailing",
       "confidence": "MEDIUM",
       "evidence": [
-        "Indian Market: BEARISH",
+        "Indian Market: NEUTRAL",
         "Global Sentiment: NEUTRAL",
         "Trend: NEUTRAL"
       ],
-      "timestamp": "2026-12-03T21:45:15.464571+00:00"
+      "timestamp": "2026-12-04T11:14:27.533443+00:00"
     },
     "OIL.NS": {
       "stock": "OIL.NS",
       "short_symbol": "OIL",
       "name": "Oil India Limited",
       "scheme_relationship": "HIGH",
-      "indian_market_impact": "NEGATIVE",
+      "indian_market_impact": "NEUTRAL",
       "global_market_impact": "NEUTRAL",
-      "sector_impact": "NEUTRAL",
-      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by NEUTRAL sector trend.",
       "positive_drivers": [
         "Structural multi-year government policy alignment."
       ],
       "negative_drivers": [
-        "Broad market selling pressure may suppress breakout follow-through."
+        "Potential project execution delays."
       ],
       "risks": [
-        "Working capital cycle length."
+        "Overhead technical supply / resistance requires volume confirmation."
       ],
       "uncertainty": "Offtake volume realization timelines.",
-      "estimated_impact": "Moderate headwind (Market volatility overhang)",
+      "estimated_impact": "Neutral / Wait condition prevailing",
       "confidence": "MEDIUM",
       "evidence": [
-        "Indian Market: BEARISH",
+        "Indian Market: NEUTRAL",
         "Global Sentiment: NEUTRAL",
-        "Trend: NEUTRAL"
+        "Trend: BEARISH"
       ],
-      "timestamp": "2026-12-03T21:45:15.464576+00:00"
+      "timestamp": "2026-12-04T11:14:27.533449+00:00"
     },
     "RELIANCE.NS": {
       "stock": "RELIANCE.NS",
       "short_symbol": "RELIANCE",
       "name": "Reliance Industries",
       "scheme_relationship": "HIGH",
-      "indian_market_impact": "NEGATIVE",
+      "indian_market_impact": "NEUTRAL",
       "global_market_impact": "NEUTRAL",
-      "sector_impact": "NEUTRAL",
-      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by NEUTRAL sector trend.",
       "positive_drivers": [
         "Structural multi-year government policy alignment."
       ],
       "negative_drivers": [
-        "Broad market selling pressure may suppress breakout follow-through."
+        "Potential project execution delays."
       ],
       "risks": [
         "Working capital cycle length."
       ],
       "uncertainty": "Offtake volume realization timelines.",
-      "estimated_impact": "Moderate headwind (Market volatility overhang)",
+      "estimated_impact": "Neutral / Wait condition prevailing",
       "confidence": "MEDIUM",
       "evidence": [
-        "Indian Market: BEARISH",
+        "Indian Market: NEUTRAL",
         "Global Sentiment: NEUTRAL",
         "Trend: NEUTRAL"
       ],
-      "timestamp": "2026-12-03T21:45:15.464582+00:00"
+      "timestamp": "2026-12-04T11:14:27.533456+00:00"
     },
     "VEDL.NS": {
       "stock": "VEDL.NS",
       "short_symbol": "VEDL",
       "name": "Vedanta Limited",
       "scheme_relationship": "HIGH",
-      "indian_market_impact": "NEGATIVE",
+      "indian_market_impact": "NEUTRAL",
       "global_market_impact": "NEUTRAL",
-      "sector_impact": "NEUTRAL",
-      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by NEUTRAL sector trend.",
       "positive_drivers": [
         "Structural multi-year government policy alignment."
       ],
       "negative_drivers": [
-        "Broad market selling pressure may suppress breakout follow-through."
+        "Potential project execution delays."
       ],
       "risks": [
         "Working capital cycle length."
       ],
       "uncertainty": "Offtake volume realization timelines.",
-      "estimated_impact": "Moderate headwind (Market volatility overhang)",
+      "estimated_impact": "Neutral / Wait condition prevailing",
       "confidence": "MEDIUM",
       "evidence": [
-        "Indian Market: BEARISH",
+        "Indian Market: NEUTRAL",
         "Global Sentiment: NEUTRAL",
         "Trend: NEUTRAL"
       ],
-      "timestamp": "2026-12-03T21:45:15.464587+00:00"
+      "timestamp": "2026-12-04T11:14:27.533461+00:00"
     }
   },
   "market_and_global_sentiment": {
     "section_title": "MARKET & GLOBAL SENTIMENT",
     "indian_market": {
-      "classification": "BEARISH",
-      "score": -22.3,
+      "classification": "NEUTRAL",
+      "score": 9.5,
       "confidence": "LOW",
       "key_drivers": [
         "UNAVAILABLE"
       ],
       "evidence": [],
       "breadth": {
-        "advances": 2,
-        "declines": 9,
+        "advances": 7,
+        "declines": 4,
         "unchanged": 0,
-        "advance_decline_ratio": 0.22,
-        "positive_breadth_pct": 18.2
+        "advance_decline_ratio": 1.75,
+        "positive_breadth_pct": 63.6
       },
       "sector_rotation": [
         "Bio-Energy and Capital Goods domestic capex cycle active",
@@ -1628,28 +1630,30 @@
     "scheme_impact": {
       "gobardhan": {
         "scheme_name": "GOBARdhan (Galvanizing Organic Bio-Agro Resources Dhan)",
-        "scheme_level_implications": "NEGATIVE",
+        "scheme_level_implications": "NEUTRAL",
         "positive_factors": [
           "Core policy mandates remain statutorily locked."
         ],
         "negative_factors": [
-          "Broader domestic market volatility may induce temporary execution delays in private capex."
+          "Execution bottlenecks at state-level permitting remain constant."
         ],
         "uncertainties": [
+          "Domestic sentiment is range-bound; commercial execution remains volume-driven.",
           "Global commodity price range maintains steady feedstock parity without acute inflation."
         ],
         "confidence": "MEDIUM"
       },
       "samudra_manthan": {
         "scheme_name": "Samudra Manthan (National Offshore Exploration Scheme)",
-        "scheme_level_implications": "NEGATIVE",
+        "scheme_level_implications": "NEUTRAL",
         "positive_factors": [
           "Core policy mandates remain statutorily locked."
         ],
         "negative_factors": [
-          "Domestic market uncertainty may constrain debt syndication for high-risk frontier wells."
+          "Execution bottlenecks at state-level permitting remain constant."
         ],
         "uncertainties": [
+          "Domestic sentiment steady; drilling schedules governed by seasonal monsoon windows.",
           "Global offshore service costs and rig dayrates remain stable across Indian basins."
         ],
         "confidence": "MEDIUM"
@@ -1658,102 +1662,102 @@
     "watchlist_impact": {
       "PRAJIND.NS": {
         "relevant_stock": "PRAJIND.NS",
-        "sector_effect": "NEUTRAL",
+        "sector_effect": "POSITIVE",
         "scheme_effect": "HIGH",
         "global_effect": "NEUTRAL",
-        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by NEUTRAL sector trend.",
         "confidence": "MEDIUM",
-        "estimated_impact": "Moderate headwind (Market volatility overhang)"
+        "estimated_impact": "Neutral / Wait condition prevailing"
       },
       "TRUALT.NS": {
         "relevant_stock": "TRUALT.NS",
-        "sector_effect": "NEUTRAL",
+        "sector_effect": "POSITIVE",
         "scheme_effect": "HIGH",
         "global_effect": "NEUTRAL",
-        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by NEUTRAL sector trend.",
         "confidence": "MEDIUM",
-        "estimated_impact": "Moderate headwind (Market volatility overhang)"
+        "estimated_impact": "Neutral / Wait condition prevailing"
       },
       "IONEXCHANG.NS": {
         "relevant_stock": "IONEXCHANG.NS",
-        "sector_effect": "NEUTRAL",
+        "sector_effect": "POSITIVE",
         "scheme_effect": "HIGH",
         "global_effect": "NEUTRAL",
-        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by NEUTRAL sector trend.",
         "confidence": "MEDIUM",
-        "estimated_impact": "Moderate headwind (Market volatility overhang)"
+        "estimated_impact": "Neutral / Wait condition prevailing"
       },
       "WABAG.NS": {
         "relevant_stock": "WABAG.NS",
-        "sector_effect": "NEUTRAL",
+        "sector_effect": "POSITIVE",
         "scheme_effect": "HIGH",
         "global_effect": "NEUTRAL",
-        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by NEUTRAL sector trend.",
         "confidence": "MEDIUM",
-        "estimated_impact": "Moderate headwind (Market volatility overhang)"
+        "estimated_impact": "Neutral / Wait condition prevailing"
       },
       "KIRLPNU.NS": {
         "relevant_stock": "KIRLPNU.NS",
-        "sector_effect": "NEUTRAL",
+        "sector_effect": "POSITIVE",
         "scheme_effect": "HIGH",
         "global_effect": "NEUTRAL",
-        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by NEUTRAL sector trend.",
         "confidence": "MEDIUM",
-        "estimated_impact": "Moderate headwind (Market volatility overhang)"
+        "estimated_impact": "Neutral / Wait condition prevailing"
       },
       "GAIL.NS": {
         "relevant_stock": "GAIL.NS",
-        "sector_effect": "NEUTRAL",
+        "sector_effect": "POSITIVE",
         "scheme_effect": "HIGH",
         "global_effect": "NEUTRAL",
-        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by NEUTRAL sector trend.",
         "confidence": "MEDIUM",
-        "estimated_impact": "Moderate headwind (Market volatility overhang)"
+        "estimated_impact": "Neutral / Wait condition prevailing"
       },
       "IOC.NS": {
         "relevant_stock": "IOC.NS",
-        "sector_effect": "NEUTRAL",
+        "sector_effect": "POSITIVE",
         "scheme_effect": "HIGH",
         "global_effect": "NEUTRAL",
-        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by NEUTRAL sector trend.",
         "confidence": "MEDIUM",
-        "estimated_impact": "Moderate headwind (Market volatility overhang)"
+        "estimated_impact": "Neutral / Wait condition prevailing"
       },
       "ONGC.NS": {
         "relevant_stock": "ONGC.NS",
-        "sector_effect": "NEUTRAL",
+        "sector_effect": "POSITIVE",
         "scheme_effect": "HIGH",
         "global_effect": "NEUTRAL",
-        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by NEUTRAL sector trend.",
         "confidence": "MEDIUM",
-        "estimated_impact": "Moderate headwind (Market volatility overhang)"
+        "estimated_impact": "Neutral / Wait condition prevailing"
       },
       "OIL.NS": {
         "relevant_stock": "OIL.NS",
-        "sector_effect": "NEUTRAL",
+        "sector_effect": "POSITIVE",
         "scheme_effect": "HIGH",
         "global_effect": "NEUTRAL",
-        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by NEUTRAL sector trend.",
         "confidence": "MEDIUM",
-        "estimated_impact": "Moderate headwind (Market volatility overhang)"
+        "estimated_impact": "Neutral / Wait condition prevailing"
       },
       "RELIANCE.NS": {
         "relevant_stock": "RELIANCE.NS",
-        "sector_effect": "NEUTRAL",
+        "sector_effect": "POSITIVE",
         "scheme_effect": "HIGH",
         "global_effect": "NEUTRAL",
-        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by NEUTRAL sector trend.",
         "confidence": "MEDIUM",
-        "estimated_impact": "Moderate headwind (Market volatility overhang)"
+        "estimated_impact": "Neutral / Wait condition prevailing"
       },
       "VEDL.NS": {
         "relevant_stock": "VEDL.NS",
-        "sector_effect": "NEUTRAL",
+        "sector_effect": "POSITIVE",
         "scheme_effect": "HIGH",
         "global_effect": "NEUTRAL",
-        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by NEUTRAL sector trend.",
         "confidence": "MEDIUM",
-        "estimated_impact": "Moderate headwind (Market volatility overhang)"
+        "estimated_impact": "Neutral / Wait condition prevailing"
       }
     }
   },
