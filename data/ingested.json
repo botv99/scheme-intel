@@ -1,33 +1,25 @@
 {
-  "generated_at": "2026-12-03T21:41:39.734838+00:00",
+  "generated_at": "2026-12-04T11:10:10.034511+00:00",
   "prices": [
     {
       "company": "TruAlt Bioenergy",
       "symbol": "TRUALT.NS",
       "screener_id": "TRUALT",
-      "date": "2026-12-03",
-      "open": NaN,
-      "close": 302.15,
-      "high": NaN,
-      "low": NaN,
-      "volume": 473634,
-      "change_pct": -5.09,
-      "rsi14": 28.1,
-      "market_cap": "\u20b9 2,591 Cr.",
+      "date": "2026-12-04",
+      "open": 305.15,
+      "close": 306.85,
+      "high": 312.3,
+      "low": 302.0,
+      "volume": 189716,
+      "change_pct": 1.96,
+      "rsi14": 31.3,
+      "market_cap": "\u20b9 2,630 Cr.",
       "high_52w": 542.0,
       "low_52w": 296.0,
       "price_source": "screener.in",
-      "dma200": 422.45,
+      "dma200": 421.3,
       "error": null,
       "history": [
-        {
-          "date": "2026-06-03",
-          "open": 510.0,
-          "high": 513.0,
-          "low": 484.1,
-          "close": 505.7,
-          "volume": 1095585
-        },
         {
           "date": "2026-06-04",
           "open": 509.2,
@@ -1022,11 +1014,19 @@
         },
         {
           "date": "2026-12-03",
-          "open": NaN,
-          "high": NaN,
-          "low": NaN,
-          "close": NaN,
-          "volume": 442521
+          "open": 322.2,
+          "high": 322.2,
+          "low": 296.2,
+          "close": 302.15,
+          "volume": 442552
+        },
+        {
+          "date": "2026-12-04",
+          "open": 305.15,
+          "high": 312.3,
+          "low": 302.0,
+          "close": 306.85,
+          "volume": 181173
         }
       ]
     },
@@ -1034,29 +1034,21 @@
       "company": "VA Tech Wabag",
       "symbol": "WABAG.NS",
       "screener_id": "WABAG",
-      "date": "2026-12-03",
-      "open": NaN,
-      "close": 1799.8,
-      "high": NaN,
-      "low": NaN,
-      "volume": 126569,
-      "change_pct": 0.59,
-      "rsi14": 40.7,
-      "market_cap": "\u20b9 11,255 Cr.",
+      "date": "2026-12-04",
+      "open": 1809.0,
+      "close": 1842.4,
+      "high": 1848.0,
+      "low": 1778.0,
+      "volume": 690589,
+      "change_pct": 2.03,
+      "rsi14": 46.7,
+      "market_cap": "\u20b9 11,485 Cr.",
       "high_52w": 2320.0,
       "low_52w": 1033.0,
       "price_source": "screener.in",
-      "dma200": 1781.2,
+      "dma200": 1781.8,
       "error": null,
       "history": [
-        {
-          "date": "2026-06-03",
-          "open": 1547.82,
-          "high": 1557.1,
-          "low": 1538.45,
-          "close": 1554.11,
-          "volume": 230885
-        },
         {
           "date": "2026-06-04",
           "open": 1554.21,
@@ -2051,11 +2043,19 @@
         },
         {
           "date": "2026-12-03",
-          "open": NaN,
-          "high": NaN,
-          "low": NaN,
-          "close": NaN,
-          "volume": 117876
+          "open": 1794.5,
+          "high": 1813.9,
+          "low": 1794.5,
+          "close": 1799.8,
+          "volume": 117886
+        },
+        {
+          "date": "2026-12-04",
+          "open": 1809.0,
+          "high": 1848.0,
+          "low": 1778.0,
+          "close": 1842.4,
+          "volume": 667211
         }
       ]
     },
@@ -2063,29 +2063,21 @@
       "company": "Praj Industries",
       "symbol": "PRAJIND.NS",
       "screener_id": "PRAJIND",
-      "date": "2026-12-03",
-      "open": NaN,
-      "close": 253.07,
-      "high": NaN,
-      "low": NaN,
-      "volume": 1302733,
-      "change_pct": -0.71,
-      "rsi14": 50.3,
-      "market_cap": "\u20b9 4,652 Cr.",
+      "date": "2026-12-04",
+      "open": 252.6,
+      "close": 256.29,
+      "high": 260.0,
+      "low": 250.58,
+      "volume": 2339794,
+      "change_pct": 1.33,
+      "rsi14": 52.2,
+      "market_cap": "\u20b9 4,707 Cr.",
       "high_52w": 428.0,
       "low_52w": 224.0,
       "price_source": "screener.in",
-      "dma200": 318.9,
+      "dma200": 318.28,
       "error": null,
       "history": [
-        {
-          "date": "2026-06-03",
-          "open": 345.54,
-          "high": 346.78,
-          "low": 336.35,
-          "close": 340.65,
-          "volume": 548847
-        },
         {
           "date": "2026-06-04",
           "open": 340.65,
@@ -3080,11 +3072,19 @@
         },
         {
           "date": "2026-12-03",
-          "open": NaN,
-          "high": NaN,
-          "low": NaN,
-          "close": NaN,
-          "volume": 1200809
+          "open": 257.0,
+          "high": 261.0,
+          "low": 251.6,
+          "close": 253.07,
+          "volume": 1201904
+        },
+        {
+          "date": "2026-12-04",
+          "open": 252.6,
+          "high": 260.0,
+          "low": 250.58,
+          "close": 256.29,
+          "volume": 2102195
         }
       ]
     },
@@ -3092,29 +3092,21 @@
       "company": "Organic Recycling Systems",
       "symbol": "ORGANICREC.BO",
       "screener_id": "543997",
-      "date": "2026-12-03",
-      "open": NaN,
-      "close": 206.0,
-      "high": NaN,
-      "low": NaN,
-      "volume": 190800,
-      "change_pct": -2.83,
-      "rsi14": 47.0,
-      "market_cap": "\u20b9 342 Cr.",
+      "date": "2026-12-04",
+      "open": 206.1,
+      "close": 209.0,
+      "high": 210.0,
+      "low": 206.1,
+      "volume": 135000,
+      "change_pct": 1.46,
+      "rsi14": 50.1,
+      "market_cap": "\u20b9 347 Cr.",
       "high_52w": 234.0,
       "low_52w": 137.0,
       "price_source": "screener.in",
-      "dma200": 179.78,
+      "dma200": 180.07,
       "error": null,
       "history": [
-        {
-          "date": "2026-06-03",
-          "open": 157.1,
-          "high": 157.33,
-          "low": 156.17,
-          "close": 157.03,
-          "volume": 66600
-        },
         {
           "date": "2026-06-04",
           "open": 157.37,
@@ -4109,11 +4101,19 @@
         },
         {
           "date": "2026-12-03",
-          "open": NaN,
-          "high": NaN,
-          "low": NaN,
-          "close": NaN,
+          "open": 201.0,
+          "high": 209.65,
+          "low": 198.5,
+          "close": 206.0,
           "volume": 190800
+        },
+        {
+          "date": "2026-12-04",
+          "open": 206.1,
+          "high": 210.0,
+          "low": 206.1,
+          "close": 208.85,
+          "volume": 135000
         }
       ]
     },
@@ -4121,29 +4121,21 @@
       "company": "Kirloskar Pneumatic",
       "symbol": "KIRLPNU.NS",
       "screener_id": "KIRLPNU",
-      "date": "2026-12-03",
-      "open": NaN,
-      "close": 636.05,
-      "high": NaN,
-      "low": NaN,
-      "volume": 87690,
-      "change_pct": -0.36,
-      "rsi14": 53.2,
-      "market_cap": "\u20b9 8,267 Cr.",
+      "date": "2026-12-04",
+      "open": 639.45,
+      "close": 655.3,
+      "high": 660.65,
+      "low": 618.85,
+      "volume": 166283,
+      "change_pct": 4.03,
+      "rsi14": 58.6,
+      "market_cap": "\u20b9 8,579 Cr.",
       "high_52w": 1099.0,
       "low_52w": 478.0,
       "price_source": "screener.in",
-      "dma200": 679.99,
+      "dma200": 679.75,
       "error": null,
       "history": [
-        {
-          "date": "2026-06-03",
-          "open": 785.4,
-          "high": 793.36,
-          "low": 775.05,
-          "close": 786.15,
-          "volume": 102144
-        },
         {
           "date": "2026-06-04",
           "open": 789.73,
@@ -5138,11 +5130,19 @@
         },
         {
           "date": "2026-12-03",
-          "open": NaN,
-          "high": NaN,
-          "low": NaN,
-          "close": NaN,
-          "volume": 83508
+          "open": 644.0,
+          "high": 646.4,
+          "low": 632.3,
+          "close": 636.05,
+          "volume": 83518
+        },
+        {
+          "date": "2026-12-04",
+          "open": 639.45,
+          "high": 660.65,
+          "low": 618.85,
+          "close": 655.3,
+          "volume": 157708
         }
       ]
     },
@@ -5150,29 +5150,21 @@
       "company": "GAIL",
       "symbol": "GAIL.NS",
       "screener_id": "GAIL",
-      "date": "2026-12-03",
-      "open": NaN,
-      "close": 189.96,
-      "high": NaN,
-      "low": NaN,
-      "volume": 12713751,
-      "change_pct": 0.27,
-      "rsi14": 60.1,
-      "market_cap": "\u20b9 1,24,901 Cr.",
+      "date": "2026-12-04",
+      "open": 189.66,
+      "close": 192.28,
+      "high": 192.28,
+      "low": 188.12,
+      "volume": 10752249,
+      "change_pct": 1.53,
+      "rsi14": 63.3,
+      "market_cap": "\u20b9 1,26,816 Cr.",
       "high_52w": 192.0,
       "low_52w": 134.0,
       "price_source": "screener.in",
-      "dma200": 173.61,
+      "dma200": 173.79,
       "error": null,
       "history": [
-        {
-          "date": "2026-06-03",
-          "open": 163.53,
-          "high": 164.34,
-          "low": 162.25,
-          "close": 163.39,
-          "volume": 4684045
-        },
         {
           "date": "2026-06-04",
           "open": 161.07,
@@ -6167,11 +6159,19 @@
         },
         {
           "date": "2026-12-03",
-          "open": NaN,
-          "high": NaN,
-          "low": NaN,
-          "close": NaN,
-          "volume": 12559123
+          "open": 189.44,
+          "high": 190.9,
+          "low": 187.18,
+          "close": 189.96,
+          "volume": 12561922
+        },
+        {
+          "date": "2026-12-04",
+          "open": 189.66,
+          "high": 192.28,
+          "low": 188.12,
+          "close": 192.28,
+          "volume": 10557882
         }
       ]
     },
@@ -6179,29 +6179,21 @@
       "company": "Indian Oil Corporation",
       "symbol": "IOC.NS",
       "screener_id": "IOC",
-      "date": "2026-12-03",
-      "open": NaN,
-      "close": 141.96,
-      "high": NaN,
-      "low": NaN,
-      "volume": 7195022,
-      "change_pct": 0.58,
-      "rsi14": 50.0,
-      "market_cap": "\u20b9 2,00,465 Cr.",
+      "date": "2026-12-04",
+      "open": 142.7,
+      "close": 144.31,
+      "high": 144.53,
+      "low": 141.78,
+      "volume": 10497291,
+      "change_pct": 1.73,
+      "rsi14": 54.3,
+      "market_cap": "\u20b9 2,03,925 Cr.",
       "high_52w": 189.0,
       "low_52w": 125.0,
       "price_source": "screener.in",
-      "dma200": 142.17,
+      "dma200": 142.19,
       "error": null,
       "history": [
-        {
-          "date": "2026-06-03",
-          "open": 136.97,
-          "high": 137.11,
-          "low": 135.39,
-          "close": 136.17,
-          "volume": 14280727
-        },
         {
           "date": "2026-06-04",
           "open": 136.47,
@@ -7196,11 +7188,19 @@
         },
         {
           "date": "2026-12-03",
-          "open": NaN,
-          "high": NaN,
-          "low": NaN,
-          "close": NaN,
-          "volume": 6908042
+          "open": 141.1,
+          "high": 142.41,
+          "low": 140.62,
+          "close": 141.96,
+          "volume": 6911441
+        },
+        {
+          "date": "2026-12-04",
+          "open": 142.7,
+          "high": 144.53,
+          "low": 141.78,
+          "close": 144.31,
+          "volume": 10077387
         }
       ]
     }
