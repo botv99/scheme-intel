@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T11:13:41.281294+00:00",
+  "generated_at": "2026-12-07T03:45:08.791652+00:00",
   "data_period": {
     "start_date": "2026-12-07",
     "end_date": "2026-12-07"
@@ -99,7 +99,7 @@
   "archetype_breakdown": [
     {
       "archetype": "Breakout Anticipation",
-      "setups": 2,
+      "setups": 3,
       "qualified": 0,
       "triggered": 0,
       "completed": 0,
@@ -117,7 +117,7 @@
     },
     {
       "archetype": "Pullback",
-      "setups": 3,
+      "setups": 2,
       "qualified": 2,
       "triggered": 0,
       "completed": 0,
@@ -276,23 +276,7 @@
   "provider_breakdown": [
     {
       "provider": "Deterministic Fallback",
-      "setups": 6,
-      "triggered": 0,
-      "completed": 0,
-      "wins": 0,
-      "losses": 0,
-      "expired": 0,
-      "win_rate": null,
-      "average_pnl_pct": null,
-      "expectancy": null,
-      "average_mfe_pct": null,
-      "average_mae_pct": null,
-      "sample_status": "INSUFFICIENT_SAMPLE",
-      "observational_note": "Observational analysis only. Does not establish causation."
-    },
-    {
-      "provider": "Groq \u2192 Gemini failover",
-      "setups": 1,
+      "setups": 7,
       "triggered": 0,
       "completed": 0,
       "wins": 0,
@@ -351,7 +335,7 @@
       "band_label": "61\u201380",
       "min_score": 61,
       "max_score": 80,
-      "setups": 2,
+      "setups": 1,
       "triggered": 0,
       "completed": 0,
       "wins": 0,
@@ -364,7 +348,7 @@
       "band_label": "81\u2013100",
       "min_score": 81,
       "max_score": 100,
-      "setups": 3,
+      "setups": 4,
       "triggered": 0,
       "completed": 0,
       "wins": 0,
