@@ -1,7 +1,7 @@
 # Scheme-Intel Forward Performance & Validation Report
 
-**Generated At:** 2026-12-07T03:45:08.791652+00:00 UTC
-**Data Period:** 2026-12-07 → 2026-12-07
+**Generated At:** 2026-12-08T07:51:35.331127+00:00 UTC
+**Data Period:** 2026-12-08 → 2026-12-08
 **Data Sufficiency Status:** `INSUFFICIENT_SAMPLE` — *Insufficient sample (0 completed trades; minimum 30 required for statistical validity)*
 **Strategy Validation Status:** `INSUFFICIENT DATA`
 
@@ -9,8 +9,8 @@
 
 ## 1. Setup Lifecycle Sample
 - **Total Setups Recorded:** 7
-- **Qualified Setups:** 2
-- **Waiting Setups:** 3
+- **Qualified Setups:** 3
+- **Waiting Setups:** 2
 - **Rejected Setups (Hard Risk Veto / No Trade):** 2
 - **Triggered Entries:** 0
 - **Untriggered Setups:** 7 *(never counted as losses)*

@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-07T03:45:08.791652+00:00",
+  "generated_at": "2026-12-08T07:51:35.331127+00:00",
   "data_period": {
-    "start_date": "2026-12-07",
-    "end_date": "2026-12-07"
+    "start_date": "2026-12-08",
+    "end_date": "2026-12-08"
   },
   "data_sufficiency": {
     "status": "INSUFFICIENT_SAMPLE",
@@ -13,9 +13,9 @@
   "strategy_status": "INSUFFICIENT DATA",
   "setup_metrics": {
     "total_setups": 7,
-    "qualified_setups": 2,
+    "qualified_setups": 3,
     "rejected_setups": 2,
-    "waiting_setups": 3,
+    "waiting_setups": 2,
     "watch_setups": 0,
     "triggered_setups": 0,
     "untriggered_setups": 7,
@@ -100,7 +100,7 @@
     {
       "archetype": "Breakout Anticipation",
       "setups": 3,
-      "qualified": 0,
+      "qualified": 1,
       "triggered": 0,
       "completed": 0,
       "wins": 0,
@@ -190,7 +190,7 @@
     {
       "symbol": "KIRLPNU.NS",
       "setups": 1,
-      "qualified": 0,
+      "qualified": 1,
       "triggered": 0,
       "completed": 0,
       "wins": 0,
@@ -360,9 +360,9 @@
   ],
   "daily_series": [
     {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "setups_generated": 7,
-      "qualified_setups": 2,
+      "qualified_setups": 3,
       "triggered": 0,
       "completed": 0,
       "wins": 0,
