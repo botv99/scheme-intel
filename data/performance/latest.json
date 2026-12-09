@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-08T07:51:35.331127+00:00",
+  "generated_at": "2026-12-09T06:58:36.141011+00:00",
   "data_period": {
-    "start_date": "2026-12-08",
-    "end_date": "2026-12-08"
+    "start_date": "2026-12-09",
+    "end_date": "2026-12-09"
   },
   "data_sufficiency": {
     "status": "INSUFFICIENT_SAMPLE",
@@ -13,9 +13,9 @@
   "strategy_status": "INSUFFICIENT DATA",
   "setup_metrics": {
     "total_setups": 7,
-    "qualified_setups": 3,
+    "qualified_setups": 1,
     "rejected_setups": 2,
-    "waiting_setups": 2,
+    "waiting_setups": 4,
     "watch_setups": 0,
     "triggered_setups": 0,
     "untriggered_setups": 7,
@@ -99,8 +99,8 @@
   "archetype_breakdown": [
     {
       "archetype": "Breakout Anticipation",
-      "setups": 3,
-      "qualified": 1,
+      "setups": 1,
+      "qualified": 0,
       "triggered": 0,
       "completed": 0,
       "wins": 0,
@@ -118,7 +118,7 @@
     {
       "archetype": "Pullback",
       "setups": 2,
-      "qualified": 2,
+      "qualified": 1,
       "triggered": 0,
       "completed": 0,
       "wins": 0,
@@ -135,7 +135,7 @@
     },
     {
       "archetype": "Unspecified",
-      "setups": 2,
+      "setups": 4,
       "qualified": 0,
       "triggered": 0,
       "completed": 0,
@@ -173,7 +173,7 @@
     {
       "symbol": "IOC.NS",
       "setups": 1,
-      "qualified": 1,
+      "qualified": 0,
       "triggered": 0,
       "completed": 0,
       "wins": 0,
@@ -190,7 +190,7 @@
     {
       "symbol": "KIRLPNU.NS",
       "setups": 1,
-      "qualified": 1,
+      "qualified": 0,
       "triggered": 0,
       "completed": 0,
       "wins": 0,
@@ -335,7 +335,7 @@
       "band_label": "61\u201380",
       "min_score": 61,
       "max_score": 80,
-      "setups": 1,
+      "setups": 0,
       "triggered": 0,
       "completed": 0,
       "wins": 0,
@@ -348,7 +348,7 @@
       "band_label": "81\u2013100",
       "min_score": 81,
       "max_score": 100,
-      "setups": 4,
+      "setups": 3,
       "triggered": 0,
       "completed": 0,
       "wins": 0,
@@ -360,9 +360,9 @@
   ],
   "daily_series": [
     {
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "setups_generated": 7,
-      "qualified_setups": 3,
+      "qualified_setups": 1,
       "triggered": 0,
       "completed": 0,
       "wins": 0,
