@@ -1,7 +1,7 @@
 {
-  "snapshot_id": "SNAP-20261209-065925",
+  "snapshot_id": "SNAP-20261210-103952",
   "schema_version": "1.0",
-  "generated_at": "2026-12-09T06:59:25.491820+00:00",
+  "generated_at": "2026-12-10T10:39:52.581972+00:00",
   "pipeline_run_id": null,
   "scheme_id": null,
   "scheme_ids": [
@@ -29,7 +29,7 @@
         "Ministry of New and Renewable Energy",
         "Ministry of Jal Shakti"
       ],
-      "last_update": "2026-12-09T06:59:25.491820+00:00",
+      "last_update": "2026-12-10T10:39:52.581972+00:00",
       "source_health": {
         "pib_mopng": "OK",
         "gobardhan_portal": "OK",
@@ -76,7 +76,7 @@
         "PIB National Energy & Infrastructure",
         "Prime Minister's Office Press Releases"
       ],
-      "last_update": "2026-12-09T06:59:25.491820+00:00",
+      "last_update": "2026-12-10T10:39:52.581972+00:00",
       "source_health": {
         "dgh_portal": "OK",
         "pib_mopng_samudra": "OK",
@@ -218,15 +218,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 253.5,
-      "change_pct": -0.94,
-      "volume": 486362,
+      "price": 251.06,
+      "change_pct": -0.73,
+      "volume": 548018,
       "volume_change_pct": null,
-      "avg_volume": 3104468,
+      "avg_volume": 3103305,
       "trend": "NEUTRAL",
       "support": 224.01,
-      "resistance": 262.97,
-      "rsi": 58.6,
+      "resistance": 262.9,
+      "rsi": 58.4,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -240,7 +240,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-09T06:59:25.491820+00:00"
+      "updated_at": "2026-12-10T10:39:52.581972+00:00"
     },
     "TRUALT.NS": {
       "symbol": "TRUALT.NS",
@@ -314,15 +314,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 295.55,
-      "change_pct": -0.49,
-      "volume": 67645,
+      "price": 278.15,
+      "change_pct": -3.72,
+      "volume": 404521,
       "volume_change_pct": null,
-      "avg_volume": 193597,
+      "avg_volume": 201769,
       "trend": "BEARISH",
-      "support": 294.7,
+      "support": 274.15,
       "resistance": 368.3,
-      "rsi": 24.7,
+      "rsi": 21.1,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -336,7 +336,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-09T06:59:25.491820+00:00"
+      "updated_at": "2026-12-10T10:39:52.581972+00:00"
     },
     "IONEXCHANG.NS": {
       "symbol": "IONEXCHANG.NS",
@@ -431,15 +431,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 259.45,
-      "change_pct": -1.84,
-      "volume": 177927,
+      "price": 255.8,
+      "change_pct": -1.18,
+      "volume": 264345,
       "volume_change_pct": null,
-      "avg_volume": 535627,
+      "avg_volume": 531949,
       "trend": "BEARISH",
       "support": 252.55,
-      "resistance": 335.0,
-      "rsi": 21.4,
+      "resistance": 332.1,
+      "rsi": 19.5,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -453,7 +453,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-09T06:59:25.491820+00:00"
+      "updated_at": "2026-12-10T10:39:52.581972+00:00"
     },
     "WABAG.NS": {
       "symbol": "WABAG.NS",
@@ -548,15 +548,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 1856.2,
-      "change_pct": 0.63,
-      "volume": 79236,
+      "price": 1878.4,
+      "change_pct": 1.01,
+      "volume": 349333,
       "volume_change_pct": null,
-      "avg_volume": 505181,
-      "trend": "BEARISH",
+      "avg_volume": 427633,
+      "trend": "NEUTRAL",
       "support": 1760.1,
       "resistance": 2129.0,
-      "rsi": 45.1,
+      "rsi": 49.0,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -570,7 +570,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-09T06:59:25.491820+00:00"
+      "updated_at": "2026-12-10T10:39:52.581972+00:00"
     },
     "KIRLPNU.NS": {
       "symbol": "KIRLPNU.NS",
@@ -665,15 +665,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 621.15,
-      "change_pct": -4.0,
-      "volume": 33203,
+      "price": 662.25,
+      "change_pct": 5.12,
+      "volume": 1981728,
       "volume_change_pct": null,
-      "avg_volume": 180274,
-      "trend": "NEUTRAL",
+      "avg_volume": 139636,
+      "trend": "BULLISH",
       "support": 597.9,
-      "resistance": 671.85,
-      "rsi": 50.8,
+      "resistance": 690.9,
+      "rsi": 65.5,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -687,7 +687,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-09T06:59:25.491820+00:00"
+      "updated_at": "2026-12-10T10:39:52.581972+00:00"
     },
     "GAIL.NS": {
       "symbol": "GAIL.NS",
@@ -782,15 +782,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 199.73,
-      "change_pct": -0.63,
-      "volume": 4244151,
+      "price": 201.38,
+      "change_pct": 1.45,
+      "volume": 17807361,
       "volume_change_pct": null,
-      "avg_volume": 11621050,
+      "avg_volume": 11486396,
       "trend": "BULLISH",
       "support": 184.31,
       "resistance": 203.0,
-      "rsi": 64.2,
+      "rsi": 62.8,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -804,7 +804,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-09T06:59:25.491820+00:00"
+      "updated_at": "2026-12-10T10:39:52.581972+00:00"
     },
     "IOC.NS": {
       "symbol": "IOC.NS",
@@ -899,15 +899,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 147.63,
-      "change_pct": -0.05,
-      "volume": 2750095,
+      "price": 145.87,
+      "change_pct": -1.94,
+      "volume": 8924393,
       "volume_change_pct": null,
-      "avg_volume": 11889596,
+      "avg_volume": 11131151,
       "trend": "BULLISH",
       "support": 140.51,
       "resistance": 151.84,
-      "rsi": 56.4,
+      "rsi": 46.7,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -921,7 +921,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-09T06:59:25.491820+00:00"
+      "updated_at": "2026-12-10T10:39:52.581972+00:00"
     },
     "ONGC.NS": {
       "symbol": "ONGC.NS",
@@ -945,15 +945,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 222.95,
-      "change_pct": -0.91,
-      "volume": 7877653,
+      "price": 221.4,
+      "change_pct": -0.09,
+      "volume": 11955530,
       "volume_change_pct": null,
-      "avg_volume": 12963502,
+      "avg_volume": 12886570,
       "trend": "NEUTRAL",
       "support": 219.6,
-      "resistance": 227.96,
-      "rsi": 44.7,
+      "resistance": 227.75,
+      "rsi": 42.3,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -967,7 +967,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-09T06:59:25.491820+00:00"
+      "updated_at": "2026-12-10T10:39:52.581972+00:00"
     },
     "OIL.NS": {
       "symbol": "OIL.NS",
@@ -991,15 +991,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 433.7,
-      "change_pct": 0.01,
-      "volume": 722202,
+      "price": 429.0,
+      "change_pct": -1.61,
+      "volume": 1081338,
       "volume_change_pct": null,
-      "avg_volume": 2100996,
-      "trend": "NEUTRAL",
+      "avg_volume": 2044666,
+      "trend": "BEARISH",
       "support": 419.05,
       "resistance": 449.1,
-      "rsi": 54.8,
+      "rsi": 48.8,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -1013,7 +1013,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-09T06:59:25.491820+00:00"
+      "updated_at": "2026-12-10T10:39:52.581972+00:00"
     },
     "RELIANCE.NS": {
       "symbol": "RELIANCE.NS",
@@ -1037,15 +1037,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 1309.3,
-      "change_pct": -1.34,
-      "volume": 6808182,
+      "price": 1278.8,
+      "change_pct": -3.48,
+      "volume": 21368757,
       "volume_change_pct": null,
-      "avg_volume": 16746376,
+      "avg_volume": 16885708,
       "trend": "NEUTRAL",
-      "support": 1307.1,
+      "support": 1275.0,
       "resistance": 1401.7,
-      "rsi": 35.6,
+      "rsi": 26.3,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -1059,7 +1059,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-09T06:59:25.491820+00:00"
+      "updated_at": "2026-12-10T10:39:52.581972+00:00"
     },
     "VEDL.NS": {
       "symbol": "VEDL.NS",
@@ -1083,15 +1083,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 242.0,
-      "change_pct": -0.14,
-      "volume": 3855676,
+      "price": 237.27,
+      "change_pct": -2.36,
+      "volume": 7138829,
       "volume_change_pct": null,
-      "avg_volume": 10155901,
+      "avg_volume": 10065300,
       "trend": "BEARISH",
       "support": 230.8,
       "resistance": 264.47,
-      "rsi": 46.3,
+      "rsi": 43.6,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -1105,7 +1105,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-09T06:59:25.491820+00:00"
+      "updated_at": "2026-12-10T10:39:52.581972+00:00"
     }
   },
   "qualified_setups": [],
@@ -1135,16 +1135,16 @@
   },
   "indian_sentiment": {
     "classification": "BEARISH",
-    "score": -22.3,
+    "score": -15.9,
     "confidence": "LOW",
     "nifty_direction": "UNAVAILABLE",
     "sensex_direction": null,
     "breadth": {
-      "advances": 1,
+      "advances": 3,
       "declines": 8,
-      "unchanged": 2,
-      "advance_decline_ratio": 0.12,
-      "positive_breadth_pct": 9.1
+      "unchanged": 0,
+      "advance_decline_ratio": 0.38,
+      "positive_breadth_pct": 27.3
     },
     "sector_rotation": [
       "Bio-Energy and Capital Goods domestic capex cycle active",
@@ -1162,7 +1162,7 @@
       "Water Infrastructure",
       "Capital Goods"
     ],
-    "timestamp": "2026-12-09T06:59:26.745753+00:00",
+    "timestamp": "2026-12-10T10:39:53.990984+00:00",
     "evidence": [],
     "methodology": "Deterministic composite: Nifty trend/return weight (40%) + Watchlist breadth (35%) + News/Policy sentiment balance (25%)."
   },
@@ -1187,7 +1187,7 @@
     "evidence": [
       "Baseline macro indicators within historical variance"
     ],
-    "timestamp": "2026-12-09T06:59:26.745788+00:00",
+    "timestamp": "2026-12-10T10:39:53.991021+00:00",
     "methodology": "Deterministic evaluation of reported international indices, commodities, and risk proxies. Missing indicators are explicitly marked None without synthetic fabrication."
   },
   "scheme_impacts": {
@@ -1229,11 +1229,11 @@
       "estimated_directional_impact": "NEGATIVE",
       "confidence": "MEDIUM",
       "supporting_evidence": [
-        "Indian Sentiment: BEARISH (Score: -22.3)",
+        "Indian Sentiment: BEARISH (Score: -15.9)",
         "Global Sentiment: NEUTRAL (Score: +0.0)",
         "Active Policy Sectors: Bio-Energy, Engineering, Bio-Energy"
       ],
-      "timestamp": "2026-12-09T06:59:26.745813+00:00",
+      "timestamp": "2026-12-10T10:39:53.991053+00:00",
       "disclaimer": "Analytical interpretation of macro conditions and scheme policy channels. Not an investment recommendation or trade instruction."
     },
     "samudra_manthan": {
@@ -1273,11 +1273,11 @@
       "estimated_directional_impact": "NEGATIVE",
       "confidence": "MEDIUM",
       "supporting_evidence": [
-        "Indian Sentiment: BEARISH (Score: -22.3)",
+        "Indian Sentiment: BEARISH (Score: -15.9)",
         "Global Sentiment: NEUTRAL (Score: +0.0)",
         "Active Policy Sectors: Upstream Oil & Gas, Offshore Exploration, Deepwater Drilling"
       ],
-      "timestamp": "2026-12-09T06:59:26.745844+00:00",
+      "timestamp": "2026-12-10T10:39:53.991088+00:00",
       "disclaimer": "Analytical interpretation of macro conditions and scheme policy channels. Not an investment recommendation or trade instruction."
     }
   },
@@ -1308,7 +1308,7 @@
         "Global Sentiment: NEUTRAL",
         "Trend: NEUTRAL"
       ],
-      "timestamp": "2026-12-09T06:59:26.745858+00:00"
+      "timestamp": "2026-12-10T10:39:53.991103+00:00"
     },
     "TRUALT.NS": {
       "stock": "TRUALT.NS",
@@ -1336,7 +1336,7 @@
         "Global Sentiment: NEUTRAL",
         "Trend: BEARISH"
       ],
-      "timestamp": "2026-12-09T06:59:26.745875+00:00"
+      "timestamp": "2026-12-10T10:39:53.991122+00:00"
     },
     "IONEXCHANG.NS": {
       "stock": "IONEXCHANG.NS",
@@ -1364,7 +1364,7 @@
         "Global Sentiment: NEUTRAL",
         "Trend: BEARISH"
       ],
-      "timestamp": "2026-12-09T06:59:26.745883+00:00"
+      "timestamp": "2026-12-10T10:39:53.991149+00:00"
     },
     "WABAG.NS": {
       "stock": "WABAG.NS",
@@ -1382,7 +1382,7 @@
         "Broad market selling pressure may suppress breakout follow-through."
       ],
       "risks": [
-        "Overhead technical supply / resistance requires volume confirmation."
+        "Working capital cycle length."
       ],
       "uncertainty": "Offtake volume realization timelines.",
       "estimated_impact": "Moderate headwind (Market volatility overhang)",
@@ -1390,9 +1390,9 @@
       "evidence": [
         "Indian Market: BEARISH",
         "Global Sentiment: NEUTRAL",
-        "Trend: BEARISH"
+        "Trend: NEUTRAL"
       ],
-      "timestamp": "2026-12-09T06:59:26.745890+00:00"
+      "timestamp": "2026-12-10T10:39:53.991162+00:00"
     },
     "KIRLPNU.NS": {
       "stock": "KIRLPNU.NS",
@@ -1418,9 +1418,9 @@
       "evidence": [
         "Indian Market: BEARISH",
         "Global Sentiment: NEUTRAL",
-        "Trend: NEUTRAL"
+        "Trend: BULLISH"
       ],
-      "timestamp": "2026-12-09T06:59:26.745896+00:00"
+      "timestamp": "2026-12-10T10:39:53.991169+00:00"
     },
     "GAIL.NS": {
       "stock": "GAIL.NS",
@@ -1448,7 +1448,7 @@
         "Global Sentiment: NEUTRAL",
         "Trend: BULLISH"
       ],
-      "timestamp": "2026-12-09T06:59:26.745902+00:00"
+      "timestamp": "2026-12-10T10:39:53.991176+00:00"
     },
     "IOC.NS": {
       "stock": "IOC.NS",
@@ -1476,7 +1476,7 @@
         "Global Sentiment: NEUTRAL",
         "Trend: BULLISH"
       ],
-      "timestamp": "2026-12-09T06:59:26.745908+00:00"
+      "timestamp": "2026-12-10T10:39:53.991182+00:00"
     },
     "ONGC.NS": {
       "stock": "ONGC.NS",
@@ -1504,7 +1504,7 @@
         "Global Sentiment: NEUTRAL",
         "Trend: NEUTRAL"
       ],
-      "timestamp": "2026-12-09T06:59:26.745914+00:00"
+      "timestamp": "2026-12-10T10:39:53.991189+00:00"
     },
     "OIL.NS": {
       "stock": "OIL.NS",
@@ -1522,7 +1522,7 @@
         "Broad market selling pressure may suppress breakout follow-through."
       ],
       "risks": [
-        "Working capital cycle length."
+        "Overhead technical supply / resistance requires volume confirmation."
       ],
       "uncertainty": "Offtake volume realization timelines.",
       "estimated_impact": "Moderate headwind (Market volatility overhang)",
@@ -1530,9 +1530,9 @@
       "evidence": [
         "Indian Market: BEARISH",
         "Global Sentiment: NEUTRAL",
-        "Trend: NEUTRAL"
+        "Trend: BEARISH"
       ],
-      "timestamp": "2026-12-09T06:59:26.745919+00:00"
+      "timestamp": "2026-12-10T10:39:53.991194+00:00"
     },
     "RELIANCE.NS": {
       "stock": "RELIANCE.NS",
@@ -1560,7 +1560,7 @@
         "Global Sentiment: NEUTRAL",
         "Trend: NEUTRAL"
       ],
-      "timestamp": "2026-12-09T06:59:26.745925+00:00"
+      "timestamp": "2026-12-10T10:39:53.991201+00:00"
     },
     "VEDL.NS": {
       "stock": "VEDL.NS",
@@ -1588,25 +1588,25 @@
         "Global Sentiment: NEUTRAL",
         "Trend: BEARISH"
       ],
-      "timestamp": "2026-12-09T06:59:26.745930+00:00"
+      "timestamp": "2026-12-10T10:39:53.991207+00:00"
     }
   },
   "market_and_global_sentiment": {
     "section_title": "MARKET & GLOBAL SENTIMENT",
     "indian_market": {
       "classification": "BEARISH",
-      "score": -22.3,
+      "score": -15.9,
       "confidence": "LOW",
       "key_drivers": [
         "UNAVAILABLE"
       ],
       "evidence": [],
       "breadth": {
-        "advances": 1,
+        "advances": 3,
         "declines": 8,
-        "unchanged": 2,
-        "advance_decline_ratio": 0.12,
-        "positive_breadth_pct": 9.1
+        "unchanged": 0,
+        "advance_decline_ratio": 0.38,
+        "positive_breadth_pct": 27.3
       },
       "sector_rotation": [
         "Bio-Energy and Capital Goods domestic capex cycle active",
