@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-10T10:39:02.872387+00:00",
+  "generated_at": "2026-12-11T11:43:33.553645+00:00",
   "data_period": {
-    "start_date": "2026-12-11",
-    "end_date": "2026-12-11"
+    "start_date": "2026-12-14",
+    "end_date": "2026-12-14"
   },
   "data_sufficiency": {
     "status": "INSUFFICIENT_SAMPLE",
@@ -13,9 +13,9 @@
   "strategy_status": "INSUFFICIENT DATA",
   "setup_metrics": {
     "total_setups": 7,
-    "qualified_setups": 4,
-    "rejected_setups": 1,
-    "waiting_setups": 2,
+    "qualified_setups": 2,
+    "rejected_setups": 2,
+    "waiting_setups": 3,
     "watch_setups": 0,
     "triggered_setups": 0,
     "untriggered_setups": 7,
@@ -99,25 +99,7 @@
   "archetype_breakdown": [
     {
       "archetype": "Breakout Anticipation",
-      "setups": 2,
-      "qualified": 2,
-      "triggered": 0,
-      "completed": 0,
-      "wins": 0,
-      "losses": 0,
-      "expired": 0,
-      "win_rate": null,
-      "average_pnl_pct": null,
-      "expectancy": null,
-      "profit_factor": null,
-      "average_mfe_pct": null,
-      "average_mae_pct": null,
-      "average_holding_period": null,
-      "sample_status": "INSUFFICIENT_SAMPLE"
-    },
-    {
-      "archetype": "Pullback",
-      "setups": 2,
+      "setups": 4,
       "qualified": 2,
       "triggered": 0,
       "completed": 0,
@@ -190,7 +172,7 @@
     {
       "symbol": "KIRLPNU.NS",
       "setups": 1,
-      "qualified": 1,
+      "qualified": 0,
       "triggered": 0,
       "completed": 0,
       "wins": 0,
@@ -207,7 +189,7 @@
     {
       "symbol": "ORGANICREC.BO",
       "setups": 1,
-      "qualified": 1,
+      "qualified": 0,
       "triggered": 0,
       "completed": 0,
       "wins": 0,
@@ -360,9 +342,9 @@
   ],
   "daily_series": [
     {
-      "date": "2026-12-11",
+      "date": "2026-12-14",
       "setups_generated": 7,
-      "qualified_setups": 4,
+      "qualified_setups": 2,
       "triggered": 0,
       "completed": 0,
       "wins": 0,
