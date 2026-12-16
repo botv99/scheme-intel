@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T16:10:49.070365+00:00",
+  "generated_at": "2026-12-16T09:57:49.640270+00:00",
   "data_period": {
     "start_date": "2026-12-16",
     "end_date": "2026-12-16"
@@ -335,7 +335,7 @@
       "band_label": "61\u201380",
       "min_score": 61,
       "max_score": 80,
-      "setups": 0,
+      "setups": 2,
       "triggered": 0,
       "completed": 0,
       "wins": 0,
@@ -348,7 +348,7 @@
       "band_label": "81\u2013100",
       "min_score": 81,
       "max_score": 100,
-      "setups": 3,
+      "setups": 1,
       "triggered": 0,
       "completed": 0,
       "wins": 0,
