@@ -1,33 +1,25 @@
 {
-  "generated_at": "2026-12-15T16:09:17.640780+00:00",
+  "generated_at": "2026-12-16T09:56:08.181612+00:00",
   "prices": [
     {
       "company": "TruAlt Bioenergy",
       "symbol": "TRUALT.NS",
       "screener_id": "TRUALT",
-      "date": "2026-12-15",
-      "open": 272.5,
-      "close": 262.65,
-      "high": 274.75,
-      "low": 262.0,
-      "volume": 157583,
-      "change_pct": -3.35,
-      "rsi14": 21.5,
-      "market_cap": "\u20b9 2,252 Cr.",
+      "date": "2026-12-16",
+      "open": 264.45,
+      "close": 254.9,
+      "high": 266.6,
+      "low": 252.3,
+      "volume": 163197,
+      "change_pct": -3.33,
+      "rsi14": 19.9,
+      "market_cap": "\u20b9 2,178 Cr.",
       "high_52w": 542.0,
-      "low_52w": 261.0,
+      "low_52w": 253.0,
       "price_source": "screener.in",
-      "dma200": 411.93,
+      "dma200": 410.37,
       "error": null,
       "history": [
-        {
-          "date": "2026-06-15",
-          "open": 515.0,
-          "high": 515.0,
-          "low": 490.05,
-          "close": 492.65,
-          "volume": 307007
-        },
         {
           "date": "2026-06-16",
           "open": 500.0,
@@ -1026,7 +1018,15 @@
           "high": 274.75,
           "low": 262.0,
           "close": 262.65,
-          "volume": 144808
+          "volume": 144820
+        },
+        {
+          "date": "2026-12-16",
+          "open": 264.45,
+          "high": 266.6,
+          "low": 252.3,
+          "close": 254.15,
+          "volume": 185222
         }
       ]
     },
@@ -1034,29 +1034,21 @@
       "company": "VA Tech Wabag",
       "symbol": "WABAG.NS",
       "screener_id": "WABAG",
-      "date": "2026-12-15",
-      "open": 1833.0,
-      "close": 1831.2,
-      "high": 1844.0,
-      "low": 1820.1,
-      "volume": 113604,
-      "change_pct": 0.04,
-      "rsi14": 45.2,
-      "market_cap": "\u20b9 11,454 Cr.",
+      "date": "2026-12-16",
+      "open": 1825.0,
+      "close": 1820.0,
+      "high": 1839.5,
+      "low": 1812.5,
+      "volume": 62596,
+      "change_pct": -0.3,
+      "rsi14": 43.6,
+      "market_cap": "\u20b9 11,420 Cr.",
       "high_52w": 2320.0,
       "low_52w": 1033.0,
       "price_source": "screener.in",
-      "dma200": 1786.56,
+      "dma200": 1786.89,
       "error": null,
       "history": [
-        {
-          "date": "2026-06-15",
-          "open": 1616.46,
-          "high": 1656.36,
-          "low": 1608.18,
-          "close": 1625.14,
-          "volume": 659667
-        },
         {
           "date": "2026-06-16",
           "open": 1636.81,
@@ -2055,7 +2047,15 @@
           "high": 1844.0,
           "low": 1820.1,
           "close": 1831.2,
-          "volume": 103920
+          "volume": 104022
+        },
+        {
+          "date": "2026-12-16",
+          "open": 1825.0,
+          "high": 1839.5,
+          "low": 1812.5,
+          "close": 1820.6,
+          "volume": 69322
         }
       ]
     },
@@ -2063,29 +2063,21 @@
       "company": "Praj Industries",
       "symbol": "PRAJIND.NS",
       "screener_id": "PRAJIND",
-      "date": "2026-12-15",
-      "open": 241.8,
-      "close": 240.49,
-      "high": 245.32,
-      "low": 238.82,
-      "volume": 678422,
-      "change_pct": 0.2,
-      "rsi14": 41.4,
-      "market_cap": "\u20b9 4,421 Cr.",
+      "date": "2026-12-16",
+      "open": 240.45,
+      "close": 235.41,
+      "high": 242.3,
+      "low": 234.0,
+      "volume": 1180344,
+      "change_pct": -2.06,
+      "rsi14": 38.3,
+      "market_cap": "\u20b9 4,330 Cr.",
       "high_52w": 428.0,
       "low_52w": 224.0,
       "price_source": "screener.in",
-      "dma200": 313.6,
+      "dma200": 312.82,
       "error": null,
       "history": [
-        {
-          "date": "2026-06-15",
-          "open": 343.07,
-          "high": 346.92,
-          "low": 329.52,
-          "close": 333.13,
-          "volume": 2157767
-        },
         {
           "date": "2026-06-16",
           "open": 334.96,
@@ -3084,7 +3076,15 @@
           "high": 245.32,
           "low": 238.82,
           "close": 240.49,
-          "volume": 642488
+          "volume": 642653
+        },
+        {
+          "date": "2026-12-16",
+          "open": 240.45,
+          "high": 242.3,
+          "low": 234.0,
+          "close": 234.8,
+          "volume": 461573
         }
       ]
     },
@@ -3092,29 +3092,21 @@
       "company": "Organic Recycling Systems",
       "symbol": "ORGANICREC.BO",
       "screener_id": "543997",
-      "date": "2026-12-15",
-      "open": 218.2,
-      "close": 219.3,
-      "high": 219.95,
-      "low": 218.0,
-      "volume": 59400,
-      "change_pct": 0.11,
-      "rsi14": 60.5,
-      "market_cap": "\u20b9 364 Cr.",
+      "date": "2026-12-16",
+      "open": 221.05,
+      "close": 221.0,
+      "high": 223.9,
+      "low": 221.0,
+      "volume": 73800,
+      "change_pct": 0.78,
+      "rsi14": 62.3,
+      "market_cap": "\u20b9 367 Cr.",
       "high_52w": 234.0,
       "low_52w": 137.0,
       "price_source": "screener.in",
-      "dma200": 182.48,
+      "dma200": 182.87,
       "error": null,
       "history": [
-        {
-          "date": "2026-06-15",
-          "open": 153.4,
-          "high": 153.73,
-          "low": 152.1,
-          "close": 152.8,
-          "volume": 88200
-        },
         {
           "date": "2026-06-16",
           "open": 152.07,
@@ -4114,6 +4106,14 @@
           "low": 218.0,
           "close": 219.3,
           "volume": 59400
+        },
+        {
+          "date": "2026-12-16",
+          "open": 221.05,
+          "high": 223.9,
+          "low": 221.0,
+          "close": 221.0,
+          "volume": 73800
         }
       ]
     },
@@ -4121,29 +4121,21 @@
       "company": "Kirloskar Pneumatic",
       "symbol": "KIRLPNU.NS",
       "screener_id": "KIRLPNU",
-      "date": "2026-12-15",
-      "open": 685.45,
-      "close": 676.9,
-      "high": 695.2,
-      "low": 659.6,
-      "volume": 307681,
-      "change_pct": -0.51,
-      "rsi14": 61.7,
-      "market_cap": "\u20b9 8,798 Cr.",
+      "date": "2026-12-16",
+      "open": 676.9,
+      "close": 684.65,
+      "high": 695.0,
+      "low": 676.55,
+      "volume": 88705,
+      "change_pct": 1.18,
+      "rsi14": 63.6,
+      "market_cap": "\u20b9 8,905 Cr.",
       "high_52w": 1099.0,
       "low_52w": 478.0,
       "price_source": "screener.in",
-      "dma200": 678.34,
+      "dma200": 678.4,
       "error": null,
       "history": [
-        {
-          "date": "2026-06-15",
-          "open": 810.29,
-          "high": 832.19,
-          "low": 806.26,
-          "close": 810.88,
-          "volume": 168862
-        },
         {
           "date": "2026-06-16",
           "open": 817.85,
@@ -5142,7 +5134,15 @@
           "high": 695.2,
           "low": 659.6,
           "close": 676.9,
-          "volume": 291799
+          "volume": 291802
+        },
+        {
+          "date": "2026-12-16",
+          "open": 676.9,
+          "high": 695.0,
+          "low": 676.55,
+          "close": 683.05,
+          "volume": 92609
         }
       ]
     },
@@ -5150,29 +5150,21 @@
       "company": "GAIL",
       "symbol": "GAIL.NS",
       "screener_id": "GAIL",
-      "date": "2026-12-15",
-      "open": 197.3,
-      "close": 186.65,
-      "high": 197.3,
-      "low": 186.65,
-      "volume": 30540853,
-      "change_pct": -7.08,
-      "rsi14": 45.4,
-      "market_cap": "\u20b9 1,22,724 Cr.",
+      "date": "2026-12-16",
+      "open": 184.95,
+      "close": 187.44,
+      "high": 188.5,
+      "low": 184.66,
+      "volume": 14086970,
+      "change_pct": 0.21,
+      "rsi14": 46.5,
+      "market_cap": "\u20b9 1,23,217 Cr.",
       "high_52w": 204.0,
       "low_52w": 134.0,
       "price_source": "screener.in",
-      "dma200": 175.43,
+      "dma200": 175.55,
       "error": null,
       "history": [
-        {
-          "date": "2026-06-15",
-          "open": 172.51,
-          "high": 176.7,
-          "low": 171.61,
-          "close": 174.9,
-          "volume": 18354141
-        },
         {
           "date": "2026-06-16",
           "open": 175.94,
@@ -6171,7 +6163,15 @@
           "high": 197.3,
           "low": 186.65,
           "close": 186.65,
-          "volume": 31439683
+          "volume": 29412652
+        },
+        {
+          "date": "2026-12-16",
+          "open": 184.95,
+          "high": 188.5,
+          "low": 184.66,
+          "close": 187.22,
+          "volume": 15313940
         }
       ]
     },
@@ -6179,29 +6179,21 @@
       "company": "Indian Oil Corporation",
       "symbol": "IOC.NS",
       "screener_id": "IOC",
-      "date": "2026-12-15",
-      "open": 145.98,
-      "close": 146.05,
-      "high": 147.15,
-      "low": 144.6,
-      "volume": 11574382,
-      "change_pct": 0.05,
-      "rsi14": 54.8,
-      "market_cap": "\u20b9 2,06,241 Cr.",
+      "date": "2026-12-16",
+      "open": 145.9,
+      "close": 143.56,
+      "high": 146.22,
+      "low": 143.31,
+      "volume": 9500953,
+      "change_pct": -1.85,
+      "rsi14": 49.2,
+      "market_cap": "\u20b9 2,02,499 Cr.",
       "high_52w": 189.0,
       "low_52w": 125.0,
       "price_source": "screener.in",
-      "dma200": 142.49,
+      "dma200": 142.5,
       "error": null,
       "history": [
-        {
-          "date": "2026-06-15",
-          "open": 145.7,
-          "high": 147.16,
-          "low": 142.94,
-          "close": 143.21,
-          "volume": 23010555
-        },
         {
           "date": "2026-06-16",
           "open": 143.67,
@@ -7200,7 +7192,15 @@
           "high": 147.15,
           "low": 144.6,
           "close": 146.05,
-          "volume": 11612034
+          "volume": 10835898
+        },
+        {
+          "date": "2026-12-16",
+          "open": 145.9,
+          "high": 146.22,
+          "low": 143.31,
+          "close": 143.57,
+          "volume": 10224904
         }
       ]
     }
@@ -9700,18 +9700,7 @@
     }
   ],
   "announcements": [],
-  "news": [
-    {
-      "title": "PSU dividend king: ONGC, BPCL, Indian Oil or Chennai Petro: Who pays more and raises dividends consistently?",
-      "url": "https://www.livemint.com/market/stock-market-news/psu-dividend-king-ongc-bpcl-indian-oil-or-chennai-petro-which-oil-gas-psu-pays-most-keeps-raising-dividend-11797335261081.html",
-      "source": "Mint",
-      "published_at": "2026-12-15T11:53:03+00:00",
-      "matched_stocks": [
-        "Indian Oil"
-      ],
-      "summary": "FY26 dividend payouts varied widely among oil and gas PSUs: Chennai Petroleum paid  \u20b962 per share, BPCL  \u20b917.50, ONGC  \u20b913.30 and Indian Oil  \u20b98.30"
-    }
-  ],
+  "news": [],
   "source_errors": [
     {
       "source": "NSE block deals",
@@ -9734,5 +9723,5 @@
       "error": "Failed to access Financial Express (markets): 403 Client Error: Forbidden for url: https://www.financialexpress.com/market/"
     }
   ],
-  "summary": "7 price snapshots, 178 bulk/block deals, 0 tender/contract announcements, 1 news items"
+  "summary": "7 price snapshots, 178 bulk/block deals, 0 tender/contract announcements, 0 news items"
 }
