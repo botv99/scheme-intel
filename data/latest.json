@@ -1,12 +1,8 @@
 {
-  "generated_at": "2026-12-16T09:57:02.319993+00:00",
+  "generated_at": "2026-12-17T02:40:36.960354+00:00",
   "catalysts": [],
   "setups": [],
   "source_errors": [
-    {
-      "source": "Central Public Procurement Portal (tenders)",
-      "error": "Failed to access Central Public Procurement Portal (tenders): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
-    },
     {
       "source": "ingestion::NSE block deals",
       "error": "Expecting value: line 2 column 1 (char 1)"
