@@ -1,7 +1,7 @@
 {
-  "snapshot_id": "SNAP-20261217-024218",
+  "snapshot_id": "SNAP-20261218-014057",
   "schema_version": "1.0",
-  "generated_at": "2026-12-17T02:42:18.258479+00:00",
+  "generated_at": "2026-12-18T01:40:57.014455+00:00",
   "pipeline_run_id": null,
   "scheme_id": null,
   "scheme_ids": [
@@ -29,7 +29,7 @@
         "Ministry of New and Renewable Energy",
         "Ministry of Jal Shakti"
       ],
-      "last_update": "2026-12-17T02:42:18.258479+00:00",
+      "last_update": "2026-12-18T01:40:57.014455+00:00",
       "source_health": {
         "pib_mopng": "OK",
         "gobardhan_portal": "OK",
@@ -76,7 +76,7 @@
         "PIB National Energy & Infrastructure",
         "Prime Minister's Office Press Releases"
       ],
-      "last_update": "2026-12-17T02:42:18.258479+00:00",
+      "last_update": "2026-12-18T01:40:57.014455+00:00",
       "source_health": {
         "dgh_portal": "OK",
         "pib_mopng_samudra": "OK",
@@ -240,7 +240,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-17T02:42:18.258479+00:00"
+      "updated_at": "2026-12-18T01:40:57.014455+00:00"
     },
     "TRUALT.NS": {
       "symbol": "TRUALT.NS",
@@ -314,15 +314,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 262.65,
-      "change_pct": -3.35,
-      "volume": 144820,
+      "price": 254.05,
+      "change_pct": -3.27,
+      "volume": 190770,
       "volume_change_pct": null,
-      "avg_volume": 204531,
+      "avg_volume": 206801,
       "trend": "BEARISH",
-      "support": 262.0,
+      "support": 251.15,
       "resistance": 346.2,
-      "rsi": 21.6,
+      "rsi": 20.6,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -336,7 +336,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-17T02:42:18.258479+00:00"
+      "updated_at": "2026-12-18T01:40:57.014455+00:00"
     },
     "IONEXCHANG.NS": {
       "symbol": "IONEXCHANG.NS",
@@ -431,15 +431,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 244.25,
-      "change_pct": -2.59,
-      "volume": 485205,
+      "price": 249.0,
+      "change_pct": 1.94,
+      "volume": 1671345,
       "volume_change_pct": null,
-      "avg_volume": 531842,
+      "avg_volume": 545107,
       "trend": "BEARISH",
       "support": 242.3,
-      "resistance": 312.2,
-      "rsi": 26.2,
+      "resistance": 305.95,
+      "rsi": 35.7,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -453,7 +453,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-17T02:42:18.258479+00:00"
+      "updated_at": "2026-12-18T01:40:57.014455+00:00"
     },
     "WABAG.NS": {
       "symbol": "WABAG.NS",
@@ -548,15 +548,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 1831.2,
-      "change_pct": 0.04,
-      "volume": 104022,
+      "price": 1822.3,
+      "change_pct": -0.49,
+      "volume": 72537,
       "volume_change_pct": null,
-      "avg_volume": 411094,
+      "avg_volume": 319904,
       "trend": "BEARISH",
       "support": 1760.1,
       "resistance": 1924.3,
-      "rsi": 51.9,
+      "rsi": 50.2,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -570,7 +570,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-17T02:42:18.258479+00:00"
+      "updated_at": "2026-12-18T01:40:57.014455+00:00"
     },
     "KIRLPNU.NS": {
       "symbol": "KIRLPNU.NS",
@@ -665,15 +665,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 676.9,
-      "change_pct": -0.51,
-      "volume": 291802,
+      "price": 684.45,
+      "change_pct": 1.12,
+      "volume": 94268,
       "volume_change_pct": null,
-      "avg_volume": 227795,
+      "avg_volume": 218962,
       "trend": "BULLISH",
       "support": 597.9,
       "resistance": 695.2,
-      "rsi": 76.2,
+      "rsi": 74.0,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -687,7 +687,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-17T02:42:18.258479+00:00"
+      "updated_at": "2026-12-18T01:40:57.014455+00:00"
     },
     "GAIL.NS": {
       "symbol": "GAIL.NS",
@@ -804,7 +804,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-17T02:42:18.258479+00:00"
+      "updated_at": "2026-12-18T01:40:57.014455+00:00"
     },
     "IOC.NS": {
       "symbol": "IOC.NS",
@@ -921,7 +921,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-17T02:42:18.258479+00:00"
+      "updated_at": "2026-12-18T01:40:57.014455+00:00"
     },
     "ONGC.NS": {
       "symbol": "ONGC.NS",
@@ -967,7 +967,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-17T02:42:18.258479+00:00"
+      "updated_at": "2026-12-18T01:40:57.014455+00:00"
     },
     "OIL.NS": {
       "symbol": "OIL.NS",
@@ -1013,7 +1013,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-17T02:42:18.258479+00:00"
+      "updated_at": "2026-12-18T01:40:57.014455+00:00"
     },
     "RELIANCE.NS": {
       "symbol": "RELIANCE.NS",
@@ -1059,7 +1059,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-17T02:42:18.258479+00:00"
+      "updated_at": "2026-12-18T01:40:57.014455+00:00"
     },
     "VEDL.NS": {
       "symbol": "VEDL.NS",
@@ -1105,7 +1105,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-17T02:42:18.258479+00:00"
+      "updated_at": "2026-12-18T01:40:57.014455+00:00"
     }
   },
   "qualified_setups": [],
@@ -1135,16 +1135,16 @@
   },
   "indian_sentiment": {
     "classification": "BEARISH",
-    "score": -25.5,
+    "score": -15.9,
     "confidence": "LOW",
     "nifty_direction": "UNAVAILABLE",
     "sensex_direction": null,
     "breadth": {
-      "advances": 1,
-      "declines": 9,
-      "unchanged": 1,
-      "advance_decline_ratio": 0.11,
-      "positive_breadth_pct": 9.1
+      "advances": 3,
+      "declines": 8,
+      "unchanged": 0,
+      "advance_decline_ratio": 0.38,
+      "positive_breadth_pct": 27.3
     },
     "sector_rotation": [
       "Bio-Energy and Capital Goods domestic capex cycle active",
@@ -1162,7 +1162,7 @@
       "Water Infrastructure",
       "Capital Goods"
     ],
-    "timestamp": "2026-12-17T02:42:19.802297+00:00",
+    "timestamp": "2026-12-18T01:40:58.589936+00:00",
     "evidence": [],
     "methodology": "Deterministic composite: Nifty trend/return weight (40%) + Watchlist breadth (35%) + News/Policy sentiment balance (25%)."
   },
@@ -1187,7 +1187,7 @@
     "evidence": [
       "Baseline macro indicators within historical variance"
     ],
-    "timestamp": "2026-12-17T02:42:19.802342+00:00",
+    "timestamp": "2026-12-18T01:40:58.589970+00:00",
     "methodology": "Deterministic evaluation of reported international indices, commodities, and risk proxies. Missing indicators are explicitly marked None without synthetic fabrication."
   },
   "scheme_impacts": {
@@ -1229,11 +1229,11 @@
       "estimated_directional_impact": "NEGATIVE",
       "confidence": "MEDIUM",
       "supporting_evidence": [
-        "Indian Sentiment: BEARISH (Score: -25.5)",
+        "Indian Sentiment: BEARISH (Score: -15.9)",
         "Global Sentiment: NEUTRAL (Score: +0.0)",
         "Active Policy Sectors: Bio-Energy, Engineering, Bio-Energy"
       ],
-      "timestamp": "2026-12-17T02:42:19.802376+00:00",
+      "timestamp": "2026-12-18T01:40:58.589996+00:00",
       "disclaimer": "Analytical interpretation of macro conditions and scheme policy channels. Not an investment recommendation or trade instruction."
     },
     "samudra_manthan": {
@@ -1273,11 +1273,11 @@
       "estimated_directional_impact": "NEGATIVE",
       "confidence": "MEDIUM",
       "supporting_evidence": [
-        "Indian Sentiment: BEARISH (Score: -25.5)",
+        "Indian Sentiment: BEARISH (Score: -15.9)",
         "Global Sentiment: NEUTRAL (Score: +0.0)",
         "Active Policy Sectors: Upstream Oil & Gas, Offshore Exploration, Deepwater Drilling"
       ],
-      "timestamp": "2026-12-17T02:42:19.802416+00:00",
+      "timestamp": "2026-12-18T01:40:58.590028+00:00",
       "disclaimer": "Analytical interpretation of macro conditions and scheme policy channels. Not an investment recommendation or trade instruction."
     }
   },
@@ -1308,7 +1308,7 @@
         "Global Sentiment: NEUTRAL",
         "Trend: BEARISH"
       ],
-      "timestamp": "2026-12-17T02:42:19.802434+00:00"
+      "timestamp": "2026-12-18T01:40:58.590043+00:00"
     },
     "TRUALT.NS": {
       "stock": "TRUALT.NS",
@@ -1336,7 +1336,7 @@
         "Global Sentiment: NEUTRAL",
         "Trend: BEARISH"
       ],
-      "timestamp": "2026-12-17T02:42:19.802456+00:00"
+      "timestamp": "2026-12-18T01:40:58.590062+00:00"
     },
     "IONEXCHANG.NS": {
       "stock": "IONEXCHANG.NS",
@@ -1364,7 +1364,7 @@
         "Global Sentiment: NEUTRAL",
         "Trend: BEARISH"
       ],
-      "timestamp": "2026-12-17T02:42:19.802467+00:00"
+      "timestamp": "2026-12-18T01:40:58.590070+00:00"
     },
     "WABAG.NS": {
       "stock": "WABAG.NS",
@@ -1392,7 +1392,7 @@
         "Global Sentiment: NEUTRAL",
         "Trend: BEARISH"
       ],
-      "timestamp": "2026-12-17T02:42:19.802475+00:00"
+      "timestamp": "2026-12-18T01:40:58.590077+00:00"
     },
     "KIRLPNU.NS": {
       "stock": "KIRLPNU.NS",
@@ -1420,7 +1420,7 @@
         "Global Sentiment: NEUTRAL",
         "Trend: BULLISH"
       ],
-      "timestamp": "2026-12-17T02:42:19.802484+00:00"
+      "timestamp": "2026-12-18T01:40:58.590084+00:00"
     },
     "GAIL.NS": {
       "stock": "GAIL.NS",
@@ -1448,7 +1448,7 @@
         "Global Sentiment: NEUTRAL",
         "Trend: NEUTRAL"
       ],
-      "timestamp": "2026-12-17T02:42:19.802493+00:00"
+      "timestamp": "2026-12-18T01:40:58.590090+00:00"
     },
     "IOC.NS": {
       "stock": "IOC.NS",
@@ -1476,7 +1476,7 @@
         "Global Sentiment: NEUTRAL",
         "Trend: NEUTRAL"
       ],
-      "timestamp": "2026-12-17T02:42:19.802500+00:00"
+      "timestamp": "2026-12-18T01:40:58.590096+00:00"
     },
     "ONGC.NS": {
       "stock": "ONGC.NS",
@@ -1504,7 +1504,7 @@
         "Global Sentiment: NEUTRAL",
         "Trend: NEUTRAL"
       ],
-      "timestamp": "2026-12-17T02:42:19.802508+00:00"
+      "timestamp": "2026-12-18T01:40:58.590102+00:00"
     },
     "OIL.NS": {
       "stock": "OIL.NS",
@@ -1532,7 +1532,7 @@
         "Global Sentiment: NEUTRAL",
         "Trend: BEARISH"
       ],
-      "timestamp": "2026-12-17T02:42:19.802515+00:00"
+      "timestamp": "2026-12-18T01:40:58.590112+00:00"
     },
     "RELIANCE.NS": {
       "stock": "RELIANCE.NS",
@@ -1560,7 +1560,7 @@
         "Global Sentiment: NEUTRAL",
         "Trend: NEUTRAL"
       ],
-      "timestamp": "2026-12-17T02:42:19.802522+00:00"
+      "timestamp": "2026-12-18T01:40:58.590118+00:00"
     },
     "VEDL.NS": {
       "stock": "VEDL.NS",
@@ -1588,25 +1588,25 @@
         "Global Sentiment: NEUTRAL",
         "Trend: BEARISH"
       ],
-      "timestamp": "2026-12-17T02:42:19.802530+00:00"
+      "timestamp": "2026-12-18T01:40:58.590126+00:00"
     }
   },
   "market_and_global_sentiment": {
     "section_title": "MARKET & GLOBAL SENTIMENT",
     "indian_market": {
       "classification": "BEARISH",
-      "score": -25.5,
+      "score": -15.9,
       "confidence": "LOW",
       "key_drivers": [
         "UNAVAILABLE"
       ],
       "evidence": [],
       "breadth": {
-        "advances": 1,
-        "declines": 9,
-        "unchanged": 1,
-        "advance_decline_ratio": 0.11,
-        "positive_breadth_pct": 9.1
+        "advances": 3,
+        "declines": 8,
+        "unchanged": 0,
+        "advance_decline_ratio": 0.38,
+        "positive_breadth_pct": 27.3
       },
       "sector_rotation": [
         "Bio-Energy and Capital Goods domestic capex cycle active",
