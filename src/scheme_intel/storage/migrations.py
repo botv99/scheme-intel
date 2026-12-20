@@ -181,6 +181,58 @@ def apply_migrations(conn: sqlite3.Connection) -> List[str]:
         conn.execute("CREATE INDEX IF NOT EXISTS idx_memory_scheme_time ON scheme_memory_events(scheme_id, timestamp);")
         record_migration("011_scheme_memory_events")
 
+    # 12. Dynamic scheme discovery and admin watchlist proposals
+    if "012_dynamic_scheme_discovery" not in already_applied:
+        conn.execute("""
+        CREATE TABLE IF NOT EXISTS dynamic_watchlist_stocks (
+            id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+            scheme_id           TEXT NOT NULL,
+            symbol              TEXT NOT NULL,
+            name                TEXT NOT NULL,
+            aliases             TEXT,
+            screener_id         TEXT,
+            sectors             TEXT,
+            relationship_type   TEXT DEFAULT 'BENEFICIARY',
+            status              TEXT DEFAULT 'CORE',
+            confidence          REAL DEFAULT 1.0,
+            rationale           TEXT,
+            confidential_reason TEXT,
+            contract_value_cr   REAL,
+            benchmark_score     REAL,
+            proposal_id         TEXT,
+            added_at            TEXT NOT NULL,
+            added_by            TEXT,
+            is_active           INTEGER DEFAULT 1,
+            UNIQUE(scheme_id, symbol)
+        );
+        """)
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_dynamic_stocks_scheme ON dynamic_watchlist_stocks(scheme_id);")
+
+        conn.execute("""
+        CREATE TABLE IF NOT EXISTS scheme_watchlist_proposals (
+            id                  TEXT PRIMARY KEY,
+            scheme_id           TEXT NOT NULL,
+            symbol              TEXT NOT NULL,
+            name                TEXT NOT NULL,
+            benchmark_score     REAL NOT NULL,
+            score_breakdown     TEXT NOT NULL,
+            contract_value_cr   REAL,
+            contract_details    TEXT,
+            growth_thesis       TEXT,
+            news_citations      TEXT,
+            ai_reasoning        TEXT,
+            public_rationale    TEXT,
+            status              TEXT NOT NULL DEFAULT 'PENDING_ADMIN_APPROVAL',
+            admin_notes         TEXT,
+            proposed_at         TEXT NOT NULL,
+            resolved_at         TEXT,
+            resolved_by         TEXT
+        );
+        """)
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_proposals_scheme ON scheme_watchlist_proposals(scheme_id);")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_proposals_status ON scheme_watchlist_proposals(status);")
+        record_migration("012_dynamic_scheme_discovery")
+
     conn.commit()
     logger.debug("Applied database schema migrations successfully (%d new).", len(applied))
     return applied

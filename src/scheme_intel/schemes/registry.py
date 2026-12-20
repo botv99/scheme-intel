@@ -34,6 +34,31 @@ class SchemeRegistry:
             except Exception as e:
                 logger.debug("Failed auto-registering Samudra Manthan: %s", e)
 
+        cls.load_dynamic_stocks()
+
+    @classmethod
+    def load_dynamic_stocks(cls) -> None:
+        """Load approved dynamic discovery stocks from storage into registered schemes."""
+        try:
+            from ..discovery.store import DynamicDiscoveryStore
+            store = DynamicDiscoveryStore()
+            stocks = store.load_approved_stocks()
+            for stock in stocks:
+                sid = (getattr(stock, "scheme_id", None) or "").lower()
+                if sid and sid in cls._schemes:
+                    cls._schemes[sid].add_stock(stock)
+        except Exception as e:
+            logger.debug("Failed loading dynamic approved stocks: %s", e)
+
+    @classmethod
+    def add_stock_to_scheme(cls, scheme_id: str, stock: SchemeStock) -> bool:
+        """Dynamically add an approved stock to a registered scheme watchlist."""
+        cls.ensure_defaults()
+        scheme = cls.get(scheme_id)
+        if not scheme:
+            return False
+        return scheme.add_stock(stock)
+
     @classmethod
     def register(cls, scheme: SchemeConfig) -> None:
         """Register a new scheme configuration."""

@@ -540,35 +540,43 @@ export function renderSchemeHeaderMenu(schemeId, switched = false) {
   return lines.join("\n");
 }
 
-export function getSchemeInlineKeyboard(schemeId) {
+export function getSchemeInlineKeyboard(schemeId, isAdmin = false) {
   const sid = (schemeId || "gobardhan").trim().toLowerCase();
-  return {
-    inline_keyboard: [
-      [
-        { text: "📋 WATCHLIST", callback_data: `scheme_action:watchlist:${sid}` },
-        { text: "📈 TRADES", callback_data: `scheme_action:trades:${sid}` }
-      ],
-      [
-        { text: "🧠 RESEARCH", callback_data: `scheme_action:research:${sid}` },
-        { text: "📰 INTELLIGENCE", callback_data: `scheme_action:intelligence:${sid}` }
-      ],
-      [
-        { text: "📊 SNAPSHOT", callback_data: `scheme_action:snapshot:${sid}` },
-        { text: "🔄 SWITCH SCHEME", callback_data: "scheme_action:switch_scheme" }
-      ]
+  const rows = [
+    [
+      { text: "📋 WATCHLIST", callback_data: `scheme_action:watchlist:${sid}` },
+      { text: "📈 TRADES", callback_data: `scheme_action:trades:${sid}` }
+    ],
+    [
+      { text: "🧠 RESEARCH", callback_data: `scheme_action:research:${sid}` },
+      { text: "📰 INTELLIGENCE", callback_data: `scheme_action:intelligence:${sid}` }
+    ],
+    [
+      { text: "📊 SNAPSHOT", callback_data: `scheme_action:snapshot:${sid}` },
+      { text: "🔄 SWITCH SCHEME", callback_data: "scheme_action:switch_scheme" }
     ]
+  ];
+  if (isAdmin) {
+    rows.push([{ text: "👑 Admin Console & Subscriptions", callback_data: "admin:menu" }]);
+  }
+  return {
+    inline_keyboard: rows
   };
 }
 
-export function getBackAndSwitchKeyboard(schemeId = "gobardhan") {
+export function getBackAndSwitchKeyboard(schemeId = "gobardhan", isAdmin = false) {
   const sid = (schemeId || "gobardhan").trim().toLowerCase();
-  return {
-    inline_keyboard: [
-      [
-        { text: "⬅️ Back", callback_data: `scheme_action:menu:${sid}` },
-        { text: "🔄 Switch Scheme", callback_data: "scheme_action:switch_scheme" }
-      ]
+  const rows = [
+    [
+      { text: "⬅️ Back", callback_data: `scheme_action:menu:${sid}` },
+      { text: "🔄 Switch Scheme", callback_data: "scheme_action:switch_scheme" }
     ]
+  ];
+  if (isAdmin) {
+    rows.push([{ text: "👑 Admin Console & Subscriptions", callback_data: "admin:menu" }]);
+  }
+  return {
+    inline_keyboard: rows
   };
 }
 
@@ -602,8 +610,8 @@ export function renderBenchmarkCard(snapshot, isStale = false) {
   );
 }
 
-export function renderStartMenu() {
-  return (
+export function renderStartMenu(isAdmin = false) {
+  let menu = (
     `🤖 *SCHEME-INTEL TERMINAL*\n\n` +
     `📊 *Intelligence Terminal*\n\n` +
     `*Quick Commands:*\n` +
@@ -615,27 +623,47 @@ export function renderStartMenu() {
     `*Deep Research:*\n` +
     `• /research <question> — Deep async investigation`
   );
+
+  if (isAdmin) {
+    menu += (
+      `\n\n*Administrator Controls:*\n` +
+      `• /admin — Platform console & metrics\n` +
+      `• /admin users — User subscriptions & plan tracking\n` +
+      `• /admin subs — Scheme-level subscription breakdown\n` +
+      `• /admin genkey — Generate authorization keys`
+    );
+  }
+
+  return menu;
 }
 
-export function getStartInlineKeyboard(activeScheme = "gobardhan") {
+export function getStartInlineKeyboard(activeScheme = "gobardhan", isAdmin = false) {
   const sid = (activeScheme || "gobardhan").trim().toLowerCase();
+  const rows = [
+    [{ text: "📊 SCHEMES", callback_data: "/schemes" }],
+    [
+      { text: "📋 WATCHLIST", callback_data: `scheme_action:watchlist:${sid}` },
+      { text: "📈 TRADES", callback_data: `scheme_action:trades:${sid}` }
+    ],
+    [
+      { text: "🧠 RESEARCH", callback_data: `scheme_action:research:${sid}` },
+      { text: "📰 INTELLIGENCE", callback_data: `scheme_action:intelligence:${sid}` }
+    ],
+  ];
+
+  if (isAdmin) {
+    rows.push([
+      { text: "👑 Admin Console & Subscriptions", callback_data: "admin:menu" }
+    ]);
+  }
+
   return {
-    inline_keyboard: [
-      [{ text: "📊 SCHEMES", callback_data: "/schemes" }],
-      [
-        { text: "📋 WATCHLIST", callback_data: `scheme_action:watchlist:${sid}` },
-        { text: "📈 TRADES", callback_data: `scheme_action:trades:${sid}` }
-      ],
-      [
-        { text: "🧠 RESEARCH", callback_data: `scheme_action:research:${sid}` },
-        { text: "📰 INTELLIGENCE", callback_data: `scheme_action:intelligence:${sid}` }
-      ],
-    ]
+    inline_keyboard: rows
   };
 }
 
-export function renderHelpMenu() {
-  return (
+export function renderHelpMenu(isAdmin = false) {
+  let menu = (
     `📖 *Scheme-Intel Terminal Commands*\n\n` +
     `*Quick Commands:*\n` +
     `• \`/schemes\` — Select and switch intelligence scheme\n` +
@@ -651,6 +679,20 @@ export function renderHelpMenu() {
     `• \`/research <question>\` — Asynchronous deep policy research\n` +
     `• Natural language questions (e.g. _Compare ONGC and OIL_)`
   );
+
+  if (isAdmin) {
+    menu += (
+      `\n\n*Administrator Commands:*\n` +
+      `• \`/admin\` — Platform dashboard & subscription analytics\n` +
+      `• \`/admin users\` — View Telegram subscribers, active schemes & plans\n` +
+      `• \`/admin subs\` — Aggregated subscriber count by scheme\n` +
+      `• \`/admin keys\` — View active access keys and usage counters\n` +
+      `• \`/admin genkey <scheme> [days] [max_uses]\` — Generate authorization key\n` +
+      `• \`/admin revoke <prefix>\` — Revoke access key`
+    );
+  }
+
+  return menu;
 }
 
 // ============================================================================
@@ -743,7 +785,7 @@ export function renderAvailableSchemesMenu(allSchemes = [], allowedSchemes = [])
   return `📋 *AVAILABLE SCHEMES*\n\n${lines.join("\n")}`;
 }
 
-export function getAvailableSchemesKeyboard(allSchemes = [], allowedSchemes = []) {
+export function getAvailableSchemesKeyboard(allSchemes = [], allowedSchemes = [], isAdmin = false) {
   const allowedSet = new Set((allowedSchemes || []).map((s) => s.trim().toLowerCase()));
   const rows = [];
 
@@ -757,6 +799,11 @@ export function getAvailableSchemesKeyboard(allSchemes = [], allowedSchemes = []
   }
 
   rows.push([{ text: "🔑 Enter Key", callback_data: "action:enter_key" }]);
+
+  if (isAdmin) {
+    rows.push([{ text: "👑 Admin Console & Subscriptions", callback_data: "admin:menu" }]);
+  }
+
   return { inline_keyboard: rows };
 }
 

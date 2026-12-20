@@ -318,6 +318,17 @@ export function resolveIntent(message, activeScheme = "gobardhan") {
     return { intentType: IntentType.MY_ACCESS, executionPath: ExecutionPath.FAST, rawQuery: raw, normalizedQuery: normalized, schemeId: effectiveScheme };
   }
 
+  // Admin Action Callbacks
+  if (raw.startsWith("admin:")) {
+    return {
+      intentType: IntentType.ADMIN,
+      executionPath: ExecutionPath.FAST,
+      rawQuery: raw,
+      normalizedQuery: normalized,
+      schemeId: effectiveScheme,
+    };
+  }
+
   const parts = raw.split(/\s+/);
   const firstToken = parts[0].toLowerCase().split("@")[0];
   const remainder = raw.slice(parts[0].length).trim();

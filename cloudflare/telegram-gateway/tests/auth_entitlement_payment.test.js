@@ -1021,4 +1021,167 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
       globalThis.fetch = originalFetch;
     }
   });
+
+  test("25. Admin special keys: Admin can view bot users, subscription plans per scheme, and schemes breakdown", async () => {
+    const adminId = "admin_user_1"; // in env.ADMIN_USER_IDS
+    const regularId = "regular_user_99";
+    const sentMessages = [];
+    const executionCtx = { waitUntil: (p) => Promise.resolve(p) };
+
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = async (url, opts) => {
+      if (typeof url === "string" && url.includes("/sendMessage")) {
+        const payload = JSON.parse(opts.body);
+        sentMessages.push(payload);
+        return new Response(JSON.stringify({ ok: true, result: { message_id: 200 } }), { status: 200 });
+      }
+      if (typeof url === "string" && url.includes("/answerCallbackQuery")) {
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      }
+      return originalFetch(url, opts);
+    };
+
+    try {
+      // Step A: Admin /start includes special admin console key
+      sentMessages.length = 0;
+      const reqAdminStart = new Request("https://gateway.internal/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Telegram-Bot-Api-Secret-Token": env.TELEGRAM_WEBHOOK_SECRET },
+        body: JSON.stringify({
+          update_id: 7001,
+          message: { from: { id: adminId }, chat: { id: adminId }, text: "/start" },
+        }),
+      });
+      await worker.fetch(reqAdminStart, env, executionCtx);
+      assert.equal(sentMessages.length, 1);
+      const adminStartKeyboard = sentMessages[0].reply_markup?.inline_keyboard || [];
+      const hasAdminKey = adminStartKeyboard.some((row) =>
+        row.some((btn) => btn.callback_data === "admin:menu" && btn.text.includes("Admin Console"))
+      );
+      assert.ok(hasAdminKey, "Admin /start menu must contain Admin Console special key");
+
+      // Step B: Regular user /start does NOT contain admin key
+      sentMessages.length = 0;
+      // Grant regular user key so they are not locked
+      const regKey = await generateAccessKey(env, { schemeIds: ["gobardhan"] });
+      await activateAccessKey(env, { telegramUserId: regularId, rawKey: regKey.plaintextKey });
+
+      const reqUserStart = new Request("https://gateway.internal/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Telegram-Bot-Api-Secret-Token": env.TELEGRAM_WEBHOOK_SECRET },
+        body: JSON.stringify({
+          update_id: 7002,
+          message: { from: { id: regularId }, chat: { id: regularId }, text: "/start" },
+        }),
+      });
+      await worker.fetch(reqUserStart, env, executionCtx);
+      assert.equal(sentMessages.length, 1);
+      const userStartKeyboard = sentMessages[0].reply_markup?.inline_keyboard || [];
+      const userHasAdminKey = userStartKeyboard.some((row) =>
+        row.some((btn) => btn.callback_data === "admin:menu")
+      );
+      assert.equal(userHasAdminKey, false, "Regular user must never see admin console key");
+
+      // Step C: Admin clicks callback_data: "admin:menu"
+      sentMessages.length = 0;
+      const reqAdminMenu = new Request("https://gateway.internal/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Telegram-Bot-Api-Secret-Token": env.TELEGRAM_WEBHOOK_SECRET },
+        body: JSON.stringify({
+          update_id: 7003,
+          callback_query: {
+            id: "cb_1",
+            from: { id: adminId },
+            message: { chat: { id: adminId }, message_id: 50 },
+            data: "admin:menu",
+          },
+        }),
+      });
+      await worker.fetch(reqAdminMenu, env, executionCtx);
+      assert.equal(sentMessages.length, 1);
+      assert.match(sentMessages[0].text, /SCHEME INTEL — ADMIN CONSOLE/i);
+      assert.match(sentMessages[0].text, /Total Users/i);
+      const menuKeyboard = sentMessages[0].reply_markup?.inline_keyboard || [];
+      const hasUsersBtn = menuKeyboard.some((r) => r.some((b) => b.callback_data === "admin:users"));
+      const hasSubsBtn = menuKeyboard.some((r) => r.some((b) => b.callback_data === "admin:subs"));
+      assert.ok(hasUsersBtn, "Admin console must have Users & Subscriptions button");
+      assert.ok(hasSubsBtn, "Admin console must have Schemes Breakdown button");
+
+      // Step D: Admin clicks callback_data: "admin:users" to see users and subscriptions
+      sentMessages.length = 0;
+      const reqAdminUsers = new Request("https://gateway.internal/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Telegram-Bot-Api-Secret-Token": env.TELEGRAM_WEBHOOK_SECRET },
+        body: JSON.stringify({
+          update_id: 7004,
+          callback_query: {
+            id: "cb_2",
+            from: { id: adminId },
+            message: { chat: { id: adminId }, message_id: 51 },
+            data: "admin:users",
+          },
+        }),
+      });
+      await worker.fetch(reqAdminUsers, env, executionCtx);
+      assert.equal(sentMessages.length, 1);
+      const usersText = sentMessages[0].text;
+      assert.match(usersText, /ALL TELEGRAM USERS/i);
+      // Confirms subscription details and schemes are listed
+      assert.match(usersText, /Active Scheme/i);
+      assert.match(usersText, /Subscriptions/i);
+      assert.ok(usersText.includes(regularId), "Must show regular user's Telegram ID");
+      assert.match(usersText, /GOBARDHAN/);
+
+      // Verify users keyboard has filters
+      const usersKeyboard = sentMessages[0].reply_markup?.inline_keyboard || [];
+      const hasActiveFilter = usersKeyboard.some((r) => r.some((b) => b.callback_data === "admin:users:active"));
+      const hasLockedFilter = usersKeyboard.some((r) => r.some((b) => b.callback_data === "admin:users:locked"));
+      assert.ok(hasActiveFilter, "Users card must have Active filter key");
+      assert.ok(hasLockedFilter, "Users card must have Locked filter key");
+
+      // Step E: Admin clicks callback_data: "admin:subs" to see scheme breakdown
+      sentMessages.length = 0;
+      const reqAdminSubs = new Request("https://gateway.internal/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Telegram-Bot-Api-Secret-Token": env.TELEGRAM_WEBHOOK_SECRET },
+        body: JSON.stringify({
+          update_id: 7005,
+          callback_query: {
+            id: "cb_3",
+            from: { id: adminId },
+            message: { chat: { id: adminId }, message_id: 52 },
+            data: "admin:subs",
+          },
+        }),
+      });
+      await worker.fetch(reqAdminSubs, env, executionCtx);
+      assert.equal(sentMessages.length, 1);
+      const subsText = sentMessages[0].text;
+      assert.match(subsText, /SCHEME SUBSCRIPTION BREAKDOWN/i);
+      assert.match(subsText, /Total Subscribers/i);
+      assert.match(subsText, /GOBARdhan/i);
+
+      // Step F: Regular non-admin user trying to click admin:users is blocked
+      sentMessages.length = 0;
+      const reqUnauthorized = new Request("https://gateway.internal/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Telegram-Bot-Api-Secret-Token": env.TELEGRAM_WEBHOOK_SECRET },
+        body: JSON.stringify({
+          update_id: 7006,
+          callback_query: {
+            id: "cb_4",
+            from: { id: regularId },
+            message: { chat: { id: regularId }, message_id: 53 },
+            data: "admin:users",
+          },
+        }),
+      });
+      await worker.fetch(reqUnauthorized, env, executionCtx);
+      assert.equal(sentMessages.length, 1);
+      assert.match(sentMessages[0].text, /Access Restricted/i);
+      assert.ok(!sentMessages[0].text.includes("ALL TELEGRAM USERS"));
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
 });

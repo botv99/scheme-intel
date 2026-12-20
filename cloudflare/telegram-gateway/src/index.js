@@ -320,8 +320,8 @@ export default {
 
     // A2. /help command
     if (resolved.intentType === IntentType.HELP) {
-      const replyText = renderHelpMenu();
-      const replyMarkup = auth.isLocked ? getLockedStartKeyboard() : getBackAndSwitchKeyboard(activeScheme);
+      const replyText = renderHelpMenu(auth.isAdmin);
+      const replyMarkup = auth.isLocked ? getLockedStartKeyboard() : getBackAndSwitchKeyboard(activeScheme, auth.isAdmin);
       if (botToken) {
         ctx.waitUntil(sendMessage(botToken, chatId, replyText, { requestId, replyMarkup }));
       }
@@ -332,7 +332,7 @@ export default {
     if (resolved.intentType === IntentType.SCHEMES || resolved.intentType === IntentType.AVAILABLE_SCHEMES) {
       const allSchemes = await getAllSchemes(env);
       const replyText = renderAvailableSchemesMenu(allSchemes, auth.allowedSchemes);
-      const replyMarkup = getAvailableSchemesKeyboard(allSchemes, auth.allowedSchemes);
+      const replyMarkup = getAvailableSchemesKeyboard(allSchemes, auth.allowedSchemes, auth.isAdmin);
       if (botToken) {
         ctx.waitUntil(sendMessage(botToken, chatId, replyText, { requestId, replyMarkup }));
       }
@@ -497,7 +497,7 @@ export default {
         `• *Active Scheme:* ${activeScheme}\n\n` +
         `*Entitlements:*\n${entLines}`;
 
-      const replyMarkup = auth.isLocked ? getLockedStartKeyboard() : getBackAndSwitchKeyboard(activeScheme);
+      const replyMarkup = auth.isLocked ? getLockedStartKeyboard() : getBackAndSwitchKeyboard(activeScheme, auth.isAdmin);
       if (botToken) {
         ctx.waitUntil(sendMessage(botToken, chatId, replyText, { requestId, replyMarkup }));
       }
@@ -531,8 +531,8 @@ export default {
 
     // C1. Start Menu for Authorized Users
     if (resolved.intentType === IntentType.START) {
-      const replyText = renderStartMenu();
-      const replyMarkup = getStartInlineKeyboard(activeScheme);
+      const replyText = renderStartMenu(auth.isAdmin);
+      const replyMarkup = getStartInlineKeyboard(activeScheme, auth.isAdmin);
       if (botToken) {
         ctx.waitUntil(sendMessage(botToken, chatId, replyText, { requestId, replyMarkup }));
       }
@@ -565,7 +565,7 @@ export default {
       // Persist user selected active scheme in database
       await setUserSelectedScheme(env, auth.user.id, targetScheme);
       const replyText = renderSchemeHeaderMenu(targetScheme, true);
-      const replyMarkup = getSchemeInlineKeyboard(targetScheme);
+      const replyMarkup = getSchemeInlineKeyboard(targetScheme, auth.isAdmin);
       if (botToken) {
         ctx.waitUntil(sendMessage(botToken, chatId, replyText, { requestId, replyMarkup }));
       }
@@ -706,11 +706,11 @@ export default {
               `• Status: ${isStale ? "⚠️ STALE (>26h)" : "🟢 FRESH"}\n` +
               `• Authorized Stocks: ${Object.keys(snapshot.companies || {}).length}\n` +
               `• Qualified Setups: ${(snapshot.qualified_setups || []).length}`;
-            replyMarkup = getBackAndSwitchKeyboard(currentScheme);
+            replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
           case IntentType.STOCK_PROMPT:
             replyText = "🏷️ *Query Help: /stock*\n\nPlease specify a stock symbol: e.g. `/stock GAIL` or `/stock ONGC`";
-            replyMarkup = getBackAndSwitchKeyboard(currentScheme);
+            replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
           case IntentType.STOCK_LOOKUP: {
             const sym = (resolved.symbol || "").toUpperCase();
@@ -737,54 +737,54 @@ export default {
                 `\`${resolved.shortSymbol || resolved.symbol || rawTarget || "Stock"}\` is not in your authorized Scheme-Intel watchlist.\n\n` +
                 `Use /watchlist to see monitored companies.`;
             }
-            replyMarkup = getBackAndSwitchKeyboard(currentScheme);
+            replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
           }
           case IntentType.STOCK_WHY: {
             const comp = snapshot.companies[resolved.symbol] || snapshot.companies[resolved.shortSymbol];
             replyText = comp ? renderWhyCard(comp, isStale) : `Stock \`${resolved.shortSymbol || resolved.symbol}\` not found in authorized watchlist.`;
-            replyMarkup = getBackAndSwitchKeyboard(currentScheme);
+            replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
           }
           case IntentType.STOCK_WHAT: {
             const comp = snapshot.companies[resolved.symbol] || snapshot.companies[resolved.shortSymbol];
             replyText = comp ? renderWhatCard(comp, isStale) : `Stock \`${resolved.shortSymbol || resolved.symbol}\` not found in authorized watchlist.`;
-            replyMarkup = getBackAndSwitchKeyboard(currentScheme);
+            replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
           }
           case IntentType.STOCK_WHEN: {
             const comp = snapshot.companies[resolved.symbol] || snapshot.companies[resolved.shortSymbol];
             replyText = comp ? renderWhenCard(comp, isStale) : `Stock \`${resolved.shortSymbol || resolved.symbol}\` not found in authorized watchlist.`;
-            replyMarkup = getBackAndSwitchKeyboard(currentScheme);
+            replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
           }
           case IntentType.STOCK_WHY_PROMPT:
             replyText = "❓ *Query Help: /why*\n\nPlease specify a stock symbol: e.g. `/why trualt` or `/why ongc`";
-            replyMarkup = getBackAndSwitchKeyboard(currentScheme);
+            replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
           case IntentType.STOCK_WHAT_PROMPT:
             replyText = "⚡ *Query Help: /what*\n\nPlease specify a stock symbol: e.g. `/what praj` or `/what ongc`";
-            replyMarkup = getBackAndSwitchKeyboard(currentScheme);
+            replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
           case IntentType.STOCK_WHEN_PROMPT:
             replyText = "⏱️ *Query Help: /when*\n\nPlease specify a stock symbol: e.g. `/when wabag` or `/when ongc`";
-            replyMarkup = getBackAndSwitchKeyboard(currentScheme);
+            replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
           case IntentType.SCHEME_LOOKUP:
             replyText = renderSchemesCard(snapshot, isStale);
-            replyMarkup = getBackAndSwitchKeyboard(currentScheme);
+            replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
           case IntentType.PERFORMANCE_LOOKUP:
             replyText = renderPerformanceCard(snapshot, isStale);
-            replyMarkup = getBackAndSwitchKeyboard(currentScheme);
+            replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
           case IntentType.BENCHMARK_LOOKUP:
             replyText = renderBenchmarkCard(snapshot, isStale);
-            replyMarkup = getBackAndSwitchKeyboard(currentScheme);
+            replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
           default:
-            replyText = renderStartMenu();
-            replyMarkup = getStartInlineKeyboard(currentScheme);
+            replyText = renderStartMenu(auth.isAdmin);
+            replyMarkup = getStartInlineKeyboard(currentScheme, auth.isAdmin);
             break;
         }
       }

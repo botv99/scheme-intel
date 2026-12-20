@@ -1,0 +1,63 @@
+name: 05 Weekly Scheme Discovery Pipeline
+
+on:
+  schedule:
+    # Every Wednesday at 08:00 AM IST (02:30 UTC)
+    - cron: "30 2 * * 3"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Force execution regardless of current day (bypass Wednesday check)"
+        required: false
+        default: false
+        type: boolean
+      scheme_id:
+        description: "Target specific scheme (leave blank for all registered schemes)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  discovery:
+    name: Weekly Scheme Stock & Contract Discovery
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run Weekly Discovery Engine
+        run: |
+          FORCE_ARG=""
+          if [ "${{ inputs.force }}" = "true" ]; then
+            FORCE_ARG="--force"
+          fi
+          SCHEME_ARG=""
+          if [ -n "${{ inputs.scheme_id }}" ]; then
+            SCHEME_ARG="--scheme ${{ inputs.scheme_id }}"
+          fi
+          python -m scheme_intel.discovery.cli --run --check-schedule --send-telegram $FORCE_ARG $SCHEME_ARG
+        env:
+          PYTHONPATH: src
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_ADMIN_USER_ID: ${{ secrets.TELEGRAM_ADMIN_USER_ID || '' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      - name: Commit discovery state and database changes
+        run: |
+          git config user.name "scheme-intel[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/scheme_intel.db || true
+          git checkout -- . || true
+          git diff --cached --quiet || (git commit -m "chore(discovery): update scheme discovery state [skip ci]" && git push)

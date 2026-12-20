@@ -20,6 +20,7 @@ from ..intelligence_memory.retrieval import FastIntelligenceRetriever
 from ..licensing.service import EntitlementService
 from ..licensing.session import SessionStore
 from ..schemes.registry import SchemeRegistry
+from ..discovery.store import DynamicDiscoveryStore
 from ..intelligence_memory.cards import (
     render_stock_card,
     render_why_card,
@@ -123,6 +124,23 @@ class TelegramMessageRouter:
                 return False
         return True
 
+    def is_admin(self, user_id: Optional[str] = None, chat_id: Optional[str] = None) -> bool:
+        """Check if incoming user/chat is an authorized administrator."""
+        admin_uid = os.getenv("TELEGRAM_ADMIN_USER_ID", "").strip()
+        admin_cid = os.getenv("TELEGRAM_ADMIN_CHAT_ID", "").strip()
+        if admin_uid and user_id and str(user_id) == admin_uid:
+            return True
+        if admin_cid and chat_id and str(chat_id) == admin_cid:
+            return True
+        if not admin_uid and not admin_cid:
+            if self.allowed_user_ids and user_id and str(user_id) in self.allowed_user_ids:
+                return True
+            if self.allowed_chat_ids and chat_id and str(chat_id) in self.allowed_chat_ids:
+                return True
+            if not self.allowed_user_ids and not self.allowed_chat_ids:
+                return True
+        return False
+
     def route_message(
         self,
         text: str,
@@ -155,6 +173,102 @@ class TelegramMessageRouter:
             )
             self.request_store.mark_failed(effective_req_id, "Unauthorized user/chat")
             return "⛔ This Telegram account/chat is not authorized to use Scheme-Intel. (Unauthorized)"
+
+        # 1b. Check for Watchlist Proposal Callbacks (YES / NO)
+        if raw_text.startswith("proposal:"):
+            parts = raw_text.split(":")
+            if len(parts) >= 3:
+                action = parts[1].lower()
+                prop_id = ":".join(parts[2:])
+                disc_store = DynamicDiscoveryStore()
+
+                if not self.is_admin(user_id=user_id, chat_id=chat_id):
+                    logger.warning("[TELEGRAM] Unauthorized proposal action '%s' by user=%s", action, user_id)
+                    response = RouterResponse("⛔ *Permission Denied*\n\nOnly administrators are authorized to approve or reject watchlist additions.")
+                    self.request_store.mark_completed(effective_req_id, response)
+                    return response
+
+                if action in ("approve", "yes"):
+                    stock = disc_store.approve_proposal(prop_id, admin_id=user_id)
+                    if stock:
+                        prop = disc_store.get_proposal(prop_id)
+                        scfg = SchemeRegistry.get(prop.scheme_id) if prop else None
+                        s_name = scfg.name if scfg else (prop.scheme_id.upper() if prop else "SCHEME")
+                        score_val = prop.benchmark_score if prop else 0.0
+                        contract_val = prop.contract_value_cr if prop else None
+                        val_str = f"₹{contract_val:,.1f} Cr" if contract_val else "Tender Award"
+                        response = RouterResponse(
+                            f"✅ *APPROVED: ADDED TO WATCHLIST*\n\n"
+                            f"Stock *{stock.name}* (`{stock.symbol}`) has been officially added to the *{s_name}* watchlist.\n\n"
+                            f"• *Benchmark Score:* `{score_val:.1f}/100`\n"
+                            f"• *Contract Value:* `{val_str}`\n\n"
+                            f"It is now immediately available in `/watchlist`, `/stock {stock.symbol.split('.')[0]}`, and deep research."
+                        )
+                    else:
+                        response = RouterResponse(f"⚠️ Could not approve proposal `{prop_id}` (not found or already resolved).")
+                    self.request_store.mark_completed(effective_req_id, response)
+                    return response
+
+                elif action in ("reject", "no"):
+                    ok = disc_store.reject_proposal(prop_id, admin_id=user_id)
+                    if ok:
+                        response = RouterResponse(f"❌ *REJECTED*\n\nProposal `{prop_id}` has been rejected and will not be added to the watchlist.")
+                    else:
+                        response = RouterResponse(f"⚠️ Could not reject proposal `{prop_id}` (not found).")
+                    self.request_store.mark_completed(effective_req_id, response)
+                    return response
+
+        # 1c. Check for Admin Proposals Commands
+        if raw_text.lower().startswith("/proposals"):
+            if not self.is_admin(user_id=user_id, chat_id=chat_id):
+                response = RouterResponse("⛔ `/proposals` is restricted to administrators.")
+                self.request_store.mark_completed(effective_req_id, response)
+                return response
+            disc_store = DynamicDiscoveryStore()
+            props = disc_store.list_proposals(limit=10)
+            if not props:
+                response = RouterResponse("📋 *PROPOSALS ARCHIVE*\n\nNo candidate proposals found in database.")
+            else:
+                lines = ["📋 *RECENT CANDIDATE PROPOSALS*", ""]
+                for p in props:
+                    status_icon = "⏳" if p.status == "PENDING_ADMIN_APPROVAL" else ("✅" if p.status == "APPROVED" else "❌")
+                    lines.append(f"{status_icon} `{p.proposal_id}`\n• *{p.name}* (`{p.symbol}`) | Score: `{p.benchmark_score:.1f}/100`\n• Status: `{p.status}` | Scheme: `{p.scheme_id}`\n")
+                lines.append("_Use `/proposal <id>` to inspect full unredacted audit breakdown._")
+                response = RouterResponse("\n".join(lines))
+            self.request_store.mark_completed(effective_req_id, response)
+            return response
+
+        if raw_text.lower().startswith(("/proposal ", "/admin_audit ")):
+            if not self.is_admin(user_id=user_id, chat_id=chat_id):
+                response = RouterResponse("⛔ Detailed audit reports are restricted to administrators.")
+                self.request_store.mark_completed(effective_req_id, response)
+                return response
+            target_id = raw_text.split(None, 1)[1].strip()
+            disc_store = DynamicDiscoveryStore()
+            audit = disc_store.get_confidential_audit(target_id, is_admin=True)
+            if audit.status == "NOT_FOUND":
+                response = RouterResponse(f"⚠️ Proposal/Stock `{target_id}` not found in discovery archives.")
+            else:
+                bd = audit.score_breakdown or {}
+                val_txt = f"₹{audit.contract_value_cr:,.1f} Cr" if audit.contract_value_cr else "N/A"
+                lines = [
+                    f"🔒 *CONFIDENTIAL ADMIN AUDIT REPORT*",
+                    f"*{audit.name}* (`{audit.symbol}`) — Scheme: `{audit.scheme_id}`",
+                    f"Status: `{audit.status}`",
+                    "",
+                    f"🎯 *Benchmark Score:* `{audit.benchmark_score or 'N/A'}/100`",
+                    f"• Scheme Relevance: `{bd.get('scheme_relevance', 'N/A')}/25`",
+                    f"• News Coverage: `{bd.get('news_coverage', 'N/A')}/20`",
+                    f"• Contract Value: `{bd.get('contract_value', 'N/A')}/25` ({val_txt})",
+                    f"• Growth Potential: `{bd.get('growth_potential', 'N/A')}/15`",
+                    f"• AI Deterministic: `{bd.get('ai_deterministic', 'N/A')}/15`",
+                    "",
+                    f"📄 *Confidential AI Rationale:*",
+                    f"{audit.confidential_ai_reasoning or 'N/A'}",
+                ]
+                response = RouterResponse("\n".join(lines))
+            self.request_store.mark_completed(effective_req_id, response)
+            return response
 
         # 2. Determine User Session & Active Scheme
         effective_uid = str(user_id or chat_id or "default_user")

@@ -166,6 +166,24 @@ class FastIntelligenceRetriever:
             if comp.name.upper() == key or comp.name.upper().startswith(base_sym):
                 return comp
 
+        # 5. Fallback directly to SchemeRegistry if dynamically added but snapshot not yet regenerated
+        check_sid = (scheme_id or "gobardhan").strip().lower()
+        from ..schemes.registry import SchemeRegistry
+        scfg_fb = SchemeRegistry.get(check_sid)
+        if scfg_fb:
+            stock_fb = scfg_fb.get_stock(symbol_or_short)
+            if stock_fb:
+                return CompanyIntelligence(
+                    symbol=stock_fb.symbol,
+                    short_symbol=stock_fb.symbol.split(".")[0],
+                    name=stock_fb.name,
+                    scheme_id=scfg_fb.id,
+                    scheme_name=scfg_fb.name,
+                    status=stock_fb.status,
+                    relevance="High" if stock_fb.status == "CORE" else "Candidate",
+                    mapping_rationale=stock_fb.rationale,
+                )
+
         return None
 
     def get_watchlist(self, scheme_id: Optional[str] = None) -> List[CompanyIntelligence]:
@@ -189,29 +207,26 @@ class FastIntelligenceRetriever:
         if not scfg:
             return []
 
-        # 1. First attempt to retrieve from loaded snapshot
+        matched = []
+        seen_bases = set()
+
+        # 1. First retrieve from loaded snapshot
         snapshot = self.get_snapshot(scheme_id=norm_sid)
         if snapshot and snapshot.companies:
-            matched = []
-            seen_bases = set()
             for c in snapshot.companies.values():
                 if (c.scheme_id or "").lower() == norm_sid:
                     base = (c.symbol or c.short_symbol or "").split(".")[0].upper()
                     if base and base not in seen_bases:
                         seen_bases.add(base)
                         matched.append(c)
-            if matched:
-                return matched
 
-        # 2. Authoritative fallback directly from SchemeRegistry watchlist definition
+        # 2. Add any SchemeRegistry watchlist members (including newly approved dynamic additions)
         if scfg.watchlist:
-            seen_bases = set()
-            res = []
             for s in scfg.watchlist:
                 base = s.symbol.split(".")[0].upper()
                 if base not in seen_bases:
                     seen_bases.add(base)
-                    res.append(
+                    matched.append(
                         CompanyIntelligence(
                             symbol=s.symbol,
                             short_symbol=s.symbol.split(".")[0],
@@ -220,11 +235,11 @@ class FastIntelligenceRetriever:
                             scheme_name=scfg.name,
                             status=s.status,
                             relevance="High" if s.status == "CORE" else "Candidate",
+                            mapping_rationale=s.rationale,
                         )
                     )
-            return res
 
-        return []
+        return matched
 
     def get_scheme(self, scheme_id: str) -> Optional[SchemeIntelligence]:
         """Fetch scheme intelligence by scheme ID."""

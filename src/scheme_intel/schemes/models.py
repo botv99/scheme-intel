@@ -86,6 +86,7 @@ class SchemeStock(BaseModel):
     evidence: str = ""
     source: str = ""
     last_verified: Optional[str] = None
+    scheme_id: Optional[str] = None
 
 
 class SchemeConfig(BaseModel):
@@ -130,3 +131,10 @@ class SchemeConfig(BaseModel):
     def is_company_in_universe(self, symbol_or_name: str) -> bool:
         """Verify whether a company is an authorized member of this scheme's research universe."""
         return self.get_stock(symbol_or_name) is not None
+
+    def add_stock(self, stock: SchemeStock) -> bool:
+        """Add a stock to this scheme's active watchlist if not already present."""
+        if not self.get_stock(stock.symbol):
+            self.watchlist.append(stock)
+            return True
+        return False
