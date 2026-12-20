@@ -98,6 +98,7 @@ class SchemeIntelligence(BaseModel):
     quality_gate_passed: bool = True
     quality_gate_status: str = "PASS"
     quality_gate_notes: List[str] = Field(default_factory=list)
+    pharma_cdmo_meta: Optional[Dict[str, Any]] = None
 
 
 class PerformanceIntelligence(BaseModel):

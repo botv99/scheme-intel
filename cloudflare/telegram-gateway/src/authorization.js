@@ -46,7 +46,7 @@ export async function getTelegramAuth(env, { userId, chatId = null, username = n
   let allowedSchemes = [];
   if (isAdmin) {
     // Admins have access to all schemes
-    allowedSchemes = ["gobardhan", "samudra_manthan", "green_hydrogen", "solar_mission"];
+    allowedSchemes = ["gobardhan", "samudra_manthan", "pharma_cdmo", "green_hydrogen", "solar_mission"];
   } else {
     allowedSchemes = entitlements.map((e) => e.scheme_id.trim().toLowerCase());
   }

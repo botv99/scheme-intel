@@ -150,11 +150,15 @@ def _detect_segment(text: str) -> str:
     return "Bio-Energy"
 
 
-def classify(article: Article, companies: list[dict]) -> Catalyst | None:
+def classify(article: Article, companies: list[dict], scheme_id: Optional[str] = None) -> Catalyst | None:
     """
     Classify an article into one of the 19 Stage 1 catalyst classifications.
-    Returns an enriched Catalyst object containing all required Stage 1 fields.
+    When scheme_id == 'pharma_cdmo', evaluates the 6 CDMO-specific categories first
+    and falls back to the existing 19 categories if none match.
     """
+    if scheme_id and scheme_id.strip().lower() == "pharma_cdmo":
+        return classify_cdmo(article, companies)
+
     text = f"{article.title} {article.summary}".lower()
 
     # Match strongest material event pattern
@@ -217,4 +221,253 @@ def classify(article: Article, companies: list[dict]) -> Catalyst | None:
         related_scheme=scheme,
         related_sector=sector,
         source_tier=tier,
+    )
+
+
+# ------------------------------------------------------------------
+# Pharma CDMO-specific 6 Catalyst Categories (isolated extension)
+# Leaves the existing 19 MATERIAL_EVENTS categories completely intact.
+# ------------------------------------------------------------------
+CDMO_CATALYST_SPECS: dict[str, dict] = {
+    "USFDA_WL_OR_OAI": {
+        "score": 95,
+        "severity": "CRITICAL_BEARISH",
+        "persistent": True,
+        "sentiment": "negative",
+        "duration": "long-term",
+        "terms": ("warning letter", "official action indicated", "usfda oai", " oai ", "import alert"),
+    },
+    "USFDA_EIR_CLEARED": {
+        "score": 90,
+        "severity": "HIGH_BULLISH",
+        "persistent": False,
+        "sentiment": "positive",
+        "duration": "medium-term",
+        "resolves": "USFDA_FORM_483",
+        "terms": (
+            "eir cleared",
+            "eir received",
+            "eir issued",
+            "establishment inspection report",
+            "usfda eir",
+            "nai",
+            "no action indicated",
+            "inspection closed",
+        ),
+    },
+    "USFDA_FORM_483": {
+        "score": 88,
+        "severity": "WATCH_SWING_DIP",
+        "persistent": True,
+        "sentiment": "negative",
+        "duration": "medium-term",
+        "terms": ("form 483", "usfda 483", "fda 483", "observations issued", "483 observation"),
+    },
+    "PROMOTER_PLEDGE_SELL": {
+        "score": 85,
+        "severity": "GOVERNANCE_RED_FLAG",
+        "persistent": True,
+        "sentiment": "negative",
+        "duration": "long-term",
+        "terms": ("promoter pledge", "pledge invoked", "pledged shares", "promoter stake sale", "promoter sell", "promoter stake trim"),
+    },
+    "KSM_TARIFF_BIOSECURE_SHIFT": {
+        "score": 85,
+        "severity": "SECTOR_MACRO",
+        "persistent": True,
+        "sentiment": "neutral",
+        "duration": "long-term",
+        "terms": (
+            "biosecure",
+            "biotechnology company of concern",
+            "section 232 pharmaceutical",
+            "pharmaceutical tariff",
+            "anti-dumping",
+            "bulk drug pli",
+            "ksm",
+            "india-us interim pact",
+            "india-us trade",
+            "ceta",
+            "cepa",
+            "eu fta",
+            "wuxi",
+        ),
+    },
+    "PLANT_COMMISSIONING": {
+        "score": 82,
+        "severity": "DUAL_HORIZON_COMMISSIONING_DIP",
+        "persistent": True,
+        "sentiment": "neutral",
+        "duration": "long-term",
+        "terms": ("commissioning", "commissioned", "commercial supplies", "commercial start", "cgmp-4", "unit 3 ramp", "unit 4", "bidar block 2"),
+    },
+}
+
+PERSISTENT_CDMO_CATEGORIES: frozenset[str] = frozenset(
+    cat for cat, spec in CDMO_CATALYST_SPECS.items() if spec["persistent"]
+)
+
+CDMO_RESOLUTION_MAP: dict[str, str] = {
+    cat: str(spec["resolves"])
+    for cat, spec in CDMO_CATALYST_SPECS.items()
+    if spec.get("resolves")
+}
+
+
+def _match_cdmo_term(padded_text: str, term: str) -> bool:
+    if term.startswith(" ") or term.endswith(" "):
+        return term in padded_text
+    if term.isalpha() and len(term) <= 4:
+        return re.search(rf"\b{re.escape(term)}\b", padded_text) is not None
+    return term in padded_text
+
+
+def _map_ksm_tariff_stock_impacts(text: str, memory: Optional[dict] = None) -> dict[str, dict]:
+    """Auto-map macro KSM/tariff/BIOSECURE impact using Stage 1 pharma_cdmo memory tags."""
+    if memory is None:
+        try:
+            from .schemes.pharma_cdmo.memory import load_pharma_cdmo_memory
+            memory = load_pharma_cdmo_memory()
+        except Exception:
+            return {}
+
+    impacts: dict[str, dict] = {}
+    is_ksm_event = any(k in text for k in ("ksm", "anti-dumping", "bulk drug pli", "api"))
+    is_us_event = any(k in text for k in ("biosecure", "section 232", "india-us", "wuxi", "tariff"))
+    is_uk_event = "ceta" in text
+    is_canada_event = "cepa" in text
+    is_eu_event = "eu fta" in text
+
+    for stock in memory.get("stocks", []):
+        sym = str(stock.get("symbol", ""))
+        ksm_risk = str(stock.get("ksm_risk", "Moderate"))
+        trade_deals = list(stock.get("trade_deal_beneficiaries", []))
+        deals_lower = " ".join(d.lower() for d in trade_deals)
+
+        notes: list[str] = []
+        if is_ksm_event:
+            ksm_lower = ksm_risk.lower()
+            if "low" in ksm_lower:
+                notes.append("Insulated/positive (Low KSM risk, backward integrated)")
+            elif "high" in ksm_lower:
+                notes.append("Input cost watch (High KSM risk, API buyer)")
+            else:
+                notes.append("Moderate KSM exposure")
+
+        if is_us_event and ("india-us" in deals_lower or "us " in deals_lower):
+            notes.append("US trade / BIOSECURE beneficiary")
+        if is_uk_event and "uk" in deals_lower:
+            notes.append("India-UK CETA beneficiary")
+        if is_canada_event and "canada" in deals_lower:
+            notes.append("India-Canada CEPA beneficiary")
+        if is_eu_event and "eu" in deals_lower:
+            notes.append("India-EU FTA beneficiary")
+
+        impacts[sym] = {
+            "name": stock.get("name", ""),
+            "tier": stock.get("tier", ""),
+            "ksm_risk": ksm_risk,
+            "trade_deal_beneficiaries": trade_deals,
+            "impact_note": "; ".join(notes) if notes else "Monitor macro spillover",
+        }
+    return impacts
+
+
+def classify_cdmo(
+    article: Article,
+    companies: Optional[list[dict]] = None,
+    memory: Optional[dict] = None,
+) -> Catalyst | None:
+    """
+    Classify an article for the isolated pharma_cdmo scheme using the 6 CDMO-specific
+    persistent/resolution catalyst rules, falling back to the 19 existing categories.
+    """
+    raw_text = f"{article.title} {article.summary}".lower()
+    padded_text = f" {raw_text} "
+
+    if companies is None:
+        try:
+            from .schemes.pharma_cdmo.memory import load_pharma_cdmo_memory
+            mem = memory if memory is not None else load_pharma_cdmo_memory()
+            companies = [
+                {
+                    "name": s["name"],
+                    "symbol": s["symbol"],
+                    "aliases": [s["symbol"].split(".")[0], *s.get("aliases", [])],
+                }
+                for s in mem.get("stocks", [])
+            ]
+        except Exception:
+            companies = []
+
+    matched_cat: Optional[str] = None
+    matched_term = ""
+    for cat in (
+        "USFDA_WL_OR_OAI",
+        "USFDA_EIR_CLEARED",
+        "USFDA_FORM_483",
+        "PROMOTER_PLEDGE_SELL",
+        "KSM_TARIFF_BIOSECURE_SHIFT",
+        "PLANT_COMMISSIONING",
+    ):
+        spec = CDMO_CATALYST_SPECS[cat]
+        for term in spec["terms"]:
+            if _match_cdmo_term(padded_text, term):
+                matched_cat = cat
+                matched_term = term.strip()
+                break
+        if matched_cat:
+            break
+
+    if not matched_cat:
+        return classify(article, companies, scheme_id=None)
+
+    spec = CDMO_CATALYST_SPECS[matched_cat]
+    names: list[str] = []
+    for company in companies:
+        aliases = [company["name"], *company.get("aliases", [])]
+        if any(alias.lower() in raw_text for alias in aliases if alias):
+            names.append(company["name"])
+
+    tier = resolve_source_tier(article.source, article.url)
+    if tier == 3 and getattr(article, "source_tier", None) is not None and article.source_tier != 3:
+        tier = article.source_tier
+
+    data_integrity_flag: Optional[bool] = None
+    observation_type: Optional[str] = None
+    if matched_cat == "USFDA_FORM_483":
+        data_integrity_flag = "data integrity" in raw_text
+        observation_type = "data_integrity" if data_integrity_flag else "procedural"
+
+    resolves_category = spec.get("resolves")
+    stock_impacts = _map_ksm_tariff_stock_impacts(raw_text, memory=memory) if matched_cat == "KSM_TARIFF_BIOSECURE_SHIFT" else {}
+
+    pub_iso = article.published_at.isoformat() if article.published_at else None
+    rationale = f"Detected CDMO catalyst {matched_cat} ('{matched_term}') in {article.source}."
+    if observation_type:
+        rationale += f" Observation type: {observation_type}."
+
+    return Catalyst(
+        article=article,
+        score=int(spec["score"]),
+        category=matched_cat,
+        rationale=rationale,
+        companies=tuple(names),
+        catalyst_type=matched_cat,
+        headline=article.title,
+        published_at=pub_iso,
+        event_date=pub_iso[:10] if pub_iso else None,
+        confidence=float(spec["score"]),
+        sentiment_label=str(spec["sentiment"]),
+        expected_duration=str(spec["duration"]),
+        affected_business_segment="Pharma CDMO/CRDMO/CMO",
+        related_scheme="pharma_cdmo",
+        related_sector="Pharmaceuticals / CDMO",
+        source_tier=tier,
+        severity=str(spec["severity"]),
+        persistent=bool(spec["persistent"]),
+        data_integrity_flag=data_integrity_flag,
+        observation_type=observation_type,
+        resolves_category=str(resolves_category) if resolves_category else None,
+        stock_impacts=stock_impacts,
     )

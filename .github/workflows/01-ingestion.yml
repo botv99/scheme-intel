@@ -23,7 +23,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Run market & policy ingestion layer
-        run: python -m scheme_intel.ingest
+        run: python -m scheme_intel.ingest --include-schemes pharma_cdmo
         env:
           PYTHONPATH: src
       - name: Store canonical raw ingestion snapshot

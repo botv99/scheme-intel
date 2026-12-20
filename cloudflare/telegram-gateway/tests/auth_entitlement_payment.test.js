@@ -16,6 +16,8 @@ import { createPaymentOrder, findOrder, completeOrderAndGrantEntitlements, Order
 import { RazorpayProvider } from "../src/payments/razorpay.js";
 import { handlePaymentWebhook } from "../src/payments/webhook.js";
 import { handleAdminCommand } from "../src/admin.js";
+import { resolveIntent, IntentType, ExecutionPath } from "../src/resolver.js";
+import { renderMoatCard, renderTimelineCard, renderBlockersCard } from "../src/snapshot.js";
 
 // Helper to construct test environment
 function makeTestEnv(overrides = {}) {
@@ -1180,6 +1182,155 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
       assert.equal(sentMessages.length, 1);
       assert.match(sentMessages[0].text, /Access Restricted/i);
       assert.ok(!sentMessages[0].text.includes("ALL TELEGRAM USERS"));
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  function makePharmaSnapshot() {
+    return {
+      snapshot_id: "SNAP-TEST-PHARMA",
+      generated_at: new Date().toISOString(),
+      scheme_ids: ["gobardhan", "pharma_cdmo"],
+      schemes: {
+        gobardhan: { scheme_id: "gobardhan", name: "GOBARdhan", watchlist_count: 7 },
+        pharma_cdmo: {
+          scheme_id: "pharma_cdmo",
+          name: "Pharma CDMO, CRDMO & CMO",
+          watchlist_count: 14,
+          pharma_cdmo_meta: {
+            scheme_id: "pharma_cdmo",
+            stocks: {
+              BLUEJET: {
+                name: "Blue Jet Healthcare",
+                symbol: "BLUEJET.NS",
+                tier: "GREEN",
+                action: "Concentrate",
+                segment: "CDMO",
+                ttm_pe: 32.7,
+                ttm_pe_note: "~32.7",
+                valuation: "Undervalued/Fair",
+                roce: 26.1,
+                guidance: "25-30% (1yr)",
+                niches: "2/5",
+                niches_detail: "2B: Peptides, GLP-1",
+                usfda_status: "USFDA Clean",
+                ksm_risk: "Low (Strong BI)",
+                concentration_risk: "Very high GE Healthcare (~63% hist.) concentration",
+                upgrade_blocker: null,
+              },
+              SENORES: {
+                name: "Senores Pharmaceuticals",
+                symbol: "SENORES.NS",
+                tier: "YELLOW",
+                action: "Watch",
+                segment: "CDMO",
+                ttm_pe: 40.6,
+                ttm_pe_note: "~40.6",
+                valuation: "Fairly Valued",
+                roce: 15.1,
+                guidance: "30-40% (1yr)",
+                niches: "2/5",
+                niches_detail: "2B: Peptides, GLP-1",
+                usfda_status: "US Atlanta USFDA plant",
+                ksm_risk: "Moderate",
+                concentration_risk: "Elevated debtor days (187)",
+                upgrade_blocker: "Debtor days (187) must drop below 120.",
+              },
+            },
+            timeline_events: [
+              { month: "2027-01", fiscal_quarter: "Q4 FY27", events: ["OMB BIOSECURE BCC list fallout."] },
+              { month: "2027-02", fiscal_quarter: "Q4 FY27", events: ["Union Budget FY28 (Feb 1)."] },
+            ],
+            excluded_orange_watchlist: [
+              { name: "Cohance Lifesciences", pledge_pct: 94.6, reason: "94.6% promoter pledge." },
+            ],
+          },
+        },
+      },
+      companies: {},
+    };
+  }
+
+  test("26. /moat BLUEJET resolves FAST, renders card from pharma_cdmo_meta, and blocks gobardhan-only user", async () => {
+    const resolved = resolveIntent("/moat BLUEJET", "pharma_cdmo");
+    assert.equal(resolved.intentType, IntentType.MOAT_LOOKUP);
+    assert.equal(resolved.executionPath, ExecutionPath.FAST);
+    assert.equal(resolved.schemeId, "pharma_cdmo");
+    assert.equal(resolved.shortSymbol, "BLUEJET");
+
+    const card = renderMoatCard(makePharmaSnapshot(), "BLUEJET");
+    assert.match(card, /BLUEJET/);
+    assert.match(card, /GREEN/);
+    assert.match(card, /~32\.7/);
+    assert.match(card, /GE Healthcare/);
+
+    // Scheme isolation: gobardhan-only user hitting /moat BLUEJET is blocked
+    const gobAuth = { isAdmin: false, allowedSchemes: ["gobardhan"] };
+    assert.equal(checkSchemeAccess(gobAuth, "pharma_cdmo"), false);
+    const adminAuth = { isAdmin: true, allowedSchemes: ["gobardhan", "samudra_manthan", "pharma_cdmo"] };
+    assert.equal(checkSchemeAccess(adminAuth, "pharma_cdmo"), true);
+    assert.equal(getStockScheme("ACUTAAS"), "pharma_cdmo");
+    assert.equal(getStockScheme("AMIORG"), "pharma_cdmo");
+  });
+
+  test("27. /timeline resolves FAST, renders current+next-2-month events, and enforces scheme isolation", async () => {
+    const resolved = resolveIntent("/timeline", "pharma_cdmo");
+    assert.equal(resolved.intentType, IntentType.TIMELINE_LOOKUP);
+    assert.equal(resolved.executionPath, ExecutionPath.FAST);
+    assert.equal(resolved.schemeId, "pharma_cdmo");
+
+    const snap = makePharmaSnapshot();
+    const card = renderTimelineCard(snap, new Date("2026-12-20T00:00:00Z"));
+    assert.match(card, /2027-01/);
+    assert.match(card, /BIOSECURE/);
+    assert.match(card, /2027-02/);
+
+    // Filtered snapshot for gobardhan-only user strips pharma_cdmo_meta
+    const filtered = filterSnapshotForUser(snap, ["gobardhan"], false);
+    assert.equal(filtered.schemes.pharma_cdmo, undefined);
+    assert.match(renderTimelineCard(filtered), /Pending/i);
+  });
+
+  test("28. /blockers resolves FAST, lists YELLOW upgrade blockers, and enforces scheme isolation", async () => {
+    const resolved = resolveIntent("/blockers", "pharma_cdmo");
+    assert.equal(resolved.intentType, IntentType.BLOCKERS_LOOKUP);
+    assert.equal(resolved.executionPath, ExecutionPath.FAST);
+    assert.equal(resolved.schemeId, "pharma_cdmo");
+
+    const snap = makePharmaSnapshot();
+    const card = renderBlockersCard(snap);
+    assert.match(card, /YELLOW WATCH UPGRADE BLOCKERS/i);
+    assert.match(card, /SENORES/);
+    assert.match(card, /Debtor days \(187\) must drop below 120/);
+
+    // Worker-level scheme isolation check: gobardhan-only user gets scheme-locked card
+    const sentMessages = [];
+    const executionCtx = { waitUntil: (p) => Promise.resolve(p) };
+    const keyRes = await generateAccessKey(env, { schemeIds: ["gobardhan"], maxUses: 1, durationDays: 30, createdBy: "admin" });
+    await activateAccessKey(env, { rawKey: keyRes.plaintextKey, telegramUserId: "gob_only_cdmo_test" });
+
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = async (url, opts) => {
+      if (typeof url === "string" && url.includes("/sendMessage")) {
+        sentMessages.push(JSON.parse(opts.body));
+        return new Response(JSON.stringify({ ok: true, result: { message_id: 201 } }), { status: 200 });
+      }
+      return originalFetch(url, opts);
+    };
+    try {
+      const req = new Request("https://gateway.internal/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Telegram-Bot-Api-Secret-Token": env.TELEGRAM_WEBHOOK_SECRET },
+        body: JSON.stringify({
+          update_id: 7010,
+          message: { from: { id: "gob_only_cdmo_test" }, chat: { id: "gob_only_cdmo_test" }, text: "/blockers" },
+        }),
+      });
+      await worker.fetch(req, env, executionCtx);
+      assert.equal(sentMessages.length, 1);
+      assert.match(sentMessages[0].text, /LOCKED|ACCESS|RESTRICTED|SUBSCRIBE/i);
+      assert.ok(!sentMessages[0].text.includes("Debtor days (187)"));
     } finally {
       globalThis.fetch = originalFetch;
     }

@@ -4,7 +4,7 @@ Identifies fatal flaws, false breakout traps, overhead resistance, and defines w
 """
 from __future__ import annotations
 
-from typing import List, Optional
+from typing import Any, List, Optional
 from .base import BaseAgent
 from ..models import CandidateSetup, EvidenceItem, BullThesis, BearThesis
 from ...logger import get_logger
@@ -33,6 +33,9 @@ class BearAgent(BaseAgent):
         candidate: CandidateSetup,
         evidence: List[EvidenceItem],
         bull_thesis: Optional[BullThesis] = None,
+        scheme_id: Optional[str] = None,
+        active_catalysts: Optional[List[Any]] = None,
+        current_date: Optional[Any] = None,
     ) -> BearThesis:
         bull_context = ""
         if bull_thesis:
@@ -44,9 +47,21 @@ class BearAgent(BaseAgent):
                 f"Key Arguments: {'; '.join(bull_thesis.technical_arguments[:2])}\n"
             )
 
+        dossier_text = self.format_dossier_text(
+            candidate,
+            evidence,
+            scheme_id=scheme_id,
+            active_catalysts=active_catalysts,
+            current_date=current_date,
+        )
+        system_prompt = BEAR_SYSTEM_PROMPT
+        if (scheme_id or "").strip().lower() == "pharma_cdmo":
+            from ...schemes.pharma_cdmo.ai_context import PHARMA_CDMO_BEAR_PROMPT_EXTENSION
+            system_prompt = f"{BEAR_SYSTEM_PROMPT}\n{PHARMA_CDMO_BEAR_PROMPT_EXTENSION}"
+
         prompt = (
             f"Critique and stress-test the proposed swing trade for {candidate.stock.name} ({candidate.stock.symbol}).\n\n"
-            f"{self.format_dossier_text(candidate, evidence)}\n"
+            f"{dossier_text}\n"
             f"{bull_context}\n\n"
             "Formulate a rigorous BearThesis attacking the trade structure, catalyst durability, and technical vulnerabilities."
         )
@@ -55,7 +70,7 @@ class BearAgent(BaseAgent):
             return self.provider.generate_structured(
                 prompt=prompt,
                 schema=BearThesis,
-                system_prompt=BEAR_SYSTEM_PROMPT,
+                system_prompt=system_prompt,
                 temperature=0.2,
                 caller="BearAgent",
             )

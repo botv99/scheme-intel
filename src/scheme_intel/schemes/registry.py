@@ -34,6 +34,13 @@ class SchemeRegistry:
             except Exception as e:
                 logger.debug("Failed auto-registering Samudra Manthan: %s", e)
 
+        if "pharma_cdmo" not in cls._schemes:
+            try:
+                from .pharma_cdmo.config import PHARMA_CDMO_CONFIG
+                cls.register(PHARMA_CDMO_CONFIG)
+            except Exception as e:
+                logger.debug("Failed auto-registering Pharma CDMO: %s", e)
+
         cls.load_dynamic_stocks()
 
     @classmethod

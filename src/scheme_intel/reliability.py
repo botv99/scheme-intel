@@ -95,24 +95,127 @@ def _articles_match(a: Article, b: Article, threshold: float = 0.72) -> bool:
 # ------------------------------------------------------------------
 
 
-def is_stale(published_at: datetime | str | None, max_age_hours: int = 72) -> bool:
-    """Check if an article or catalyst publication timestamp is older than max_age_hours."""
+PERSISTENT_MAX_AGE_DAYS = 180
+PERSISTENT_CDMO_CATEGORIES = frozenset({
+    "USFDA_WL_OR_OAI",
+    "USFDA_FORM_483",
+    "PLANT_COMMISSIONING",
+    "PROMOTER_PLEDGE_SELL",
+    "KSM_TARIFF_BIOSECURE_SHIFT",
+})
+CATALYST_RESOLVERS = {
+    "USFDA_EIR_CLEARED": "USFDA_FORM_483",
+}
+
+
+def _parse_dt(published_at: datetime | str | None) -> Optional[datetime]:
     if published_at is None:
-        return False
-    now = datetime.now(timezone.utc)
+        return None
     if isinstance(published_at, str):
         try:
-            # Handle ISO string
             dt = datetime.fromisoformat(published_at.replace("Z", "+00:00"))
         except ValueError:
-            return False
+            return None
     else:
         dt = published_at
-
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
+    return dt
 
+
+def is_stale(published_at: datetime | str | None, max_age_hours: int = 72) -> bool:
+    """Check if an article or catalyst publication timestamp is older than max_age_hours."""
+    dt = _parse_dt(published_at)
+    if dt is None:
+        return False
+    now = datetime.now(timezone.utc)
     return (now - dt) > timedelta(hours=max_age_hours)
+
+
+def is_persistent_catalyst(catalyst: Catalyst) -> bool:
+    """Return True if a catalyst carries persistent=True or is in the persistent CDMO set."""
+    if getattr(catalyst, "persistent", False):
+        return True
+    cat_key = (getattr(catalyst, "catalyst_type", "") or getattr(catalyst, "category", "")).strip().upper()
+    return cat_key in PERSISTENT_CDMO_CATEGORIES
+
+
+def is_catalyst_stale(
+    catalyst: Catalyst,
+    max_age_hours: int = 72,
+    persistent_max_age_days: int = PERSISTENT_MAX_AGE_DAYS,
+    reference_time: Optional[datetime] = None,
+) -> bool:
+    """
+    Scoped stale check:
+    - Persistent catalysts (persistent=True or persistent CDMO categories) stay active
+      for up to persistent_max_age_days (default 180 days) instead of expiring at 72h.
+    - All other catalysts keep the exact existing 72-hour expiration window.
+    """
+    pub = catalyst.published_at or (catalyst.article.published_at if catalyst.article else None)
+    dt = _parse_dt(pub)
+    if dt is None:
+        return False
+    now = reference_time if reference_time is not None else datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
+
+    effective_hours = persistent_max_age_days * 24 if is_persistent_catalyst(catalyst) else max_age_hours
+    return (now - dt) > timedelta(hours=effective_hours)
+
+
+def resolve_active_catalysts(
+    catalysts: list[Catalyst],
+    reference_time: Optional[datetime] = None,
+    max_age_hours: int = 72,
+    persistent_max_age_days: int = PERSISTENT_MAX_AGE_DAYS,
+) -> list[Catalyst]:
+    """
+    Filter catalysts keeping active ones only:
+    - Non-persistent catalysts expire after max_age_hours (72h).
+    - Persistent catalysts survive up to persistent_max_age_days (180d) UNLESS
+      cleared by a newer resolving catalyst for the same company/symbol
+      (e.g., USFDA_EIR_CLEARED clears an active USFDA_FORM_483).
+    """
+    # Track latest resolving timestamp per (target_category, company_key)
+    latest_resolutions: dict[tuple[str, str], datetime] = {}
+    for cat in catalysts:
+        cat_type = (cat.catalyst_type or cat.category).strip().upper()
+        target_cat = cat.resolves_category or CATALYST_RESOLVERS.get(cat_type)
+        if not target_cat:
+            continue
+        target_cat = target_cat.strip().upper()
+        dt = _parse_dt(cat.published_at or (cat.article.published_at if cat.article else None))
+        if dt is None:
+            continue
+        for comp in cat.companies or ():
+            key = (target_cat, comp.strip().lower())
+            prev = latest_resolutions.get(key)
+            if prev is None or dt >= prev:
+                latest_resolutions[key] = dt
+
+    active: list[Catalyst] = []
+    for cat in catalysts:
+        if is_catalyst_stale(
+            cat,
+            max_age_hours=max_age_hours,
+            persistent_max_age_days=persistent_max_age_days,
+            reference_time=reference_time,
+        ):
+            continue
+
+        cat_type = (cat.catalyst_type or cat.category).strip().upper()
+        dt = _parse_dt(cat.published_at or (cat.article.published_at if cat.article else None))
+        resolved = False
+        if dt is not None and cat.companies:
+            for comp in cat.companies:
+                resolver_dt = latest_resolutions.get((cat_type, comp.strip().lower()))
+                if resolver_dt is not None and resolver_dt >= dt:
+                    resolved = True
+                    break
+        if not resolved:
+            active.append(cat)
+    return active
 
 
 def format_corroboration_narrative(lead: Article, cluster: list[Article]) -> str:
@@ -428,8 +531,8 @@ class SourceReliabilityTracker:
         sentiment = self.analyse_sentiment(sentiment_text)
         sentiment_adj = sentiment.net * 0.1
 
-        # 4. Stale check
-        stale = is_stale(catalyst.article.published_at, max_age_hours=72)
+        # 4. Stale check (persistent CDMO catalysts stay active up to 180d; others expire at 72h)
+        stale = is_catalyst_stale(catalyst, max_age_hours=72)
         stale_factor = 0.85 if stale else 1.0
 
         # Combine

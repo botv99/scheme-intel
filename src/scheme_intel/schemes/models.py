@@ -67,6 +67,9 @@ class SchemeSource(BaseModel):
     trust_level: int = 1
     refresh_frequency: str = "4h"
     parser: Optional[str] = None
+    weight: Optional[float] = None
+    keywords: List[str] = Field(default_factory=list)
+    tickers: List[str] = Field(default_factory=list)
 
     @property
     def source_type(self) -> str:

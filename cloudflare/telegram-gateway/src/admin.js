@@ -96,7 +96,7 @@ function renderAdminUsersCard(profiles, filter = "all") {
       } else if (p.activeEntitlements.length > 0) {
         lines.push(`• *Subscriptions (${p.activeEntitlements.length}):*`);
         for (const e of p.activeEntitlements) {
-          const schemeIcon = e.scheme_id === "samudra_manthan" ? "🌊" : (e.scheme_id === "gobardhan" ? "🌱" : "⚡");
+          const schemeIcon = e.scheme_id === "samudra_manthan" ? "🌊" : (e.scheme_id === "gobardhan" ? "🌱" : (e.scheme_id === "pharma_cdmo" ? "💊" : "⚡"));
           const schemeName = e.scheme_id.replace(/_/g, " ").toUpperCase();
           const exp = e.expires_at ? new Date(e.expires_at).toLocaleDateString("en-GB") : "Ongoing";
 
@@ -155,7 +155,7 @@ async function renderAdminSubsCard(env) {
   for (const s of allSchemes || []) {
     schemeStats[s.scheme_id] = {
       name: s.name,
-      icon: s.scheme_id === "samudra_manthan" ? "🌊" : (s.scheme_id === "gobardhan" ? "🌱" : "⚡"),
+      icon: s.scheme_id === "samudra_manthan" ? "🌊" : (s.scheme_id === "gobardhan" ? "🌱" : (s.scheme_id === "pharma_cdmo" ? "💊" : "⚡")),
       totalSubscribers: 0,
       keySubscribers: 0,
       paidSubscribers: 0,
@@ -165,11 +165,11 @@ async function renderAdminSubsCard(env) {
   }
 
   // Ensure default schemes are tracked
-  for (const sid of ["gobardhan", "samudra_manthan", "green_hydrogen", "solar_mission"]) {
+  for (const sid of ["gobardhan", "samudra_manthan", "pharma_cdmo", "green_hydrogen", "solar_mission"]) {
     if (!schemeStats[sid]) {
       schemeStats[sid] = {
         name: sid.replace(/_/g, " ").toUpperCase(),
-        icon: sid === "samudra_manthan" ? "🌊" : (sid === "gobardhan" ? "🌱" : "⚡"),
+        icon: sid === "samudra_manthan" ? "🌊" : (sid === "gobardhan" ? "🌱" : (sid === "pharma_cdmo" ? "💊" : "⚡")),
         totalSubscribers: 0,
         keySubscribers: 0,
         paidSubscribers: 0,

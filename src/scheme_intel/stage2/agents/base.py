@@ -72,7 +72,14 @@ class BaseAgent:
 
         return items
 
-    def format_dossier_text(self, candidate: CandidateSetup, evidence: List[EvidenceItem]) -> str:
+    def format_dossier_text(
+        self,
+        candidate: CandidateSetup,
+        evidence: List[EvidenceItem],
+        scheme_id: Optional[str] = None,
+        active_catalysts: Optional[List[Any]] = None,
+        current_date: Optional[Any] = None,
+    ) -> str:
         """Format candidate details and evidence list into prompt text."""
         tech = candidate.technicals
         stock = candidate.stock
@@ -94,4 +101,15 @@ class BaseAgent:
         ]
         for ev in evidence:
             lines.append(f"[{ev.evidence_id}] (Tier {ev.source_tier}) {ev.claim}")
+
+        # Scoped strictly to pharma_cdmo; gobardhan/samudra_manthan remain byte-for-byte unchanged
+        if (scheme_id or "").strip().lower() == "pharma_cdmo":
+            from ...schemes.pharma_cdmo.ai_context import build_pharma_cdmo_memory_context
+            lines.append("")
+            lines.append(build_pharma_cdmo_memory_context(
+                symbol=stock.symbol,
+                active_catalysts=active_catalysts,
+                current_date=current_date,
+            ))
+
         return "\n".join(lines)

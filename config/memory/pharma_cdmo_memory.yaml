@@ -1,0 +1,687 @@
+scheme_id: pharma_cdmo
+display_name: "Pharma CDMO, CRDMO & CMO"
+last_updated: "2026-12-20"
+description: >
+  Isolated data and catalyst memory layer for Indian Pharma CDMO, CRDMO, and CMO
+  equities tracking China+1 / BIOSECURE shifts, regulatory inspections, capex ramps,
+  global trade agreements, and quarterly earnings checkpoints across Q4 FY27–FY28.
+
+tier_definitions:
+  GREEN: "Concentrate — active core setup candidates passing quality/execution bar."
+  YELLOW: "Watch — tracked closely; blocked from GREEN upgrade until explicit upgrade_blocker clears."
+  ORANGE: "Excluded — explicitly rejected from active trade setups."
+
+stocks:
+  # ==================== GREEN (Concentrate) — 8 stocks ====================
+  - symbol: ANTHEM.NS
+    nse_ticker: ANTHEM
+    screener_id: ANTHEM
+    name: Anthem Biosciences
+    aliases: [Anthem, Anthem Bio, Anthem Biosciences]
+    segment: CRDMO
+    tier: GREEN
+    action: Concentrate
+    roce_pct: 30.4
+    roe_pct: 22.3
+    opm_pct: 39.0
+    pat_margin_pct: 27.9
+    ttm_pe: 94.1
+    ttm_pe_note: "~94.1"
+    valuation: Overvalued
+    guidance: "10-15% (1yr)"
+    niches_score: "5/5"
+    niches_detail: "3E: Peptides, ADC, Oligo; 2B: GLP-1, Biologics"
+    regulatory_status: "USFDA Clean"
+    ksm_risk: "Moderate"
+    utilization: "~78% (Unit 3 ramping 30-35%; Unit 4 end-FY28)"
+    milestones:
+      - "Unit 3 ramping 30-35%"
+      - "Unit 4 Phase 1 commissioning (Rs 1,200 Cr) end-FY28 (Mar 2028)"
+    moat_advantages:
+      - "Full 5/5 advanced modality coverage (3 established: Peptides, ADC, Oligo; 2 building: GLP-1, Biologics)"
+      - "Industry-leading profitability (ROCE 30.4%, OPM 39.0%, PAT 27.9%)"
+      - "Clean USFDA regulatory track record"
+      - "Multi-year visible capacity expansion (Unit 3 ramp + Unit 4)"
+    risks:
+      - "Rich valuation (TTM PE ~94.1)"
+      - "Modest 1yr guidance (10-15%)"
+      - "Commissioning dip risk on Unit 4 Phase 1 (Rs 1,200 Cr) in Mar 2028"
+    trade_deal_beneficiaries:
+      - "India-US Interim Pact (0% generic/API tariff retained; watch final text & Sec 232)"
+    upgrade_blocker: null
+
+  - symbol: SAILIFE.NS
+    nse_ticker: SAILIFE
+    screener_id: SAILIFE
+    name: Sai Life Sciences
+    aliases: [Sai Life, Sai Life Sciences, SAILIFE]
+    segment: CRDMO
+    tier: GREEN
+    action: Concentrate
+    roce_pct: 19.6
+    roe_pct: 15.4
+    opm_pct: 29.0
+    pat_margin_pct: 15.9
+    ttm_pe: 117.0
+    ttm_pe_note: "~117"
+    valuation: Overvalued
+    guidance: "15-20% (3-5yr)"
+    niches_score: "3/5"
+    niches_detail: "3B: Peptides, ADC, Oligo"
+    regulatory_status: "USFDA Clean"
+    ksm_risk: "Moderate"
+    utilization: "~67% (Bidar Block 2 Q3 FY28; 19 of top 25 Big Pharma)"
+    milestones:
+      - "Bidar Block 2 (225 kL) commissioning in Q3 FY28"
+    moat_advantages:
+      - "Deep Big Pharma penetration (19 of top 25 global innovators)"
+      - "3/5 emerging niche buildout (Peptides, ADC, Oligo)"
+      - "USFDA clean compliance"
+      - "UK R&D mobility benefit under India-UK CETA"
+    risks:
+      - "Steep valuation (TTM PE ~117)"
+      - "Moderate KSM import risk"
+      - "Execution/ramp timing on Bidar Block 2 (225 kL)"
+    trade_deal_beneficiaries:
+      - "India-UK CETA (live Jul 15, 2026: 0% on 56 pharma lines + UK R&D mobility)"
+      - "India-US Interim Pact (0% tariff retained)"
+    upgrade_blocker: null
+
+  - symbol: ACUTAAS.NS
+    nse_ticker: ACUTAAS
+    screener_id: ACUTAAS
+    name: Acutaas Chemicals
+    aliases: [Acutaas, Acutaas Chemicals, Ami Organics, AMIORG]
+    former_name: Ami Organics
+    segment: CDMO
+    tier: GREEN
+    action: Concentrate
+    roce_pct: 31.6
+    roe_pct: 24.0
+    opm_pct: 36.0
+    pat_margin_pct: 26.6
+    ttm_pe: 79.3
+    ttm_pe_note: "~79.3"
+    valuation: Overvalued
+    guidance: "~30% (1yr)"
+    niches_score: "0/5"
+    niches_detail: "Battery VC/FEC + Semicon Indichem"
+    regulatory_status: "USFDA Clean"
+    ksm_risk: "Low (Deep BI)"
+    utilization: "Expanding into FY28 Rs 1,000 Cr CDMO target"
+    milestones:
+      - "Indichem Semicon JV first revenues (Apr-May 2027)"
+      - "FY28 Rs 1,000 Cr CDMO target check (Mar 2028)"
+    moat_advantages:
+      - "Highest ROCE (31.6%) and ROE (24.0%) in watchlist"
+      - "Deep backward integration (low KSM risk)"
+      - "Strong ~30% 1yr growth guidance"
+      - "Adjacent growth engines: Battery electrolyte additives (VC/FEC) and Semicon Indichem JV"
+    risks:
+      - "High Fermion client concentration"
+      - "Overvalued TTM PE (~79.3)"
+      - "Zero exposure to the 5 core bio-modalities (0/5 niches)"
+    trade_deal_beneficiaries:
+      - "India-EU FTA (Dec 16, 2026)"
+    upgrade_blocker: null
+
+  - symbol: LAURUSLABS.NS
+    nse_ticker: LAURUSLABS
+    screener_id: LAURUSLABS
+    name: Laurus Labs
+    aliases: [Laurus, Laurus Labs]
+    segment: CDMO
+    tier: GREEN
+    action: Concentrate
+    roce_pct: 17.7
+    roe_pct: 18.3
+    opm_pct: 26.8
+    pat_margin_pct: 13.0
+    ttm_pe: 110.0
+    ttm_pe_note: "~110"
+    valuation: Overvalued
+    guidance: "25-30% (1yr)"
+    niches_score: "5/5"
+    niches_detail: "2E: ADC, Biologics; 3B: Peptides, GLP-1, Oligo"
+    regulatory_status: "USFDA Clean"
+    ksm_risk: "Low (Strong BI)"
+    utilization: "Multi-site ramp across CDMO, biologics, and fermentation"
+    milestones:
+      - "LB4 commercial start Q1 FY28"
+      - "KRKA JV Hyderabad plant Phase 1 startup mid-2027"
+      - "ADC/Gene Therapy & animal-health fermentation startup end-2027"
+    moat_advantages:
+      - "Full 5/5 advanced modality presence (2E: ADC, Biologics; 3B: Peptides, GLP-1, Oligo)"
+      - "Strong backward integration (low KSM risk)"
+      - "USFDA clean compliance"
+      - "Dense FY28 commissioning catalyst calendar (LB4, KRKA JV, Shameerpet ADC/Gene Therapy)"
+    risks:
+      - "Overvalued TTM PE (~110)"
+      - "Execution risk across simultaneous large capex startups"
+    trade_deal_beneficiaries:
+      - "India-US Interim Pact (0% generic/API tariff retained)"
+    upgrade_blocker: null
+
+  - symbol: NEULANDLAB.NS
+    nse_ticker: NEULANDLAB
+    screener_id: NEULANDLAB
+    name: Neuland Laboratories
+    aliases: [Neuland, Neuland Labs, Neuland Laboratories]
+    segment: CDMO
+    tier: GREEN
+    action: Concentrate
+    roce_pct: 26.5
+    roe_pct: 21.3
+    opm_pct: 29.0
+    pat_margin_pct: 17.7
+    ttm_pe: 65.3
+    ttm_pe_note: "~65.3"
+    valuation: "Fairly Valued"
+    guidance: "18-20% (2yr)"
+    niches_score: "1/5"
+    niches_detail: "1B: Peptides"
+    regulatory_status: "USFDA Clean (Unit 3 EIR Oct 2026)"
+    ksm_risk: "Moderate"
+    utilization: "~60%"
+    milestones:
+      - "Peptide Module 2 capex decision (Apr-May 2027)"
+    moat_advantages:
+      - "Strong returns (ROCE 26.5%, ROE 21.3%) at fairly valued TTM PE (~65.3)"
+      - "Fresh USFDA Unit 3 EIR clearance (Oct 2026)"
+      - "Significant operating leverage headroom (~60% utilization)"
+      - "Peptides capability buildout"
+    risks:
+      - "Concentrated CMS shipments cause QoQ lumpiness"
+      - "Moderate KSM risk"
+    trade_deal_beneficiaries:
+      - "India-US Interim Pact (0% generic/API tariff retained)"
+    upgrade_blocker: null
+
+  - symbol: DIVISLAB.NS
+    nse_ticker: DIVISLAB
+    screener_id: DIVISLAB
+    name: "Divi's Laboratories"
+    aliases: ["Divi's", Divis, Divis Labs, "Divi's Laboratories"]
+    segment: CDMO
+    tier: GREEN
+    action: Concentrate
+    roce_pct: 22.0
+    roe_pct: 17.0
+    opm_pct: 32.6
+    pat_margin_pct: 24.3
+    ttm_pe: 98.3
+    ttm_pe_note: "~98.3"
+    valuation: Overvalued
+    guidance: "10-15% (1yr)"
+    niches_score: "2/5"
+    niches_detail: "2B: Peptides, GLP-1"
+    regulatory_status: "2017 WL resolved cleanly (9 yrs spotless; Unit 1 clean Nov 2025)"
+    ksm_risk: "Low (Best-in-class BI, Kakinada Unit 3)"
+    utilization: "~85%"
+    milestones:
+      - "3 custom synthesis projects & SPPS peptide revenue check (Aug-Sep 2027)"
+    moat_advantages:
+      - "Best-in-class backward integration via Kakinada Unit 3 (low KSM risk)"
+      - "9 years spotless USFDA record (Unit 1 clean Nov 2025)"
+      - "High margin stability (OPM ~32.6%, PAT ~24.3%)"
+      - "Peptides and GLP-1 custom synthesis expansion"
+    risks:
+      - "Overvalued TTM PE (~98.3)"
+      - "High current utilization (~85%) limits near-term volume surge without Unit 3 ramp"
+      - "Modest 1yr guidance (10-15%)"
+    trade_deal_beneficiaries:
+      - "India-EU FTA (Dec 16, 2026)"
+      - "India-US Interim Pact (0% generic/API tariff retained)"
+    upgrade_blocker: null
+
+  - symbol: BLUEJET.NS
+    nse_ticker: BLUEJET
+    screener_id: BLUEJET
+    name: Blue Jet Healthcare
+    aliases: [Blue Jet, Blue Jet Healthcare]
+    segment: CDMO
+    tier: GREEN
+    action: Concentrate
+    roce_pct: 26.1
+    roe_pct: 19.6
+    opm_pct: 31.0
+    pat_margin_pct: 26.0
+    ttm_pe: 32.7
+    ttm_pe_note: "~32.7"
+    valuation: "Undervalued/Fair"
+    guidance: "25-30% (1yr)"
+    niches_score: "2/5"
+    niches_detail: "2B: Peptides, GLP-1"
+    regulatory_status: "USFDA Clean"
+    ksm_risk: "Low (Strong BI)"
+    utilization: "Mahad Unit III ramp underway"
+    milestones:
+      - "Mahad Unit III ramp check (Aug-Sep 2027)"
+    moat_advantages:
+      - "Attractive valuation (TTM PE ~32.7) paired with 25-30% 1yr guidance"
+      - "High margins & returns (ROCE 26.1%, OPM ~31.0%, PAT 26.0%)"
+      - "Strong backward integration (low KSM risk) and USFDA clean"
+      - "Peptides & GLP-1 buildout"
+    risks:
+      - "Very high GE Healthcare (~63% hist.) client concentration"
+      - "Recent promoter stake trim (-6.66% QoQ, still 73.15%)"
+    trade_deal_beneficiaries:
+      - "India-US Interim Pact (0% generic/API tariff retained)"
+    upgrade_blocker: null
+
+  - symbol: INNOVACAP.NS
+    nse_ticker: INNOVACAP
+    screener_id: INNOVACAP
+    name: Innova Captab
+    aliases: [Innova, Innova Captab]
+    segment: CMO
+    tier: GREEN
+    action: Concentrate
+    roce_pct: 15.0
+    roe_pct: 13.7
+    opm_pct: 15.0
+    pat_margin_pct: 8.7
+    ttm_pe: 32.1
+    ttm_pe_note: "~32.1"
+    valuation: "Fairly Valued"
+    guidance: "20% vol (2yr)"
+    niches_score: "0/5"
+    niches_detail: "Formulation CMO (no advanced bio-modalities)"
+    regulatory_status: "UK-MHRA / EU-GMP / Health Canada"
+    ksm_risk: "High (API buyer)"
+    utilization: "Kathua Jammu greenfield ramping"
+    milestones:
+      - "Kathua Jammu greenfield ramp & utilization check (Aug-Sep 2027)"
+    moat_advantages:
+      - "Multi-regulator approval stack (UK-MHRA, EU-GMP, Health Canada)"
+      - "Fairly valued (TTM PE ~32.1) with 20% volume guidance (2yr)"
+      - "Kathua Jammu greenfield expansion catalyst"
+    risks:
+      - "High KSM/API input cost risk (net API buyer)"
+      - "Lower margins typical of CMO (OPM 15.0%, PAT ~8.7%)"
+      - "0/5 advanced bio-modality niches"
+    trade_deal_beneficiaries:
+      - "India-UK CETA (0% on 56 pharma lines)"
+      - "India-Canada CEPA (6-11% cut to 0%, signing 2027)"
+    upgrade_blocker: null
+
+  # ==================== YELLOW (Watch) — 6 stocks ====================
+  - symbol: SYNGENE.NS
+    nse_ticker: SYNGENE
+    screener_id: SYNGENE
+    name: Syngene International
+    aliases: [Syngene, Syngene International]
+    segment: CRDMO
+    tier: YELLOW
+    action: Watch
+    roce_pct: 9.99
+    roe_pct: null
+    opm_pct: null
+    pat_margin_pct: null
+    ttm_pe: 67.4
+    ttm_pe_note: "~67.4"
+    valuation: Overvalued
+    guidance: "0% (1yr)"
+    niches_score: "4/5"
+    niches_detail: "3E: ADC, Oligo, Biologics; 1B: Peptides"
+    regulatory_status: "USFDA/Global CRDMO track record"
+    ksm_risk: "Moderate"
+    utilization: "Sub-optimal biologics utilization (Mangalore / US Bayview)"
+    milestones:
+      - "Q2/H1 FY28 Yellow-to-Green upgrade checkpoint (by Nov 14, 2027)"
+    moat_advantages:
+      - "Broadest Tier-1 discovery/biologics CRDMO platform (4/5: 3E ADC, Oligo, Biologics; 1B Peptides)"
+    risks:
+      - "Depressed ROCE (9.99%) and flat 0% 1yr guidance"
+      - "Overvalued TTM PE (~67.4) relative to near-term growth"
+    trade_deal_beneficiaries:
+      - "India-US Interim Pact (watch final text & BIOSECURE spillover)"
+    upgrade_blocker: "Return to >12% YoY growth & Mangalore/US Bayview biologics utilization inflection."
+
+  - symbol: NAVINFLUOR.NS
+    nse_ticker: NAVINFLUOR
+    screener_id: NAVINFLUOR
+    name: Navin Fluorine International
+    aliases: [Navin Fluorine, Navin, NFIL, "Navin Fluorine Intl."]
+    segment: CDMO
+    tier: YELLOW
+    action: Watch
+    roce_pct: 21.0
+    roe_pct: null
+    opm_pct: null
+    pat_margin_pct: null
+    ttm_pe: 67.8
+    ttm_pe_note: "~67.8"
+    valuation: "Fairly Valued"
+    guidance: "20-25% (4yr)"
+    niches_score: "0/5"
+    niches_detail: "Fluorination specialist"
+    regulatory_status: "Global CDMO compliance"
+    ksm_risk: "Low (Deep AHF BI)"
+    utilization: "cGMP-4 ramping"
+    milestones:
+      - "cGMP-4 ramp check (Jun-Jul 2027)"
+      - "cGMP-4 peak run-rate check (Jan-Feb 2028)"
+    moat_advantages:
+      - "Deep AHF fluorination backward integration (low KSM risk)"
+      - "Solid ROCE (21.0%) and 20-25% 4yr guidance"
+      - "UK R&D mobility & EU trade tailwinds"
+    risks:
+      - "AgChem and HPP cyclicality drag"
+      - "0/5 bio-modality niches"
+    trade_deal_beneficiaries:
+      - "India-UK CETA (UK R&D mobility)"
+      - "India-EU FTA (Dec 16, 2026)"
+    upgrade_blocker: "Confirm cGMP-4 ramp toward Rs 900+ Cr run-rate & reduce AgChem/HPP cyclicality drag."
+
+  - symbol: SENORES.NS
+    nse_ticker: SENORES
+    screener_id: SENORES
+    name: Senores Pharmaceuticals
+    aliases: [Senores, Senores Pharma, Senores Pharmaceuticals]
+    segment: CDMO
+    tier: YELLOW
+    action: Watch
+    roce_pct: 15.1
+    roe_pct: null
+    opm_pct: null
+    pat_margin_pct: null
+    ttm_pe: 40.6
+    ttm_pe_note: "~40.6"
+    valuation: "Fairly Valued"
+    guidance: "30-40% (1yr)"
+    niches_score: "2/5"
+    niches_detail: "2B: Peptides, GLP-1"
+    regulatory_status: "US Atlanta USFDA plant"
+    ksm_risk: "Moderate"
+    utilization: "US/India expansion commissioning in Mar 2027"
+    milestones:
+      - "US/India expansion commissioning (Mar 2027)"
+      - "Apnar ramp check (Jan-Feb 2028)"
+    moat_advantages:
+      - "Fastest 1yr growth guidance (30-40%)"
+      - "Onshore US Atlanta USFDA manufacturing plant (BIOSECURE/tariff hedge)"
+      - "2/5 niche buildout (Peptides, GLP-1)"
+    risks:
+      - "Elevated debtor days (187 days) straining working capital"
+    trade_deal_beneficiaries:
+      - "India-US Interim Pact (US onshore manufacturing advantage)"
+    upgrade_blocker: "Debtor days (187) must drop below 120."
+
+  - symbol: GLAND.NS
+    nse_ticker: GLAND
+    screener_id: GLAND
+    name: Gland Pharma
+    aliases: [Gland, Gland Pharma]
+    segment: CDMO
+    tier: YELLOW
+    action: Watch
+    roce_pct: 15.1
+    roe_pct: null
+    opm_pct: null
+    pat_margin_pct: null
+    ttm_pe: 44.1
+    ttm_pe_note: "~44.1"
+    valuation: "Fairly Valued"
+    guidance: "15-20% (4yr)"
+    niches_score: "2/5"
+    niches_detail: "2B: GLP-1, Biologics"
+    regulatory_status: "USFDA Clean in India"
+    ksm_risk: "Moderate"
+    utilization: "Cenexi EU turnaround pending"
+    milestones:
+      - "GLP-1 pen CDMO launches (Jun-Jul 2027)"
+      - "Q2/H1 FY28 upgrade checkpoint (by Nov 14, 2027)"
+    moat_advantages:
+      - "USFDA clean injectable footprint in India"
+      - "2/5 niche buildout (GLP-1, Biologics)"
+      - "Fairly valued (TTM PE ~44.1) with 15-20% 4yr guidance"
+    risks:
+      - "Cenexi EU profitability drag"
+      - "Fosun promoter stake cuts (-6.02% QoQ)"
+    trade_deal_beneficiaries:
+      - "India-EU FTA (Dec 16, 2026)"
+    upgrade_blocker: "Consecutive profitable quarters at Cenexi EU + pause in Fosun promoter stake cuts (-6.02% QoQ)."
+
+  - symbol: WINDLAS.NS
+    nse_ticker: WINDLAS
+    screener_id: WINDLAS
+    name: Windlas Biotech
+    aliases: [Windlas, Windlas Biotech]
+    segment: CMO
+    tier: YELLOW
+    action: Watch
+    roce_pct: 15.9
+    roe_pct: null
+    opm_pct: null
+    pat_margin_pct: null
+    ttm_pe: 28.1
+    ttm_pe_note: "~28.1"
+    valuation: "Undervalued/Fair"
+    guidance: "N/A"
+    niches_score: "0/5"
+    niches_detail: "Formulation CMO"
+    regulatory_status: "Domestic/regulated CMO"
+    ksm_risk: "High"
+    utilization: "Plant 2 injectable scaling"
+    milestones:
+      - "Audited FY27 results & FY28 guidance reset (by May 30, 2027)"
+      - "Plant 2 injectable OPM >14% check"
+    moat_advantages:
+      - "Lowest valuation in active watchlist (TTM PE ~28.1)"
+      - "Steady ROCE (15.9%) with injectable expansion optionality"
+    risks:
+      - "No explicit growth guidance"
+      - "High KSM/API input cost risk"
+      - "0/5 bio-modality niches"
+    trade_deal_beneficiaries: []
+    upgrade_blocker: "Explicit growth guidance + Plant 2 injectable OPM >14%."
+
+  - symbol: AKUMS.NS
+    nse_ticker: AKUMS
+    screener_id: AKUMS
+    name: "Akums Drugs & Pharmaceuticals"
+    aliases: [Akums, Akums Drugs, Akums Pharma, "Akums Drugs & Pharma"]
+    segment: CMO
+    tier: YELLOW
+    action: Watch
+    roce_pct: 14.9
+    roe_pct: null
+    opm_pct: null
+    pat_margin_pct: null
+    ttm_pe: 39.1
+    ttm_pe_note: "~39.1"
+    valuation: "Fairly Valued"
+    guidance: "20-25% (1yr)"
+    niches_score: "0/5"
+    niches_detail: "Formulation CMO"
+    regulatory_status: "EU contract qualified"
+    ksm_risk: "High"
+    utilization: "Ramping for EUR 200M EU CDMO contract"
+    milestones:
+      - "EUR 200M EU contract supplies start (Apr-May 2027)"
+      - "Q1/Q2 FY28 revenue booking & API breakeven check"
+    moat_advantages:
+      - "Scale domestic CMO franchise with EUR 200M EU CDMO contract"
+      - "20-25% 1yr growth guidance at fairly valued PE (~39.1)"
+    risks:
+      - "High KSM/API risk; API segment breakeven still pending"
+      - "0/5 bio-modality niches"
+    trade_deal_beneficiaries:
+      - "India-EU FTA (Dec 16, 2026)"
+    upgrade_blocker: "Actual Q1/Q2 FY28 revenue booking from EUR 200M EU CDMO contract + API breakeven."
+
+# ==================== ORANGE (Excluded) — 7 stocks ====================
+excluded_orange_watchlist:
+  - name: Jubilant Pharmova
+    tier: ORANGE
+    pledge_pct: null
+    reject_from_setups: true
+    reason: "Excluded from setups (ORANGE tier)."
+  - name: Cohance Lifesciences
+    tier: ORANGE
+    pledge_pct: 94.6
+    reject_from_setups: true
+    reason: "94.6% promoter pledge."
+  - name: Anupam Rasayan
+    tier: ORANGE
+    pledge_pct: 32.8
+    reject_from_setups: true
+    reason: "32.8% promoter pledge."
+  - name: OneSource Specialty
+    tier: ORANGE
+    pledge_pct: 38.8
+    reject_from_setups: true
+    reason: "38.8% promoter pledge."
+  - name: Piramal Pharma
+    tier: ORANGE
+    pledge_pct: null
+    reject_from_setups: true
+    reason: "Excluded from setups (ORANGE tier)."
+  - name: Dishman Carbogen Amcis
+    tier: ORANGE
+    pledge_pct: null
+    reject_from_setups: true
+    reason: "Excluded from setups (ORANGE tier)."
+  - name: Ind-Swift Laboratories
+    tier: ORANGE
+    pledge_pct: null
+    reject_from_setups: true
+    reason: "Excluded from setups (ORANGE tier)."
+
+# ==================== Trade Deals Summary ====================
+trade_deals_summary:
+  - id: india_us_interim_pact
+    name: India-US Interim Pact
+    effective_or_announced_date: "2026-12-15"
+    status: "Interim pact announced"
+    summary: "0% generic/API tariff retained; watch final text & Sec 232 patented onshoring."
+    beneficiaries: [ANTHEM.NS, SAILIFE.NS, LAURUSLABS.NS, NEULANDLAB.NS, DIVISLAB.NS, BLUEJET.NS, SYNGENE.NS, SENORES.NS]
+  - id: india_uk_ceta
+    name: India-UK CETA
+    effective_or_announced_date: "2026-07-15"
+    status: "Live"
+    summary: "0% on 56 pharma lines + UK R&D mobility for Sai Life/Navin."
+    beneficiaries: [SAILIFE.NS, NAVINFLUOR.NS, INNOVACAP.NS]
+  - id: india_canada_cepa
+    name: India-Canada CEPA
+    effective_or_announced_date: "2026-12-12"
+    status: "Concluded; signing targeted in 2027"
+    summary: "6-11% tariff cut to 0%."
+    beneficiaries: [INNOVACAP.NS]
+  - id: india_eu_fta
+    name: India-EU FTA
+    effective_or_announced_date: "2026-12-16"
+    status: "Announced"
+    summary: "Benefits Acutaas, Divi's, Navin, Gland, Akums."
+    beneficiaries: [ACUTAAS.NS, DIVISLAB.NS, NAVINFLUOR.NS, GLAND.NS, AKUMS.NS]
+
+# ==================== Monthly Catalyst Timeline (Q4 FY27 - FY28) ====================
+timeline_events:
+  - month: "2027-01"
+    period: "2027-01"
+    fiscal_quarter: "Q4 FY27"
+    events:
+      - "OMB BIOSECURE BCC list fallout (WuXi AppTec/Biologics/XDC binary trigger)."
+      - "Early Q3 FY27 results (Laurus, Syngene, Acutaas, Blue Jet, Navin)."
+  - month: "2027-02"
+    period: "2027-02"
+    fiscal_quarter: "Q4 FY27"
+    events:
+      - "Union Budget FY28 (Feb 1: Rs 7,000 Cr bulk-drug/KSM scheme)."
+      - "Peak Q3 FY27 results by Feb 14 (Divi's, Anthem, Sai Life, Neuland, Gland, Senores, Innova, Windlas, Akums)."
+  - month: "2027-03"
+    period: "2027-03"
+    fiscal_quarter: "Q4 FY27"
+    events:
+      - "Pre-FY28 capex audits."
+      - "Anthem Unit 3 & Sai Bidar runs."
+      - "Senores US/India expansion commissioning."
+  - month: "2027-04"
+    period: "2027-04 to 2027-05"
+    fiscal_quarter: "Q1 FY28"
+    events:
+      - "Audited FY27 results & FY28 guidance reset window opens (by May 30)."
+      - "Laurus Bio-4 (LB4) commercial start."
+      - "Acutaas Indichem Semicon JV first revenues."
+      - "Akums EUR 200M EU contract supplies start."
+      - "Neuland Peptide Module 2 capex decision."
+  - month: "2027-05"
+    period: "2027-04 to 2027-05"
+    fiscal_quarter: "Q1 FY28"
+    events:
+      - "Audited FY27 results & FY28 guidance reset deadline (by May 30)."
+      - "Laurus Bio-4 (LB4), Acutaas Indichem Semicon JV, Akums EUR 200M EU supplies, and Neuland Peptide Module 2 capex decision follow-through."
+  - month: "2027-06"
+    period: "2027-06 to 2027-07"
+    fiscal_quarter: "Q1-Q2 FY28"
+    events:
+      - "OMB BIOSECURE implementing guidance (~180d) & Pentagon Sec 805 expansion (Jun 30)."
+      - "Laurus-KRKA Hyderabad plant Phase 1 startup."
+      - "Gland GLP-1 pen CDMO launches."
+      - "Navin cGMP-4 ramp."
+  - month: "2027-07"
+    period: "2027-06 to 2027-07"
+    fiscal_quarter: "Q2 FY28"
+    events:
+      - "OMB BIOSECURE implementing guidance follow-through (~180d)."
+      - "Laurus-KRKA Hyderabad plant Phase 1 startup."
+      - "Gland GLP-1 pen CDMO launches."
+      - "Navin cGMP-4 ramp."
+  - month: "2027-08"
+    period: "2027-08 to 2027-09"
+    fiscal_quarter: "Q2 FY28"
+    events:
+      - "Q1 FY28 results (by Aug 14)."
+      - "Divi's 3 custom synthesis projects & SPPS peptide revenue check."
+      - "Innova Kathua utilization check."
+      - "Blue Jet Mahad Unit III ramp."
+  - month: "2027-09"
+    period: "2027-08 to 2027-09"
+    fiscal_quarter: "Q2 FY28"
+    events:
+      - "Divi's 3 custom synthesis projects & SPPS peptide revenue check."
+      - "Innova Kathua utilization check."
+      - "Blue Jet Mahad Unit III ramp."
+  - month: "2027-10"
+    period: "2027-10 to 2027-11"
+    fiscal_quarter: "Q3 FY28"
+    events:
+      - "Q2/H1 FY28 results season begins (deadline Nov 14 — Yellow-to-Green upgrade checkpoint)."
+      - "Sai Life Bidar Block 2 (225 kL) commissioning."
+      - "Laurus Shameerpet ADC/Gene Therapy & animal-health fermentation startup."
+      - "India-Canada CEPA signing & India-US final pact target window."
+  - month: "2027-11"
+    period: "2027-10 to 2027-11"
+    fiscal_quarter: "Q3 FY28"
+    events:
+      - "Q2/H1 FY28 results deadline (by Nov 14 — Yellow-to-Green upgrade checkpoint)."
+      - "Sai Life Bidar Block 2 (225 kL) commissioning."
+      - "Laurus Shameerpet ADC/Gene Therapy & animal-health fermentation startup."
+      - "India-Canada CEPA signing & India-US final pact target window."
+  - month: "2027-12"
+    period: "2027-12"
+    fiscal_quarter: "Q3 FY28"
+    events:
+      - "Q3 FY28 pre-close & year-end US/EU Big Pharma commercial order checks."
+  - month: "2028-01"
+    period: "2028-01 to 2028-02"
+    fiscal_quarter: "Q4 FY28"
+    events:
+      - "Q3 FY28 results season begins (deadline Feb 14)."
+      - "Senores Apnar ramp check."
+      - "Navin cGMP-4 peak run-rate check."
+  - month: "2028-02"
+    period: "2028-01 to 2028-02"
+    fiscal_quarter: "Q4 FY28"
+    events:
+      - "Q3 FY28 results deadline (by Feb 14) + Union Budget FY29 (Feb 1)."
+      - "Senores Apnar ramp check."
+      - "Navin cGMP-4 peak run-rate check."
+  - month: "2028-03"
+    period: "2028-03"
+    fiscal_quarter: "Q4 FY28"
+    events:
+      - "Anthem Unit 4 Phase 1 commissioning (Rs 1,200 Cr — watch Commissioning Dip)."
+      - "Acutaas Rs 1,000 Cr CDMO goal check."
+      - "Pre-FY29 BIOSECURE FAR (Jun 2028) & US Aug 2028 tariff codification check."

@@ -30,13 +30,60 @@ logger = get_logger(__name__)
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def ingest(config_path: Path | str | None = None, days_back: int | None = None) -> dict:
+def _merge_scheme_report(base_report: dict, extra_report: dict) -> dict:
+    """Merge an additional scheme's prices/deals/announcements/news without overwriting existing stocks."""
+    existing_symbols = {str(p.get("symbol", "")).upper() for p in base_report.get("prices", [])}
+    merged_prices = list(base_report.get("prices", []))
+    for p in extra_report.get("prices", []):
+        sym = str(p.get("symbol", "")).upper()
+        if sym and sym not in existing_symbols:
+            merged_prices.append(p)
+            existing_symbols.add(sym)
+
+    def _merge_unique(key: str) -> list:
+        items = list(base_report.get(key, []))
+        seen = {(str(x.get("title", "")).strip().lower(), str(x.get("url", "")).strip().lower(), str(x.get("symbol", "")).upper()) for x in items if isinstance(x, dict)}
+        for x in extra_report.get(key, []):
+            sig = (str(x.get("title", "")).strip().lower(), str(x.get("url", "")).strip().lower(), str(x.get("symbol", "")).upper()) if isinstance(x, dict) else None
+            if sig is None or sig not in seen:
+                items.append(x)
+                if sig is not None:
+                    seen.add(sig)
+        return items
+
+    merged_deals = _merge_unique("bulk_deals")
+    merged_announcements = _merge_unique("announcements")
+    merged_news = _merge_unique("news")
+    merged_errors = list(base_report.get("source_errors", [])) + list(extra_report.get("source_errors", []))
+    merged = dict(base_report)
+    merged.update({
+        "prices": merged_prices,
+        "bulk_deals": merged_deals,
+        "announcements": merged_announcements,
+        "news": merged_news,
+        "source_errors": merged_errors,
+        "summary": (
+            f"{len(merged_prices)} price snapshots, {len(merged_deals)} bulk/block deals, "
+            f"{len(merged_announcements)} tender/contract announcements, {len(merged_news)} news items"
+        ),
+    })
+    return merged
+
+
+def ingest(
+    config_path: Path | str | None = None,
+    days_back: int | None = None,
+    include_schemes: list[str] | None = None,
+) -> dict:
     """
     Run the full ingestion pipeline and persist the snapshot.
 
     Args:
         config_path: Optional custom watchlist configuration path.
         days_back: Keep exchange activity from the last N days.
+        include_schemes: Optional extra scheme IDs (e.g. ['pharma_cdmo']) whose
+            config/<scheme_id>.yaml prices/news are merged into data/ingested.json
+            without overwriting existing watchlist stocks.
 
     Returns:
         Ingestion report as a dictionary (also written to data/ingested.json).
@@ -62,13 +109,38 @@ def ingest(config_path: Path | str | None = None, days_back: int | None = None) 
     )
     report = result.to_dict()
 
+    for sid in (include_schemes or []):
+        norm_sid = sid.strip().lower()
+        scheme_cfg_path = ROOT / "config" / f"{norm_sid}.yaml"
+        if not norm_sid or not scheme_cfg_path.exists():
+            logger.warning(f"Skipping unknown include-scheme '{sid}' (missing {scheme_cfg_path})")
+            continue
+        try:
+            extra_cfg = load_config(scheme_cfg_path)
+            ex_prices = collect_prices(extra_cfg)
+            ex_deals, ex_ann, ex_exc_err = collect_exchange_activity(extra_cfg, days_back=days_back)
+            ex_news, ex_news_err = collect_news(extra_cfg)
+            extra_report = IngestionResult(
+                generated_at=now_utc().isoformat(),
+                prices=ex_prices,
+                bulk_deals=ex_deals,
+                announcements=ex_ann,
+                news=ex_news,
+                source_errors=ex_exc_err + ex_news_err,
+            ).to_dict()
+            report = _merge_scheme_report(report, extra_report)
+            logger.info(f"Merged scheme '{norm_sid}' into ingestion report ({len(ex_prices)} prices, {len(ex_news)} news).")
+        except Exception as exc:
+            logger.warning(f"Failed ingesting extra scheme '{norm_sid}': {exc}")
+            report.setdefault("source_errors", []).append({"source": f"include_scheme::{norm_sid}", "error": str(exc)})
+
     data_dir = ROOT / "data"
     data_dir.mkdir(exist_ok=True)
     (data_dir / "ingested.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     logger.info(f"Saved ingestion snapshot to {data_dir / 'ingested.json'}")
 
-    if source_errors:
-        for error in source_errors:
+    if report.get("source_errors"):
+        for error in report["source_errors"]:
             logger.warning(f"Source error: {error['source']} -> {error['error']}")
 
     return report
@@ -80,9 +152,11 @@ def main() -> None:
                         help="path to custom watchlist.yaml configuration")
     parser.add_argument("--days-back", type=int, default=None,
                         help="keep exchange deals/announcements from the last N days")
+    parser.add_argument("--include-schemes", nargs="*", default=None,
+                        help="additional scheme IDs to merge into data/ingested.json (e.g. pharma_cdmo)")
     args = parser.parse_args()
 
-    report = ingest(config_path=args.config, days_back=args.days_back)
+    report = ingest(config_path=args.config, days_back=args.days_back, include_schemes=args.include_schemes)
     print(json.dumps(report, indent=2))
 
 

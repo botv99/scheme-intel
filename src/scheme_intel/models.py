@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
-from typing import Optional
+from typing import Any, Optional
 
 # ------------------------------------------------------------------
 # Source Hierarchy (Phase 3)
@@ -22,7 +22,11 @@ TIER_5_UNVERIFIED_SOCIAL = 5
 def resolve_source_tier(source_name: str, url: str = "") -> int:
     """Classify a source into Tier 1 (highest) through Tier 5 (lowest)."""
     text = f"{source_name} {url}".lower()
-    if any(k in text for k in ("pib", "gov", "nic.in", "mnre", "jal shakti", "gobardhan", "nse", "bse", "rbi", "sebi")):
+    if any(k in text for k in (
+        "pib", "gov", "nic.in", "mnre", "jal shakti", "gobardhan", "nse", "bse", "rbi", "sebi",
+        "usfda", "fda", "federal register", "federalregister", "dgtr", "pharmaceuticals",
+        "cdsco", "ema", "mhra",
+    )):
         return TIER_1_GOV_REGULATOR
     if any(k in text for k in ("investor", "disclosure", "annual report", "corporate announcement", "filing")):
         return TIER_2_COMPANY_DISCLOSURE
@@ -63,9 +67,16 @@ class Catalyst:
     related_scheme: str = ""
     related_sector: str = ""
     source_tier: int = TIER_3_FINANCIAL_MEDIA
+    # Optional persistent / CDMO-specific metadata (defaults preserve existing behavior)
+    severity: str = ""
+    persistent: bool = False
+    data_integrity_flag: Optional[bool] = None
+    observation_type: Optional[str] = None
+    resolves_category: Optional[str] = None
+    stock_impacts: dict[str, dict[str, Any]] = field(default_factory=dict)
 
     def to_dict(self) -> dict:
-        return {
+        data = {
             "title": self.article.title if self.article else self.headline,
             "headline": self.headline or (self.article.title if self.article else ""),
             "url": self.article.url if self.article else "",
@@ -85,6 +96,19 @@ class Catalyst:
             "related_scheme": self.related_scheme,
             "related_sector": self.related_sector,
         }
+        if self.severity:
+            data["severity"] = self.severity
+        if self.persistent:
+            data["persistent"] = self.persistent
+        if self.data_integrity_flag is not None:
+            data["data_integrity_flag"] = self.data_integrity_flag
+        if self.observation_type:
+            data["observation_type"] = self.observation_type
+        if self.resolves_category:
+            data["resolves_category"] = self.resolves_category
+        if self.stock_impacts:
+            data["stock_impacts"] = dict(self.stock_impacts)
+        return data
 
 
 @dataclass(frozen=True)

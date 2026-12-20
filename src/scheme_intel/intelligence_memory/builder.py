@@ -80,6 +80,7 @@ class IntelligenceSnapshotBuilder:
         companies_dict: Dict[str, CompanyIntelligence] = {}
         qualified_setups: List[str] = []
         waiting_setups: List[str] = []
+        snapshot_events: List[Dict[str, Any]] = []
 
         # 2. Extract latest setups from memory or database
         latest_setups_by_symbol: Dict[str, TradeSetup] = {}
@@ -342,6 +343,58 @@ class IntelligenceSnapshotBuilder:
                 if not contracts:
                     contracts = ["No verified new development"]
 
+            pharma_meta: Optional[Dict[str, Any]] = None
+            if scheme.id == "pharma_cdmo":
+                try:
+                    from ..schemes.pharma_cdmo.memory import load_pharma_cdmo_memory, get_active_timeline_events
+                    pmem = load_pharma_cdmo_memory()
+                    scheduled = get_active_timeline_events(memory=pmem)
+                    snapshot_events.extend(scheduled)
+                    for item in scheduled:
+                        label = f"[{item['month']}] {item['event']}"
+                        key_devs.append(label)
+                        policy_devs.append(label)
+
+                    pharma_meta = {
+                        "scheme_id": "pharma_cdmo",
+                        "last_updated": pmem.get("last_updated", ""),
+                        "stocks": {
+                            str(s["nse_ticker"]): {
+                                "name": s.get("name", ""),
+                                "symbol": s.get("symbol", ""),
+                                "tier": s.get("tier", ""),
+                                "action": s.get("action", ""),
+                                "segment": s.get("segment", ""),
+                                "ttm_pe": s.get("ttm_pe"),
+                                "ttm_pe_note": s.get("ttm_pe_note"),
+                                "valuation": s.get("valuation", ""),
+                                "roce": s.get("roce_pct"),
+                                "opm": s.get("opm_pct"),
+                                "guidance": s.get("guidance", ""),
+                                "niches": s.get("niches_score", ""),
+                                "niches_detail": s.get("niches_detail", ""),
+                                "usfda_status": s.get("regulatory_status", ""),
+                                "ksm_risk": s.get("ksm_risk", ""),
+                                "concentration_risk": "; ".join(str(r) for r in s.get("risks", [])),
+                                "upgrade_blocker": s.get("upgrade_blocker"),
+                            }
+                            for s in pmem.get("stocks", [])
+                            if s.get("nse_ticker")
+                        },
+                        "excluded_orange_watchlist": [
+                            {
+                                "name": ex.get("name", ""),
+                                "pledge_pct": ex.get("pledge_pct"),
+                                "reason": ex.get("reason", ""),
+                            }
+                            for ex in pmem.get("excluded_orange_watchlist", [])
+                        ],
+                        "timeline_events": list(pmem.get("timeline_events", [])),
+                        "trade_deals_summary": list(pmem.get("trade_deals_summary", [])),
+                    }
+                except Exception as e:
+                    logger.debug("Error loading pharma_cdmo memory/timeline for snapshot: %s", e)
+
             # Scheme overview
             schemes_dict[scheme.id] = SchemeIntelligence(
                 scheme_id=scheme.id,
@@ -365,6 +418,7 @@ class IntelligenceSnapshotBuilder:
                 active_beneficiaries=[st.name for st in scheme.watchlist],
                 quality_gate_passed=True,
                 quality_gate_status="PASS",
+                pharma_cdmo_meta=pharma_meta,
             )
 
         # 4. Load or compute performance & benchmark intelligence
@@ -519,6 +573,7 @@ class IntelligenceSnapshotBuilder:
             watchlist_impacts=watchlist_impacts,
             market_and_global_sentiment=market_and_global_sentiment,
             source_health=snap_source_health,
+            events=snapshot_events,
         )
 
         # Quality Gate Validation

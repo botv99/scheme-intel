@@ -144,6 +144,15 @@ class ComplexQueryEngine:
         scheme_companies = get_companies_for_scheme(snapshot, scheme_id=effective_scheme)
         q_lowered = query.lower()
 
+        # Isolated pharma_cdmo snapshot fallback card (preserves gobardhan/samudra behavior)
+        if effective_scheme == "pharma_cdmo":
+            from ..schemes.pharma_cdmo.ai_context import build_pharma_cdmo_fallback_card
+            for comp in scheme_companies:
+                short = (comp.short_symbol or comp.symbol.split(".")[0]).lower()
+                name_parts = comp.name.lower().split()
+                if short in q_lowered or any(p in q_lowered for p in name_parts if len(p) > 3):
+                    return build_pharma_cdmo_fallback_card(symbol=comp.symbol)
+
         # Check for comparison between multiple companies
         matched_companies: List[CompanyIntelligence] = []
         for comp in scheme_companies:

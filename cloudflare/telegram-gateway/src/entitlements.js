@@ -30,6 +30,7 @@ export async function getAllSchemes(env) {
     return [
       { scheme_id: "gobardhan", name: "GOBARdhan", status: "ACTIVE" },
       { scheme_id: "samudra_manthan", name: "Samudra Manthan", status: "ACTIVE" },
+      { scheme_id: "pharma_cdmo", name: "Pharma CDMO", description: "Indian CDMO, CRDMO & CMO Intelligence", status: "ACTIVE" },
     ];
   }
   return data || [];

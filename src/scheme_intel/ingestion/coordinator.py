@@ -26,6 +26,16 @@ class SchemeBoundaryViolationError(ValueError):
     pass
 
 
+def _match_entities(text_lower: str, watchlist: List[Any]) -> List[str]:
+    """Match stock name, symbol, base NSE ticker, and aliases across title+summary (case-insensitive)."""
+    matched: List[str] = []
+    for stock in watchlist:
+        candidates = [stock.name, stock.symbol, stock.symbol.split(".")[0], *list(getattr(stock, "aliases", []) or [])]
+        if any(c and c.lower() in text_lower for c in candidates):
+            matched.append(stock.name)
+    return matched
+
+
 class SchemeIngestionCoordinator:
     """Coordinates scheme-isolated ingestion across registered source registries."""
 
@@ -195,16 +205,85 @@ class SchemeIngestionCoordinator:
 
             # Fallback network adapter execution (for non-adaptered schemes/sources)
             try:
-                if src.type == "rss":
-                    articles = fetch_rss(src.name, src.url, timeout=self.timeout)
+                if src.type == "api":
+                    resp = requests.get(src.url, timeout=self.timeout, headers={"User-Agent": "scheme-intel/0.4"})
+                    if resp.status_code != 200:
+                        source_health[src.id] = f"HTTP_{resp.status_code}"
+                        source_health_records.append(SourceHealthRecord(source_id=src.id, status=f"HTTP_{resp.status_code}"))
+                        continue
+                    payload = resp.json() if resp.content else {}
+                    results = payload.get("results", []) if isinstance(payload, dict) else []
+                    api_keywords = [k.lower() for k in (getattr(src, "keywords", None) or []) if k]
+                    kept_count = 0
+                    for item in results:
+                        if not isinstance(item, dict):
+                            continue
+                        title = str(item.get("title") or "")
+                        abstract = str(item.get("abstract") or item.get("summary") or "")
+                        text_lower = f"{title} {abstract}".lower()
+                        if api_keywords and not any(kw in text_lower for kw in api_keywords):
+                            continue
+                        pub = str(item.get("publication_date") or item.get("published_at") or now_utc)
+                        doc_url = str(item.get("html_url") or item.get("url") or src.url)
+                        evt_id = self.generate_event_id(norm_scheme, src.id, title, pub)
+                        if evt_id in self._seen_event_hashes:
+                            continue
+                        self._seen_event_hashes.add(evt_id)
+                        matched_entities = _match_entities(text_lower, scheme.watchlist)
+                        raw_documents.append({"source_id": src.id, "title": title, "url": doc_url})
+                        events.append(NormalizedSchemeEvent(
+                            event_id=evt_id,
+                            scheme_id=norm_scheme,
+                            source_id=src.id,
+                            event_type="REGULATORY_POLICY",
+                            title=title,
+                            content=abstract or title,
+                            summary=abstract,
+                            published_at=pub,
+                            retrieved_at=now_utc,
+                            entities=matched_entities,
+                            evidence=[{"source": src.name, "url": doc_url}],
+                            importance="HIGH",
+                            confidence=0.95,
+                            url=doc_url,
+                        ))
+                        kept_count += 1
                     source_health[src.id] = "OK"
-                    source_health_records.append(SourceHealthRecord(source_id=src.id, status="OK", event_count=len(articles[:10])))
-                    for art in articles[:10]:
+                    source_health_records.append(SourceHealthRecord(source_id=src.id, status="OK", event_count=kept_count))
+                elif src.type == "rss":
+                    articles = fetch_rss(src.name, src.url, timeout=self.timeout)
+                    is_cdmo = norm_scheme == "pharma_cdmo"
+                    src_filter_terms = [
+                        t.lower()
+                        for t in ([*(getattr(src, "keywords", None) or []), *(getattr(src, "tickers", None) or [])])
+                        if t
+                    ]
+                    if is_cdmo:
+                        filtered_articles = []
+                        for art in articles:
+                            art_text = f"{art.title} {art.summary or ''}".lower()
+                            stock_hit = bool(_match_entities(art_text, scheme.watchlist))
+                            term_hit = any(term in art_text for term in src_filter_terms) if src_filter_terms else False
+                            if (not src_filter_terms) or stock_hit or term_hit:
+                                filtered_articles.append(art)
+                        chosen_articles = filtered_articles[:20]
+                    else:
+                        chosen_articles = articles[:10]
+
+                    source_health[src.id] = "OK"
+                    source_health_records.append(SourceHealthRecord(source_id=src.id, status="OK", event_count=len(chosen_articles)))
+                    for art in chosen_articles:
                         raw_documents.append({"source_id": src.id, "title": art.title, "url": art.url})
                         evt_id = self.generate_event_id(norm_scheme, src.id, art.title, art.published_at.isoformat() if art.published_at else None)
                         if evt_id in self._seen_event_hashes:
                             continue
                         self._seen_event_hashes.add(evt_id)
+                        art_text = f"{art.title} {art.summary or ''}".lower()
+                        matched_entities = (
+                            _match_entities(art_text, scheme.watchlist)
+                            if is_cdmo
+                            else [stock.name for stock in scheme.watchlist if stock.name.lower() in art.title.lower()]
+                        )
                         events.append(NormalizedSchemeEvent(
                             event_id=evt_id,
                             scheme_id=norm_scheme,
@@ -215,7 +294,7 @@ class SchemeIngestionCoordinator:
                             summary=art.summary,
                             published_at=art.published_at.isoformat() if art.published_at else now_utc,
                             retrieved_at=now_utc,
-                            entities=[stock.name for stock in scheme.watchlist if stock.name.lower() in art.title.lower()],
+                            entities=matched_entities,
                             evidence=[{"source": src.name, "url": art.url}],
                             importance="HIGH" if any(k in art.title.lower() for k in scheme.keywords[:5]) else "MEDIUM",
                             confidence=0.90,

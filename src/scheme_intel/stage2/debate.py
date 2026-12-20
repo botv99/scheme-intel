@@ -4,7 +4,7 @@ Coordinates Bull, Bear, and Evidence Arbitrator agents through a structured deba
 """
 from __future__ import annotations
 
-from typing import Tuple, List, Optional
+from typing import Any, Tuple, List, Optional
 from .models import CandidateSetup, BullThesis, BearThesis, DebateResult, EvidenceItem
 from .providers.base import LLMProvider
 from .agents.base import BaseAgent
@@ -30,6 +30,9 @@ class DebateOrchestrator:
         self,
         candidate: CandidateSetup,
         external_evidence: Optional[List[EvidenceItem]] = None,
+        scheme_id: Optional[str] = None,
+        active_catalysts: Optional[List[Any]] = None,
+        current_date: Optional[Any] = None,
     ) -> Tuple[BullThesis, BearThesis, DebateResult]:
         """
         Execute full debate workflow:
@@ -53,13 +56,28 @@ class DebateOrchestrator:
         time.sleep(1.5)
 
         # 3. Bear Thesis
-        bear_thesis = self.bear_agent.build_thesis(candidate, evidence, bull_thesis)
+        bear_thesis = self.bear_agent.build_thesis(
+            candidate,
+            evidence,
+            bull_thesis,
+            scheme_id=scheme_id,
+            active_catalysts=active_catalysts,
+            current_date=current_date,
+        )
         logger.info("Bear thesis generated for %s (Invalidation: %s)", candidate.stock.symbol, bear_thesis.what_would_invalidate_bear[:40])
 
         time.sleep(1.5)
 
         # 4. Arbitration
-        debate_result = self.arbitrator_agent.arbitrate(candidate, evidence, bull_thesis, bear_thesis)
+        debate_result = self.arbitrator_agent.arbitrate(
+            candidate,
+            evidence,
+            bull_thesis,
+            bear_thesis,
+            scheme_id=scheme_id,
+            active_catalysts=active_catalysts,
+            current_date=current_date,
+        )
         prov_summary = getattr(self.provider, "get_summary", lambda: None)()
         if not prov_summary and hasattr(self.provider, "name"):
             prov_summary = self.provider.name.capitalize()

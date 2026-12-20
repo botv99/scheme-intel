@@ -740,6 +740,7 @@ export function renderStockRestrictedCard(symbol, allowedSchemes = []) {
   const schemeIcons = {
     gobardhan: "🌱 GOBARdhan",
     samudra_manthan: "🌊 Samudra Manthan",
+    pharma_cdmo: "💊 Pharma CDMO",
     green_hydrogen: "⚡ Green Hydrogen",
     solar_mission: "☀️ Solar Mission",
   };
@@ -890,6 +891,7 @@ export function renderActivationSuccessCard(grantedSchemes = [], expiresAt = nul
   const schemeIcons = {
     gobardhan: "🌱 GOBARdhan",
     samudra_manthan: "🌊 Samudra Manthan",
+    pharma_cdmo: "💊 Pharma CDMO",
     green_hydrogen: "⚡ Green Hydrogen",
     solar_mission: "☀️ Solar Mission",
   };
@@ -919,5 +921,104 @@ export function getActivationSuccessKeyboard(grantedSchemes = []) {
   }
   rows.push([{ text: "📋 My Access", callback_data: "my_access" }]);
   return { inline_keyboard: rows };
+}
+
+function getPharmaCdmoMeta(snapshot) {
+  return snapshot?.schemes?.pharma_cdmo?.pharma_cdmo_meta || null;
+}
+
+export function renderMoatCard(snapshot, symbol) {
+  const meta = getPharmaCdmoMeta(snapshot);
+  if (!meta || !meta.stocks) {
+    return "💊 *Pharma CDMO Memory Pending*\n\nThe latest snapshot does not include `pharma_cdmo_meta` yet. Please check back after the next memory refresh.";
+  }
+
+  const raw = String(symbol || "").trim();
+  if (!raw) {
+    return "Usage: `/moat <SYMBOL>` (e.g. `/moat BLUEJET`, `/moat DIVISLAB`, `/moat SENORES`).";
+  }
+
+  const ticker = raw.toUpperCase().split(".")[0];
+  const stock = meta.stocks[ticker];
+  if (!stock) {
+    const excluded = (meta.excluded_orange_watchlist || []).find(
+      (ex) => String(ex.name || "").toLowerCase() === raw.toLowerCase()
+    );
+    if (excluded) {
+      return `🟠 *${excluded.name}* — EXCLUDED (ORANGE tier)\nReason: ${excluded.reason || "Rejected from active setups."}`;
+    }
+    return `Symbol \`${ticker}\` not found in \`pharma_cdmo\` memory. Use \`/scheme pharma_cdmo\` to view the 14 active stocks.`;
+  }
+
+  const tier = String(stock.tier || "").toUpperCase();
+  const icon = tier === "GREEN" ? "🟢" : "🟡";
+  const peNote = stock.ttm_pe_note || stock.ttm_pe || "N/A";
+  const peStr = stock.valuation ? `${peNote} (${stock.valuation})` : String(peNote);
+  const lines = [
+    `${icon} *${ticker} — ${stock.name}* (${stock.segment || "CDMO"})`,
+    `*Tier:* ${tier} (${stock.action || (tier === "GREEN" ? "Concentrate" : "Watch")})`,
+    `*P/E:* ${peStr} | *ROCE:* ${stock.roce ?? "N/A"}% | *Guidance:* ${stock.guidance || "N/A"}`,
+    `*Niches:* ${stock.niches || "N/A"}${stock.niches_detail ? ` (${stock.niches_detail})` : ""}`,
+    `*USFDA / Reg:* ${stock.usfda_status || "N/A"}`,
+    `*KSM Risk:* ${stock.ksm_risk || "N/A"}`,
+    `*Concentration / Key Risks:* ${stock.concentration_risk || "None flagged"}`,
+  ];
+  if (tier === "YELLOW" && stock.upgrade_blocker) {
+    lines.push(`*Yellow Blocker:* ${stock.upgrade_blocker}`);
+  }
+  return lines.join("\n");
+}
+
+export function renderTimelineCard(snapshot, referenceDate = new Date()) {
+  const meta = getPharmaCdmoMeta(snapshot);
+  const events = meta?.timeline_events;
+  if (!meta || !Array.isArray(events)) {
+    return "📅 *Pharma CDMO Timeline Pending*\n\nThe latest snapshot does not include `pharma_cdmo_meta` yet. Please check back after the next memory refresh.";
+  }
+
+  const months = new Set();
+  let y = referenceDate.getUTCFullYear();
+  let m = referenceDate.getUTCMonth() + 1;
+  for (let i = 0; i < 3; i++) {
+    months.add(`${String(y).padStart(4, "0")}-${String(m).padStart(2, "0")}`);
+    m += 1;
+    if (m > 12) {
+      m = 1;
+      y += 1;
+    }
+  }
+
+  const filtered = events.filter((e) => months.has(String(e.month || "").trim()));
+  const lines = ["📅 *PHARMA CDMO CATALYST TIMELINE (Current + Next 2 Months)*", ""];
+  if (filtered.length === 0) {
+    lines.push("No scheduled catalysts found in this window.");
+    return lines.join("\n");
+  }
+
+  for (const entry of filtered) {
+    const q = entry.fiscal_quarter ? ` (${entry.fiscal_quarter})` : "";
+    lines.push(`*${entry.month}${q}*`);
+    for (const ev of entry.events || []) {
+      lines.push(`• ${ev}`);
+    }
+    lines.push("");
+  }
+  return lines.join("\n").trim();
+}
+
+export function renderBlockersCard(snapshot) {
+  const meta = getPharmaCdmoMeta(snapshot);
+  if (!meta || !meta.stocks) {
+    return "🟡 *Pharma CDMO Blockers Pending*\n\nThe latest snapshot does not include `pharma_cdmo_meta` yet. Please check back after the next memory refresh.";
+  }
+
+  const yellowEntries = Object.entries(meta.stocks).filter(
+    ([, s]) => String(s.tier || "").toUpperCase() === "YELLOW"
+  );
+  const lines = [`🟡 *PHARMA CDMO — YELLOW WATCH UPGRADE BLOCKERS (${yellowEntries.length})*`, ""];
+  for (const [ticker, s] of yellowEntries) {
+    lines.push(`• *${ticker}* (${s.name}): ${s.upgrade_blocker || "Pending confirmation"}`);
+  }
+  return lines.join("\n");
 }
 

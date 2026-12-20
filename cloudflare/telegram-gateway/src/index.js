@@ -44,6 +44,9 @@ import {
   getAccessExpiredKeyboard,
   renderActivationSuccessCard,
   getActivationSuccessKeyboard,
+  renderMoatCard,
+  renderTimelineCard,
+  renderBlockersCard,
 } from "./snapshot.js";
 import { sendMessage, answerCallbackQuery, setMyCommands, getMyCommands, BOT_COMMANDS } from "./telegram.js";
 import { dispatchWorkflow, getGithubToken } from "./github.js";
@@ -284,7 +287,7 @@ export default {
         isAdmin: isPlatformAdmin(userId, chatId, env),
         isAuthorized: isPlatformAdmin(userId, chatId, env),
         isLocked: !isPlatformAdmin(userId, chatId, env),
-        allowedSchemes: isPlatformAdmin(userId, chatId, env) ? ["gobardhan", "samudra_manthan"] : [],
+        allowedSchemes: isPlatformAdmin(userId, chatId, env) ? ["gobardhan", "samudra_manthan", "pharma_cdmo"] : [],
         entitlements: [],
         activeScheme: "gobardhan",
       };
@@ -770,6 +773,36 @@ export default {
             replyText = "⏱️ *Query Help: /when*\n\nPlease specify a stock symbol: e.g. `/when wabag` or `/when ongc`";
             replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
+          case IntentType.MOAT_LOOKUP: {
+            if (!checkSchemeAccess(auth, "pharma_cdmo")) {
+              replyText = renderSchemeLockedCard("pharma_cdmo");
+              replyMarkup = getSchemeLockedKeyboard("pharma_cdmo");
+            } else {
+              replyText = renderMoatCard(snapshot, resolved.shortSymbol || resolved.symbol || "");
+              replyMarkup = getBackAndSwitchKeyboard("pharma_cdmo", auth.isAdmin);
+            }
+            break;
+          }
+          case IntentType.TIMELINE_LOOKUP: {
+            if (!checkSchemeAccess(auth, "pharma_cdmo")) {
+              replyText = renderSchemeLockedCard("pharma_cdmo");
+              replyMarkup = getSchemeLockedKeyboard("pharma_cdmo");
+            } else {
+              replyText = renderTimelineCard(snapshot);
+              replyMarkup = getBackAndSwitchKeyboard("pharma_cdmo", auth.isAdmin);
+            }
+            break;
+          }
+          case IntentType.BLOCKERS_LOOKUP: {
+            if (!checkSchemeAccess(auth, "pharma_cdmo")) {
+              replyText = renderSchemeLockedCard("pharma_cdmo");
+              replyMarkup = getSchemeLockedKeyboard("pharma_cdmo");
+            } else {
+              replyText = renderBlockersCard(snapshot);
+              replyMarkup = getBackAndSwitchKeyboard("pharma_cdmo", auth.isAdmin);
+            }
+            break;
+          }
           case IntentType.SCHEME_LOOKUP:
             replyText = renderSchemesCard(snapshot, isStale);
             replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);

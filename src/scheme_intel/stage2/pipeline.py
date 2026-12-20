@@ -111,8 +111,10 @@ class Stage2Pipeline:
         market_engine: Optional[MarketDataEngine] = None,
         news_engine: Optional[NewsEngine] = None,
         mode: str = "production",
+        scheme_id: Optional[str] = None,
     ):
         self.mode = mode
+        self.scheme_id = scheme_id
         self.provider = provider or (MockProvider() if mode == "mock" else get_llm_provider("auto"))
         self.db = Stage2Database(db_path)
         self.market_engine = market_engine or MarketDataEngine(mode=mode)
@@ -127,6 +129,8 @@ class Stage2Pipeline:
         session_date: Optional[str] = None,
         dry_run: bool = False,
         send: bool = False,
+        scheme_id: Optional[str] = None,
+        active_catalysts: Optional[List[Any]] = None,
     ) -> Dict[str, Any]:
         """
         Execute full after-market intelligence & swing preparation pipeline:
@@ -223,6 +227,13 @@ class Stage2Pipeline:
         # 5. Process Candidates through Dual Debate & Hard Risk Engine
         trade_setups: List[TradeSetup] = []
         statuses: Dict[str, str] = {}
+        effective_scheme_id = scheme_id if scheme_id is not None else getattr(self, "scheme_id", None)
+        is_pharma_cdmo = (effective_scheme_id or "").strip().lower() == "pharma_cdmo"
+        pharma_memory = None
+        if is_pharma_cdmo:
+            from ..schemes.pharma_cdmo.memory import load_pharma_cdmo_memory
+            from ..schemes.pharma_cdmo.safety_gate import cdmo_setup_safety_gate
+            pharma_memory = load_pharma_cdmo_memory()
 
         for stock in stocks:
             snap = market_snapshots.get(stock.symbol)
@@ -248,7 +259,16 @@ class Stage2Pipeline:
                 )
             elif cand:
                 # Run Adversarial Debate (Bull, Bear, Arbitrator)
-                bull, bear, debate = self.debate_orchestrator.run_debate(cand)
+                if is_pharma_cdmo:
+                    debate_cats = active_catalysts if active_catalysts is not None else stock_catalysts.get(stock.symbol, [])
+                    bull, bear, debate = self.debate_orchestrator.run_debate(
+                        cand,
+                        scheme_id=effective_scheme_id,
+                        active_catalysts=debate_cats,
+                        current_date=session_info.analysis_date,
+                    )
+                else:
+                    bull, bear, debate = self.debate_orchestrator.run_debate(cand)
                 time.sleep(1.0)
 
                 # Hard Risk Engine Assessment (Mathematical Veto)
@@ -305,6 +325,35 @@ class Stage2Pipeline:
                     wait_conditions=wait_cond,
                     no_trade_reason=no_trade_reason,
                 )
+
+            # Pre-Setup Safety Gate (strictly scoped to pharma_cdmo only)
+            if is_pharma_cdmo and status in ("QUALIFIED_SETUP", "WAIT"):
+                gate_cats = active_catalysts if active_catalysts is not None else stock_catalysts.get(stock.symbol, [])
+                gate_result = cdmo_setup_safety_gate(
+                    symbol=stock.symbol,
+                    setup_dict={"status": status, "reason": no_trade_reason},
+                    memory=pharma_memory,
+                    active_catalysts=gate_cats,
+                    current_date=session_info.analysis_date,
+                )
+                gated_status = gate_result["status"]
+                if gated_status == "BLOCKED":
+                    status = "BLOCKED"
+                    wait_cond = None
+                    no_trade_reason = gate_result.get("reason")
+                elif gated_status == "WAITING" and status == "QUALIFIED_SETUP":
+                    status = "WAIT"
+                    wait_cond = generate_wait_condition(stock, snap, cand, bear, risk) if cand else wait_cond
+                    no_trade_reason = gate_result.get("reason")
+                else:
+                    gate_msgs = list(gate_result.get("warnings", [])) + list(gate_result.get("notes", [])) + list(gate_result.get("risk_badges", []))
+                    if gate_msgs and not no_trade_reason:
+                        no_trade_reason = " | ".join(gate_msgs)
+                setup = setup.model_copy(update={
+                    "status": status,
+                    "wait_conditions": wait_cond,
+                    "no_trade_reason": no_trade_reason,
+                })
 
             statuses[stock.symbol] = status
             trade_setups.append(setup)

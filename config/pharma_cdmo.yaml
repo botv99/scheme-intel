@@ -1,0 +1,199 @@
+scheme:
+  id: pharma_cdmo
+  name: "Pharma CDMO, CRDMO & CMO"
+  aliases:
+    - Pharma CDMO
+    - CRDMO
+    - CMO
+    - Biosecure Act
+    - China+1 Pharma
+    - Contract Manufacturing Pharma
+    - Peptides CDMO
+    - ADC CDMO
+    - GLP-1 CDMO
+  official_sources:
+    - name: USFDA Warning Letters & Inspections
+      url: https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/warning-letters/rss.xml
+    - name: USFDA Recalls & MedWatch Safety Alerts
+      url: https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/medwatch/rss.xml
+    - name: US Federal Register (BIOSECURE / Sec 232 Pharma)
+      url: https://www.federalregister.gov/api/v1/documents.json?conditions[term]=BIOSECURE+OR+%22Section+232%22+pharmaceutical
+    - name: PIB Department of Pharmaceuticals / MoCF
+      url: https://www.pib.gov.in/AllRel.aspx?reg=3&lang=1
+    - name: Department of Pharmaceuticals (DoP)
+      url: https://pharmaceuticals.gov.in/
+    - name: DGTR Anti-Dumping & Trade Remedies
+      url: https://www.dgtr.gov.in/anti-dumping-cases
+    - name: NSE corporate filings
+      url: https://www.nseindia.com/companies-listing/corporate-filings-announcements?tabIndex=equity
+    - name: BSE corporate announcements
+      url: https://www.bseindia.com/corporates/ann.html
+
+settings:
+  rally_threshold_pct: 10
+  rally_window_days: 15
+  max_setup_age_days: 5
+  risk_per_trade_pct: 1
+  minimum_catalyst_score: 60
+
+ingestion:
+  days_back: 7
+  screener:
+    chart_days: 365
+  exchanges:
+    bulk_deals: true
+    announcement_keywords:
+      - USFDA
+      - Form 483
+      - EIR
+      - Warning Letter
+      - OAI
+      - VAI
+      - NAI
+      - commissioning
+      - commercial supplies
+      - promoter pledge
+      - debtor days
+      - Cenexi
+      - cGMP-4
+  news_sources:
+    - name: Economic Times
+      rss: https://economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/rssfeeds/13358319.cms
+    - name: Mint
+      rss: https://www.livemint.com/rss/markets
+    - name: Business Standard
+      rss: https://www.business-standard.com/rss/markets-106.rss
+    - name: Financial Express (markets)
+      pages:
+        - https://www.financialexpress.com/market/
+        - https://www.financialexpress.com/industry/
+    - name: Reuters
+      rss: https://feeds.reuters.com/reuters/healthNews
+
+stocks:
+  # GREEN (Concentrate) — 8 stocks
+  - name: Anthem Biosciences
+    symbol: ANTHEM.NS
+    screener_id: ANTHEM
+    aliases: [Anthem, Anthem Bio, Anthem Biosciences]
+    tier: GREEN
+    segment: CRDMO
+    thesis: "Pure-play CRDMO across 5/5 high-complexity niches (3E: Peptides, ADC, Oligo; 2B: GLP-1, Biologics); USFDA Clean; Unit 3 ramping 30-35% and Unit 4 due end-FY28."
+  - name: Sai Life Sciences
+    symbol: SAILIFE.NS
+    screener_id: SAILIFE
+    aliases: [Sai Life, Sai Life Sciences, SAILIFE]
+    tier: GREEN
+    segment: CRDMO
+    thesis: Integrated CRDMO serving 19 of top 25 Big Pharma with 3B niches (Peptides, ADC, Oligo); USFDA Clean; Bidar Block 2 (225 kL) due Q3 FY28.
+  - name: Acutaas Chemicals
+    symbol: ACUTAAS.NS
+    screener_id: ACUTAAS
+    aliases: [Acutaas, Acutaas Chemicals, Ami Organics, AMIORG]
+    tier: GREEN
+    segment: CDMO
+    thesis: Formerly Ami Organics; high-ROCE (31.6%) CDMO targeting Rs 1,000 Cr by FY28 with deep backward integration plus battery VC/FEC and Indichem semicon optionality.
+  - name: Laurus Labs
+    symbol: LAURUSLABS.NS
+    screener_id: LAURUSLABS
+    aliases: [Laurus, Laurus Labs]
+    tier: GREEN
+    segment: CDMO
+    thesis: "5/5 niche coverage (2E: ADC, Biologics; 3B: Peptides, GLP-1, Oligo) with strong backward integration; LB4 Q1 FY28, KRKA JV mid-2027, ADC/Gene Therapy end-2027."
+  - name: Neuland Laboratories
+    symbol: NEULANDLAB.NS
+    screener_id: NEULANDLAB
+    aliases: [Neuland, Neuland Labs, Neuland Laboratories]
+    tier: GREEN
+    segment: CDMO
+    thesis: Niche CMS/peptide CDMO (ROCE 26.5%) with fairly valued TTM PE (~65.3) and USFDA Unit 3 EIR (Oct 2026); ~60% util leaves operating leverage.
+  - name: Divi's Laboratories
+    symbol: DIVISLAB.NS
+    screener_id: DIVISLAB
+    aliases: [Divi's, Divis, Divis Labs, Divi's Laboratories]
+    tier: GREEN
+    segment: CDMO
+    thesis: Bellwether custom synthesis & API CDMO with best-in-class backward integration (Kakinada Unit 3), 9 yrs spotless USFDA, and Peptides/GLP-1 buildout.
+  - name: Blue Jet Healthcare
+    symbol: BLUEJET.NS
+    screener_id: BLUEJET
+    aliases: [Blue Jet, Blue Jet Healthcare]
+    tier: GREEN
+    segment: CDMO
+    thesis: High-margin (OPM ~31%, PAT 26%) specialty/PI CDMO with Peptides/GLP-1 buildout and undervalued/fair PE (~32.7); monitor GE Healthcare concentration & promoter trim.
+  - name: Innova Captab
+    symbol: INNOVACAP.NS
+    screener_id: INNOVACAP
+    aliases: [Innova, Innova Captab]
+    tier: GREEN
+    segment: CMO
+    thesis: Scaled domestic/export CMO (~20% vol guidance, PE ~32.1) with UK-MHRA/EU-GMP/Health Canada approvals; Kathua Jammu greenfield ramp is primary catalyst.
+
+  # YELLOW (Watch) — 6 stocks
+  - name: Syngene International
+    symbol: SYNGENE.NS
+    screener_id: SYNGENE
+    aliases: [Syngene, Syngene International]
+    tier: YELLOW
+    segment: CRDMO
+    upgrade_blocker: "Return to >12% YoY growth & Mangalore/US Bayview biologics utilization inflection."
+    thesis: "4/5 niche breadth (3E: ADC, Oligo, Biologics; 1B: Peptides) held back by flat 1yr guidance and 9.99% ROCE."
+  - name: Navin Fluorine International
+    symbol: NAVINFLUOR.NS
+    screener_id: NAVINFLUOR
+    aliases: [Navin Fluorine, Navin, NFIL]
+    tier: YELLOW
+    segment: CDMO
+    upgrade_blocker: "Confirm cGMP-4 ramp toward Rs 900+ Cr run-rate & reduce AgChem/HPP cyclicality drag."
+    thesis: Deep AHF fluorination backward integration and 20-25% 4yr guidance; watch cGMP-4 execution vs AgChem/HPP drag.
+  - name: Senores Pharmaceuticals
+    symbol: SENORES.NS
+    screener_id: SENORES
+    aliases: [Senores, Senores Pharma, Senores Pharmaceuticals]
+    tier: YELLOW
+    segment: CDMO
+    upgrade_blocker: "Debtor days (187) must drop below 120."
+    thesis: High-growth CDMO (30-40% 1yr guidance) with US Atlanta USFDA plant and 2B niches (Peptides, GLP-1).
+  - name: Gland Pharma
+    symbol: GLAND.NS
+    screener_id: GLAND
+    aliases: [Gland, Gland Pharma]
+    tier: YELLOW
+    segment: CDMO
+    upgrade_blocker: "Consecutive profitable quarters at Cenexi EU + pause in Fosun promoter stake cuts (-6.02% QoQ)."
+    thesis: India USFDA-clean injectables CDMO with GLP-1/Biologics buildout awaiting Cenexi turnaround and ownership overhang clearance.
+  - name: Windlas Biotech
+    symbol: WINDLAS.NS
+    screener_id: WINDLAS
+    aliases: [Windlas, Windlas Biotech]
+    tier: YELLOW
+    segment: CMO
+    upgrade_blocker: "Explicit growth guidance + Plant 2 injectable OPM >14%."
+    thesis: Value CMO (PE ~28.1) awaiting formal growth guidance and injectable margin expansion.
+  - name: Akums Drugs & Pharmaceuticals
+    symbol: AKUMS.NS
+    screener_id: AKUMS
+    aliases: [Akums, Akums Drugs, Akums Pharma]
+    tier: YELLOW
+    segment: CMO
+    upgrade_blocker: "Actual Q1/Q2 FY28 revenue booking from EUR 200M EU CDMO contract + API breakeven."
+    thesis: Leading Indian CMO with EUR 200M EU contract upside pending revenue booking and API breakeven.
+
+excluded_orange_watchlist:
+  - name: Jubilant Pharmova
+    reason: Excluded (ORANGE tier) — rejected from active trade setups.
+  - name: Cohance Lifesciences
+    pledge_pct: 94.6
+    reason: Excluded (ORANGE tier) — 94.6% promoter pledge.
+  - name: Anupam Rasayan
+    pledge_pct: 32.8
+    reason: Excluded (ORANGE tier) — 32.8% promoter pledge.
+  - name: OneSource Specialty
+    pledge_pct: 38.8
+    reason: Excluded (ORANGE tier) — 38.8% promoter pledge.
+  - name: Piramal Pharma
+    reason: Excluded (ORANGE tier) — rejected from active trade setups.
+  - name: Dishman Carbogen Amcis
+    reason: Excluded (ORANGE tier) — rejected from active trade setups.
+  - name: Ind-Swift Laboratories
+    reason: Excluded (ORANGE tier) — rejected from active trade setups.

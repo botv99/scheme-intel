@@ -4,7 +4,7 @@ Evaluates Bull vs Bear claims against 5-Tier source hierarchy and resolves debat
 """
 from __future__ import annotations
 
-from typing import List
+from typing import Any, List, Optional
 from .base import BaseAgent
 from ..models import CandidateSetup, EvidenceItem, BullThesis, BearThesis, DebateResult, DebateRound
 from ...logger import get_logger
@@ -38,10 +38,26 @@ class ArbitratorAgent(BaseAgent):
         evidence: List[EvidenceItem],
         bull_thesis: BullThesis,
         bear_thesis: BearThesis,
+        scheme_id: Optional[str] = None,
+        active_catalysts: Optional[List[Any]] = None,
+        current_date: Optional[Any] = None,
     ) -> DebateResult:
+        is_cdmo = (scheme_id or "").strip().lower() == "pharma_cdmo"
+        dossier_text = self.format_dossier_text(
+            candidate,
+            evidence,
+            scheme_id=scheme_id,
+            active_catalysts=active_catalysts,
+            current_date=current_date,
+        )
+        system_prompt = ARBITRATOR_SYSTEM_PROMPT
+        if is_cdmo:
+            from ...schemes.pharma_cdmo.ai_context import PHARMA_CDMO_ARBITER_PROMPT_EXTENSION
+            system_prompt = f"{ARBITRATOR_SYSTEM_PROMPT}\n{PHARMA_CDMO_ARBITER_PROMPT_EXTENSION}"
+
         prompt = (
             f"Adjudicate the adversarial swing trade debate for {candidate.stock.name} ({candidate.stock.symbol}).\n\n"
-            f"{self.format_dossier_text(candidate, evidence)}\n\n"
+            f"{dossier_text}\n\n"
             f"=== BULL THESIS ===\n"
             f"Core: {bull_thesis.core_thesis}\n"
             f"Proposed Entry: {bull_thesis.proposed_entry} | Target: ₹{bull_thesis.expected_target} | Stop: ₹{bull_thesis.invalidation_level}\n"
@@ -63,13 +79,21 @@ class ArbitratorAgent(BaseAgent):
             return self.provider.generate_structured(
                 prompt=prompt,
                 schema=DebateResult,
-                system_prompt=ARBITRATOR_SYSTEM_PROMPT,
+                system_prompt=system_prompt,
                 temperature=0.1,
                 caller="ArbitratorAgent",
             )
         except Exception as e:
             logger.warning("ArbitratorAgent LLM generation failed, falling back to deterministic synthesis: %s", e)
-            return self._fallback_arbitration(candidate, evidence, bull_thesis, bear_thesis)
+            return self._fallback_arbitration(
+                candidate,
+                evidence,
+                bull_thesis,
+                bear_thesis,
+                scheme_id=scheme_id,
+                active_catalysts=active_catalysts,
+                current_date=current_date,
+            )
 
     def _fallback_arbitration(
         self,
@@ -77,6 +101,9 @@ class ArbitratorAgent(BaseAgent):
         evidence: List[EvidenceItem],
         bull_thesis: BullThesis,
         bear_thesis: BearThesis,
+        scheme_id: Optional[str] = None,
+        active_catalysts: Optional[List[Any]] = None,
+        current_date: Optional[Any] = None,
     ) -> DebateResult:
         tech = candidate.technicals
         stock = candidate.stock
@@ -113,6 +140,34 @@ class ArbitratorAgent(BaseAgent):
             ),
         ]
 
+        resolved_claims = [
+            f"Closing price ₹{tech.close:.2f} confirmed above 20 DMA via Tier-1 exchange feed",
+        ]
+        if (scheme_id or "").strip().lower() == "pharma_cdmo":
+            from ...schemes.pharma_cdmo.ai_context import (
+                build_pharma_cdmo_dual_horizon_fallback,
+                build_pharma_cdmo_fallback_card,
+            )
+            swing_line, comp_line = build_pharma_cdmo_dual_horizon_fallback(
+                symbol=stock.symbol,
+                bull_strength=bull_strength,
+                bear_strength=bear_strength,
+            )
+            resolved_claims.extend([swing_line, comp_line])
+            fallback_card = build_pharma_cdmo_fallback_card(
+                symbol=stock.symbol,
+                active_catalysts=active_catalysts,
+                current_date=current_date,
+                bull_strength=bull_strength,
+                bear_strength=bear_strength,
+            )
+            rounds.append(DebateRound(
+                round_num=4,
+                speaker="ARBITRATOR",
+                content=fallback_card,
+                evidence_cited=[],
+            ))
+
         return DebateResult(
             symbol=stock.symbol,
             rounds=rounds,
@@ -126,9 +181,7 @@ class ArbitratorAgent(BaseAgent):
                 "Whether overhead resistance will cap immediate upside",
                 "Whether catalyst is already partially priced in after recent advance",
             ],
-            resolved_claims=[
-                f"Closing price ₹{tech.close:.2f} confirmed above 20 DMA via Tier-1 exchange feed",
-            ],
+            resolved_claims=resolved_claims,
             key_catalyst=candidate.catalysts[0].catalyst_name if candidate.catalysts else "Sector momentum and technical alignment",
             key_risk=f"Overhead resistance at ₹{tech.resistance:.1f}",
             confirmation_needed=bear_thesis.required_confirmation_to_buy or f"Clean breakout above ₹{tech.resistance:.1f} on volume",

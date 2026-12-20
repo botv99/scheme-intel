@@ -182,6 +182,7 @@ export class MockSupabaseStore {
       schemes: [
         { id: "s-1", scheme_id: "gobardhan", name: "GOBARdhan", description: "National Circular Bioenergy Scheme", status: "ACTIVE" },
         { id: "s-2", scheme_id: "samudra_manthan", name: "Samudra Manthan", description: "Deepwater & Ultra-Deepwater E&P Mission", status: "ACTIVE" },
+        { id: "s-5", scheme_id: "pharma_cdmo", name: "Pharma CDMO", description: "Indian CDMO, CRDMO & CMO Intelligence", status: "ACTIVE" },
         { id: "s-3", scheme_id: "green_hydrogen", name: "Green Hydrogen", description: "National Green Hydrogen Mission", status: "COMING_SOON" },
         { id: "s-4", scheme_id: "solar_mission", name: "Solar Mission", description: "PM Surya Ghar & Solar Mission", status: "COMING_SOON" },
       ],

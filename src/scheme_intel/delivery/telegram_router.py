@@ -644,8 +644,25 @@ class TelegramMessageRouter:
             markup = get_back_and_switch_inline_keyboard(target_scheme)
             return RouterResponse(text, reply_markup=markup)
 
+        if intent.intent_type == IntentType.MOAT_LOOKUP:
+            from ..schemes.pharma_cdmo.cards import render_moat_card
+            sym = intent.parameters.get("symbol") or intent.symbol or ""
+            return RouterResponse(render_moat_card(sym), reply_markup=get_back_and_switch_inline_keyboard("pharma_cdmo"))
+
+        if intent.intent_type == IntentType.TIMELINE_LOOKUP:
+            from ..schemes.pharma_cdmo.cards import render_timeline_card
+            return RouterResponse(render_timeline_card(), reply_markup=get_back_and_switch_inline_keyboard("pharma_cdmo"))
+
+        if intent.intent_type == IntentType.BLOCKERS_LOOKUP:
+            from ..schemes.pharma_cdmo.cards import render_blockers_card
+            return RouterResponse(render_blockers_card(), reply_markup=get_back_and_switch_inline_keyboard("pharma_cdmo"))
+
         if intent.intent_type == IntentType.SCHEME_LOOKUP:
             scheme_id = target_scheme
+            if scheme_id == "pharma_cdmo":
+                from ..schemes.pharma_cdmo.cards import render_pharma_cdmo_scheme_overview
+                text = render_pharma_cdmo_scheme_overview(is_stale=is_stale)
+                return RouterResponse(text, reply_markup=get_back_and_switch_inline_keyboard(target_scheme))
             scheme = self.retriever.get_scheme(scheme_id)
             if not scheme:
                 return RouterResponse(render_unknown_scheme(scheme_id))

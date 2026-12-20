@@ -50,6 +50,9 @@ class IntentType(str, Enum):
     STOCK_UNKNOWN = "STOCK_UNKNOWN"
     SCHEME_MENU = "SCHEME_MENU"
     INTELLIGENCE_LOOKUP = "INTELLIGENCE_LOOKUP"
+    MOAT_LOOKUP = "MOAT_LOOKUP"
+    TIMELINE_LOOKUP = "TIMELINE_LOOKUP"
+    BLOCKERS_LOOKUP = "BLOCKERS_LOOKUP"
     UNKNOWN = "UNKNOWN"
 
 
@@ -115,6 +118,37 @@ GLOBAL_STOCK_ALIASES: Dict[str, Dict[str, Any]] = {
     "JINDCOT": {"symbol": "JINDCOT.NS", "short": "JINDCOT", "name": "Jindal Drilling & Industries", "scheme": "samudra_manthan"},
     "SEAMEC": {"symbol": "SEAMECLTD.NS", "short": "SEAMECLTD", "name": "SEAMEC Limited", "scheme": "samudra_manthan"},
     "DOLPHIN": {"symbol": "DOLPHIN.NS", "short": "DOLPHIN", "name": "Dolphin Offshore Enterprises", "scheme": "samudra_manthan"},
+
+    # Pharma CDMO, CRDMO & CMO (14 active stocks)
+    "ANTHEM": {"symbol": "ANTHEM.NS", "short": "ANTHEM", "name": "Anthem Biosciences", "scheme": "pharma_cdmo"},
+    "ANTHEM.NS": {"symbol": "ANTHEM.NS", "short": "ANTHEM", "name": "Anthem Biosciences", "scheme": "pharma_cdmo"},
+    "SAILIFE": {"symbol": "SAILIFE.NS", "short": "SAILIFE", "name": "Sai Life Sciences", "scheme": "pharma_cdmo"},
+    "SAILIFE.NS": {"symbol": "SAILIFE.NS", "short": "SAILIFE", "name": "Sai Life Sciences", "scheme": "pharma_cdmo"},
+    "ACUTAAS": {"symbol": "ACUTAAS.NS", "short": "ACUTAAS", "name": "Acutaas Chemicals", "scheme": "pharma_cdmo"},
+    "ACUTAAS.NS": {"symbol": "ACUTAAS.NS", "short": "ACUTAAS", "name": "Acutaas Chemicals", "scheme": "pharma_cdmo"},
+    "AMIORG": {"symbol": "ACUTAAS.NS", "short": "ACUTAAS", "name": "Acutaas Chemicals", "scheme": "pharma_cdmo"},
+    "LAURUSLABS": {"symbol": "LAURUSLABS.NS", "short": "LAURUSLABS", "name": "Laurus Labs", "scheme": "pharma_cdmo"},
+    "LAURUSLABS.NS": {"symbol": "LAURUSLABS.NS", "short": "LAURUSLABS", "name": "Laurus Labs", "scheme": "pharma_cdmo"},
+    "NEULANDLAB": {"symbol": "NEULANDLAB.NS", "short": "NEULANDLAB", "name": "Neuland Laboratories", "scheme": "pharma_cdmo"},
+    "NEULANDLAB.NS": {"symbol": "NEULANDLAB.NS", "short": "NEULANDLAB", "name": "Neuland Laboratories", "scheme": "pharma_cdmo"},
+    "DIVISLAB": {"symbol": "DIVISLAB.NS", "short": "DIVISLAB", "name": "Divi's Laboratories", "scheme": "pharma_cdmo"},
+    "DIVISLAB.NS": {"symbol": "DIVISLAB.NS", "short": "DIVISLAB", "name": "Divi's Laboratories", "scheme": "pharma_cdmo"},
+    "BLUEJET": {"symbol": "BLUEJET.NS", "short": "BLUEJET", "name": "Blue Jet Healthcare", "scheme": "pharma_cdmo"},
+    "BLUEJET.NS": {"symbol": "BLUEJET.NS", "short": "BLUEJET", "name": "Blue Jet Healthcare", "scheme": "pharma_cdmo"},
+    "INNOVACAP": {"symbol": "INNOVACAP.NS", "short": "INNOVACAP", "name": "Innova Captab", "scheme": "pharma_cdmo"},
+    "INNOVACAP.NS": {"symbol": "INNOVACAP.NS", "short": "INNOVACAP", "name": "Innova Captab", "scheme": "pharma_cdmo"},
+    "SYNGENE": {"symbol": "SYNGENE.NS", "short": "SYNGENE", "name": "Syngene International", "scheme": "pharma_cdmo"},
+    "SYNGENE.NS": {"symbol": "SYNGENE.NS", "short": "SYNGENE", "name": "Syngene International", "scheme": "pharma_cdmo"},
+    "NAVINFLUOR": {"symbol": "NAVINFLUOR.NS", "short": "NAVINFLUOR", "name": "Navin Fluorine International", "scheme": "pharma_cdmo"},
+    "NAVINFLUOR.NS": {"symbol": "NAVINFLUOR.NS", "short": "NAVINFLUOR", "name": "Navin Fluorine International", "scheme": "pharma_cdmo"},
+    "SENORES": {"symbol": "SENORES.NS", "short": "SENORES", "name": "Senores Pharmaceuticals", "scheme": "pharma_cdmo"},
+    "SENORES.NS": {"symbol": "SENORES.NS", "short": "SENORES", "name": "Senores Pharmaceuticals", "scheme": "pharma_cdmo"},
+    "GLAND": {"symbol": "GLAND.NS", "short": "GLAND", "name": "Gland Pharma", "scheme": "pharma_cdmo"},
+    "GLAND.NS": {"symbol": "GLAND.NS", "short": "GLAND", "name": "Gland Pharma", "scheme": "pharma_cdmo"},
+    "WINDLAS": {"symbol": "WINDLAS.NS", "short": "WINDLAS", "name": "Windlas Biotech", "scheme": "pharma_cdmo"},
+    "WINDLAS.NS": {"symbol": "WINDLAS.NS", "short": "WINDLAS", "name": "Windlas Biotech", "scheme": "pharma_cdmo"},
+    "AKUMS": {"symbol": "AKUMS.NS", "short": "AKUMS", "name": "Akums Drugs & Pharmaceuticals", "scheme": "pharma_cdmo"},
+    "AKUMS.NS": {"symbol": "AKUMS.NS", "short": "AKUMS", "name": "Akums Drugs & Pharmaceuticals", "scheme": "pharma_cdmo"},
 }
 
 STOCK_SLASH_SHORTCUTS: Dict[str, str] = {
@@ -140,6 +174,20 @@ STOCK_SLASH_SHORTCUTS: Dict[str, str] = {
     "/jindcot": "JINDCOT",
     "/seamec": "SEAMEC",
     "/dolphin": "DOLPHIN",
+    "/anthem": "ANTHEM",
+    "/sailife": "SAILIFE",
+    "/acutaas": "ACUTAAS",
+    "/lauruslabs": "LAURUSLABS",
+    "/neulandlab": "NEULANDLAB",
+    "/divislab": "DIVISLAB",
+    "/bluejet": "BLUEJET",
+    "/innovacap": "INNOVACAP",
+    "/syngene": "SYNGENE",
+    "/navinfluor": "NAVINFLUOR",
+    "/senores": "SENORES",
+    "/gland": "GLAND",
+    "/windlas": "WINDLAS",
+    "/akums": "AKUMS",
 }
 
 
@@ -488,6 +536,35 @@ class IntentResolver:
                     intent_type=IntentType.PERFORMANCE_LOOKUP,
                     execution_path=ExecutionPath.FAST,
                     scheme_id=effective_scheme,
+                    raw_query=raw,
+                    normalized_query=normalized,
+                )
+
+            if first_token in ("/moat",):
+                return ResolvedIntent(
+                    intent_type=IntentType.MOAT_LOOKUP,
+                    execution_path=ExecutionPath.FAST,
+                    scheme_id="pharma_cdmo",
+                    symbol=remainder.upper() if remainder else None,
+                    raw_query=raw,
+                    normalized_query=normalized,
+                    parameters={"symbol": remainder} if remainder else {},
+                )
+
+            if first_token in ("/timeline",):
+                return ResolvedIntent(
+                    intent_type=IntentType.TIMELINE_LOOKUP,
+                    execution_path=ExecutionPath.FAST,
+                    scheme_id="pharma_cdmo",
+                    raw_query=raw,
+                    normalized_query=normalized,
+                )
+
+            if first_token in ("/blockers",):
+                return ResolvedIntent(
+                    intent_type=IntentType.BLOCKERS_LOOKUP,
+                    execution_path=ExecutionPath.FAST,
+                    scheme_id="pharma_cdmo",
                     raw_query=raw,
                     normalized_query=normalized,
                 )

@@ -32,6 +32,9 @@ export const IntentType = {
   INTELLIGENCE_LOOKUP: "INTELLIGENCE_LOOKUP",
   SWITCH_SCHEME: "SWITCH_SCHEME",
   SCHEME_MENU: "SCHEME_MENU",
+  MOAT_LOOKUP: "MOAT_LOOKUP",
+  TIMELINE_LOOKUP: "TIMELINE_LOOKUP",
+  BLOCKERS_LOOKUP: "BLOCKERS_LOOKUP",
   COMPLEX_QUERY: "COMPLEX_QUERY",
   STOCK_PROMPT: "STOCK_PROMPT",
   STOCK_UNKNOWN: "STOCK_UNKNOWN",
@@ -95,6 +98,37 @@ export const GLOBAL_STOCK_ALIASES = {
   "ALPHAGEO": { symbol: "ALPHAGEO.NS", short: "ALPHAGEO", name: "Alphageo (India)", scheme: "samudra_manthan" },
   "ASIAN OIL": { symbol: "ASIANENE.NS", short: "ASIANENE", name: "Asian Energy Services", scheme: "samudra_manthan" },
   "HOEC": { symbol: "HINDOILEXP.NS", short: "HINDOILEXP", name: "Hindustan Oil Exploration Company", scheme: "samudra_manthan" },
+
+  // Pharma CDMO, CRDMO & CMO stocks (14 active)
+  "ANTHEM": { symbol: "ANTHEM.NS", short: "ANTHEM", name: "Anthem Biosciences", scheme: "pharma_cdmo" },
+  "ANTHEM.NS": { symbol: "ANTHEM.NS", short: "ANTHEM", name: "Anthem Biosciences", scheme: "pharma_cdmo" },
+  "SAILIFE": { symbol: "SAILIFE.NS", short: "SAILIFE", name: "Sai Life Sciences", scheme: "pharma_cdmo" },
+  "SAILIFE.NS": { symbol: "SAILIFE.NS", short: "SAILIFE", name: "Sai Life Sciences", scheme: "pharma_cdmo" },
+  "ACUTAAS": { symbol: "ACUTAAS.NS", short: "ACUTAAS", name: "Acutaas Chemicals", scheme: "pharma_cdmo" },
+  "ACUTAAS.NS": { symbol: "ACUTAAS.NS", short: "ACUTAAS", name: "Acutaas Chemicals", scheme: "pharma_cdmo" },
+  "AMIORG": { symbol: "ACUTAAS.NS", short: "ACUTAAS", name: "Acutaas Chemicals", scheme: "pharma_cdmo" },
+  "LAURUSLABS": { symbol: "LAURUSLABS.NS", short: "LAURUSLABS", name: "Laurus Labs", scheme: "pharma_cdmo" },
+  "LAURUSLABS.NS": { symbol: "LAURUSLABS.NS", short: "LAURUSLABS", name: "Laurus Labs", scheme: "pharma_cdmo" },
+  "NEULANDLAB": { symbol: "NEULANDLAB.NS", short: "NEULANDLAB", name: "Neuland Laboratories", scheme: "pharma_cdmo" },
+  "NEULANDLAB.NS": { symbol: "NEULANDLAB.NS", short: "NEULANDLAB", name: "Neuland Laboratories", scheme: "pharma_cdmo" },
+  "DIVISLAB": { symbol: "DIVISLAB.NS", short: "DIVISLAB", name: "Divi's Laboratories", scheme: "pharma_cdmo" },
+  "DIVISLAB.NS": { symbol: "DIVISLAB.NS", short: "DIVISLAB", name: "Divi's Laboratories", scheme: "pharma_cdmo" },
+  "BLUEJET": { symbol: "BLUEJET.NS", short: "BLUEJET", name: "Blue Jet Healthcare", scheme: "pharma_cdmo" },
+  "BLUEJET.NS": { symbol: "BLUEJET.NS", short: "BLUEJET", name: "Blue Jet Healthcare", scheme: "pharma_cdmo" },
+  "INNOVACAP": { symbol: "INNOVACAP.NS", short: "INNOVACAP", name: "Innova Captab", scheme: "pharma_cdmo" },
+  "INNOVACAP.NS": { symbol: "INNOVACAP.NS", short: "INNOVACAP", name: "Innova Captab", scheme: "pharma_cdmo" },
+  "SYNGENE": { symbol: "SYNGENE.NS", short: "SYNGENE", name: "Syngene International", scheme: "pharma_cdmo" },
+  "SYNGENE.NS": { symbol: "SYNGENE.NS", short: "SYNGENE", name: "Syngene International", scheme: "pharma_cdmo" },
+  "NAVINFLUOR": { symbol: "NAVINFLUOR.NS", short: "NAVINFLUOR", name: "Navin Fluorine International", scheme: "pharma_cdmo" },
+  "NAVINFLUOR.NS": { symbol: "NAVINFLUOR.NS", short: "NAVINFLUOR", name: "Navin Fluorine International", scheme: "pharma_cdmo" },
+  "SENORES": { symbol: "SENORES.NS", short: "SENORES", name: "Senores Pharmaceuticals", scheme: "pharma_cdmo" },
+  "SENORES.NS": { symbol: "SENORES.NS", short: "SENORES", name: "Senores Pharmaceuticals", scheme: "pharma_cdmo" },
+  "GLAND": { symbol: "GLAND.NS", short: "GLAND", name: "Gland Pharma", scheme: "pharma_cdmo" },
+  "GLAND.NS": { symbol: "GLAND.NS", short: "GLAND", name: "Gland Pharma", scheme: "pharma_cdmo" },
+  "WINDLAS": { symbol: "WINDLAS.NS", short: "WINDLAS", name: "Windlas Biotech", scheme: "pharma_cdmo" },
+  "WINDLAS.NS": { symbol: "WINDLAS.NS", short: "WINDLAS", name: "Windlas Biotech", scheme: "pharma_cdmo" },
+  "AKUMS": { symbol: "AKUMS.NS", short: "AKUMS", name: "Akums Drugs & Pharmaceuticals", scheme: "pharma_cdmo" },
+  "AKUMS.NS": { symbol: "AKUMS.NS", short: "AKUMS", name: "Akums Drugs & Pharmaceuticals", scheme: "pharma_cdmo" },
 };
 
 const STOCK_SLASH_SHORTCUTS = {
@@ -117,6 +151,21 @@ const STOCK_SLASH_SHORTCUTS = {
   "/ril": "RELIANCE",
   "/vedanta": "VEDANTA",
   "/vedl": "VEDANTA",
+  "/anthem": "ANTHEM",
+  "/sailife": "SAILIFE",
+  "/acutaas": "ACUTAAS",
+  "/amiorg": "ACUTAAS",
+  "/lauruslabs": "LAURUSLABS",
+  "/neulandlab": "NEULANDLAB",
+  "/divislab": "DIVISLAB",
+  "/bluejet": "BLUEJET",
+  "/innovacap": "INNOVACAP",
+  "/syngene": "SYNGENE",
+  "/navinfluor": "NAVINFLUOR",
+  "/senores": "SENORES",
+  "/gland": "GLAND",
+  "/windlas": "WINDLAS",
+  "/akums": "AKUMS",
 };
 
 export function resolveStock(text) {
@@ -506,7 +555,10 @@ export function resolveIntent(message, activeScheme = "gobardhan") {
       }
       case "/scheme": {
         const reqScheme = remainder ? remainder.toLowerCase().trim() : effectiveScheme;
-        const canonical = reqScheme === "samudra" ? "samudra_manthan" : reqScheme;
+        const canonical =
+          reqScheme === "samudra"
+            ? "samudra_manthan"
+            : (reqScheme === "pharma" || reqScheme === "cdmo" ? "pharma_cdmo" : reqScheme);
         return {
           intentType: IntentType.SCHEME_LOOKUP,
           executionPath: ExecutionPath.FAST,
@@ -515,6 +567,35 @@ export function resolveIntent(message, activeScheme = "gobardhan") {
           schemeId: canonical || effectiveScheme,
         };
       }
+      case "/moat": {
+        const symRaw = (remainder || "").trim().toUpperCase();
+        const stock = symRaw ? resolveStock(symRaw) : null;
+        return {
+          intentType: IntentType.MOAT_LOOKUP,
+          executionPath: ExecutionPath.FAST,
+          rawQuery: raw,
+          normalizedQuery: normalized,
+          symbol: stock ? stock.symbol : (symRaw || null),
+          shortSymbol: stock ? stock.short : (symRaw.split(".")[0] || null),
+          schemeId: "pharma_cdmo",
+        };
+      }
+      case "/timeline":
+        return {
+          intentType: IntentType.TIMELINE_LOOKUP,
+          executionPath: ExecutionPath.FAST,
+          rawQuery: raw,
+          normalizedQuery: normalized,
+          schemeId: "pharma_cdmo",
+        };
+      case "/blockers":
+        return {
+          intentType: IntentType.BLOCKERS_LOOKUP,
+          executionPath: ExecutionPath.FAST,
+          rawQuery: raw,
+          normalizedQuery: normalized,
+          schemeId: "pharma_cdmo",
+        };
       case "/performance":
         return {
           intentType: IntentType.PERFORMANCE_LOOKUP,
