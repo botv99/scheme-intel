@@ -162,11 +162,12 @@ class NewsEngine:
                     })
                 if live_items:
                     return live_items
-            except Exception as e:
+           except Exception as e:
                 logger.debug("Stage 1 database news lookup unavailable (%s)", e)
 
-            if not live_items:
-                # Fallback to data/ingested.json news and announcements
+            # Always merge data/ingested.json news and announcements (includes pharma_cdmo feeds)
+            if True:
+                # Read data/ingested.json news and announcements
                 try:
                     candidates = [
                         ROOT / "data" / "ingested.json",
