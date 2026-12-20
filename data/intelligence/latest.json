@@ -1,14 +1,15 @@
 {
-  "snapshot_id": "SNAP-20261218-014057",
+  "snapshot_id": "SNAP-20261220-122904",
   "schema_version": "1.0",
-  "generated_at": "2026-12-18T01:40:57.014455+00:00",
+  "generated_at": "2026-12-20T12:29:04.284718+00:00",
   "pipeline_run_id": null,
   "scheme_id": null,
   "scheme_ids": [
     "gobardhan",
-    "samudra_manthan"
+    "samudra_manthan",
+    "pharma_cdmo"
   ],
-  "total_companies_monitored": 11,
+  "total_companies_monitored": 25,
   "schemes": {
     "gobardhan": {
       "scheme_id": "gobardhan",
@@ -16,12 +17,12 @@
       "description": "Government umbrella initiative covering CBG, Bio-CNG, SATAT, and organic bio-fertilizer commercialization.",
       "total_budget": null,
       "watchlist_count": 7,
-      "qualified_setups_count": 0,
-      "waiting_count": 0,
-      "no_trade_count": 7,
+      "qualified_setups_count": 3,
+      "waiting_count": 1,
+      "no_trade_count": 3,
       "data_unavailable_count": 0,
       "key_developments": [
-        "Policy baseline active"
+        "GAIL (India): Upcoming dividend this week, Dec 21-25: PSU GAIL, Bambino to reward investors - Check record date, amount, payment date"
       ],
       "important_sources": [
         "PIB Ministry of Petroleum & Natural Gas",
@@ -29,7 +30,7 @@
         "Ministry of New and Renewable Energy",
         "Ministry of Jal Shakti"
       ],
-      "last_update": "2026-12-18T01:40:57.014455+00:00",
+      "last_update": "2026-12-20T12:29:04.284718+00:00",
       "source_health": {
         "pib_mopng": "OK",
         "gobardhan_portal": "OK",
@@ -55,7 +56,8 @@
       ],
       "quality_gate_passed": true,
       "quality_gate_status": "PASS",
-      "quality_gate_notes": []
+      "quality_gate_notes": [],
+      "pharma_cdmo_meta": null
     },
     "samudra_manthan": {
       "scheme_id": "samudra_manthan",
@@ -76,7 +78,7 @@
         "PIB National Energy & Infrastructure",
         "Prime Minister's Office Press Releases"
       ],
-      "last_update": "2026-12-18T01:40:57.014455+00:00",
+      "last_update": "2026-12-20T12:29:04.284718+00:00",
       "source_health": {
         "dgh_portal": "OK",
         "pib_mopng_samudra": "OK",
@@ -121,7 +123,592 @@
       ],
       "quality_gate_passed": true,
       "quality_gate_status": "PASS",
-      "quality_gate_notes": []
+      "quality_gate_notes": [],
+      "pharma_cdmo_meta": null
+    },
+    "pharma_cdmo": {
+      "scheme_id": "pharma_cdmo",
+      "name": "Pharma CDMO, CRDMO & CMO",
+      "description": "Isolated scheme tracking Indian Pharma CDMO, CRDMO, and CMO companies (8 GREEN active, 6 YELLOW watch, 7 ORANGE excluded) alongside regulatory, capex, trade-deal, and BIOSECURE catalysts.",
+      "total_budget": null,
+      "watchlist_count": 14,
+      "qualified_setups_count": 3,
+      "waiting_count": 6,
+      "no_trade_count": 5,
+      "data_unavailable_count": 0,
+      "key_developments": [
+        "[2027-01] OMB BIOSECURE BCC list fallout (WuXi AppTec/Biologics/XDC binary trigger).",
+        "[2027-01] Early Q3 FY27 results (Laurus, Syngene, Acutaas, Blue Jet, Navin)."
+      ],
+      "important_sources": [
+        "USFDA Warning Letters & Inspections",
+        "USFDA Recalls & MedWatch Safety Alerts",
+        "US Federal Register (BIOSECURE / Sec 232 Pharma)",
+        "NSE Corporate Announcements (pharma_cdmo)"
+      ],
+      "last_update": "2026-12-20T12:29:04.284718+00:00",
+      "source_health": {
+        "usfda_warning_letters": "OK",
+        "usfda_recalls_medwatch": "OK",
+        "us_federal_register_biosecure": "OK",
+        "nse_pharma_announcements": "OK",
+        "bse_pharma_announcements": "OK",
+        "pib_dop_dgtr": "OK",
+        "dop_portal": "OK",
+        "dgtr_anti_dumping": "OK",
+        "et_pharma_rss": "OK",
+        "mint_markets_rss": "OK",
+        "bs_pharma_rss": "OK",
+        "fe_markets_rss": "OK",
+        "reuters_healthcare_rss": "OK"
+      },
+      "source_health_records": [],
+      "policy_developments": [
+        "[2027-01] OMB BIOSECURE BCC list fallout (WuXi AppTec/Biologics/XDC binary trigger).",
+        "[2027-01] Early Q3 FY27 results (Laurus, Syngene, Acutaas, Blue Jet, Navin)."
+      ],
+      "offshore_activity": [],
+      "oalp_developments": [],
+      "discoveries": [],
+      "contracts_and_tenders": [],
+      "new_candidates": [],
+      "active_beneficiaries": [
+        "Anthem Biosciences",
+        "Sai Life Sciences",
+        "Acutaas Chemicals",
+        "Laurus Labs",
+        "Neuland Laboratories",
+        "Divi's Laboratories",
+        "Blue Jet Healthcare",
+        "Innova Captab",
+        "Syngene International",
+        "Navin Fluorine International",
+        "Senores Pharmaceuticals",
+        "Gland Pharma",
+        "Windlas Biotech",
+        "Akums Drugs & Pharmaceuticals"
+      ],
+      "quality_gate_passed": true,
+      "quality_gate_status": "PASS",
+      "quality_gate_notes": [],
+      "pharma_cdmo_meta": {
+        "scheme_id": "pharma_cdmo",
+        "last_updated": "2026-12-20",
+        "stocks": {
+          "ANTHEM": {
+            "name": "Anthem Biosciences",
+            "symbol": "ANTHEM.NS",
+            "tier": "GREEN",
+            "action": "Concentrate",
+            "segment": "CRDMO",
+            "ttm_pe": 94.1,
+            "ttm_pe_note": "~94.1",
+            "valuation": "Overvalued",
+            "roce": 30.4,
+            "opm": 39.0,
+            "guidance": "10-15% (1yr)",
+            "niches": "5/5",
+            "niches_detail": "3E: Peptides, ADC, Oligo; 2B: GLP-1, Biologics",
+            "usfda_status": "USFDA Clean",
+            "ksm_risk": "Moderate",
+            "concentration_risk": "Rich valuation (TTM PE ~94.1); Modest 1yr guidance (10-15%); Commissioning dip risk on Unit 4 Phase 1 (Rs 1,200 Cr) in Mar 2028",
+            "upgrade_blocker": null
+          },
+          "SAILIFE": {
+            "name": "Sai Life Sciences",
+            "symbol": "SAILIFE.NS",
+            "tier": "GREEN",
+            "action": "Concentrate",
+            "segment": "CRDMO",
+            "ttm_pe": 117.0,
+            "ttm_pe_note": "~117",
+            "valuation": "Overvalued",
+            "roce": 19.6,
+            "opm": 29.0,
+            "guidance": "15-20% (3-5yr)",
+            "niches": "3/5",
+            "niches_detail": "3B: Peptides, ADC, Oligo",
+            "usfda_status": "USFDA Clean",
+            "ksm_risk": "Moderate",
+            "concentration_risk": "Steep valuation (TTM PE ~117); Moderate KSM import risk; Execution/ramp timing on Bidar Block 2 (225 kL)",
+            "upgrade_blocker": null
+          },
+          "ACUTAAS": {
+            "name": "Acutaas Chemicals",
+            "symbol": "ACUTAAS.NS",
+            "tier": "GREEN",
+            "action": "Concentrate",
+            "segment": "CDMO",
+            "ttm_pe": 79.3,
+            "ttm_pe_note": "~79.3",
+            "valuation": "Overvalued",
+            "roce": 31.6,
+            "opm": 36.0,
+            "guidance": "~30% (1yr)",
+            "niches": "0/5",
+            "niches_detail": "Battery VC/FEC + Semicon Indichem",
+            "usfda_status": "USFDA Clean",
+            "ksm_risk": "Low (Deep BI)",
+            "concentration_risk": "High Fermion client concentration; Overvalued TTM PE (~79.3); Zero exposure to the 5 core bio-modalities (0/5 niches)",
+            "upgrade_blocker": null
+          },
+          "LAURUSLABS": {
+            "name": "Laurus Labs",
+            "symbol": "LAURUSLABS.NS",
+            "tier": "GREEN",
+            "action": "Concentrate",
+            "segment": "CDMO",
+            "ttm_pe": 110.0,
+            "ttm_pe_note": "~110",
+            "valuation": "Overvalued",
+            "roce": 17.7,
+            "opm": 26.8,
+            "guidance": "25-30% (1yr)",
+            "niches": "5/5",
+            "niches_detail": "2E: ADC, Biologics; 3B: Peptides, GLP-1, Oligo",
+            "usfda_status": "USFDA Clean",
+            "ksm_risk": "Low (Strong BI)",
+            "concentration_risk": "Overvalued TTM PE (~110); Execution risk across simultaneous large capex startups",
+            "upgrade_blocker": null
+          },
+          "NEULANDLAB": {
+            "name": "Neuland Laboratories",
+            "symbol": "NEULANDLAB.NS",
+            "tier": "GREEN",
+            "action": "Concentrate",
+            "segment": "CDMO",
+            "ttm_pe": 65.3,
+            "ttm_pe_note": "~65.3",
+            "valuation": "Fairly Valued",
+            "roce": 26.5,
+            "opm": 29.0,
+            "guidance": "18-20% (2yr)",
+            "niches": "1/5",
+            "niches_detail": "1B: Peptides",
+            "usfda_status": "USFDA Clean (Unit 3 EIR Oct 2026)",
+            "ksm_risk": "Moderate",
+            "concentration_risk": "Concentrated CMS shipments cause QoQ lumpiness; Moderate KSM risk",
+            "upgrade_blocker": null
+          },
+          "DIVISLAB": {
+            "name": "Divi's Laboratories",
+            "symbol": "DIVISLAB.NS",
+            "tier": "GREEN",
+            "action": "Concentrate",
+            "segment": "CDMO",
+            "ttm_pe": 98.3,
+            "ttm_pe_note": "~98.3",
+            "valuation": "Overvalued",
+            "roce": 22.0,
+            "opm": 32.6,
+            "guidance": "10-15% (1yr)",
+            "niches": "2/5",
+            "niches_detail": "2B: Peptides, GLP-1",
+            "usfda_status": "2017 WL resolved cleanly (9 yrs spotless; Unit 1 clean Nov 2025)",
+            "ksm_risk": "Low (Best-in-class BI, Kakinada Unit 3)",
+            "concentration_risk": "Overvalued TTM PE (~98.3); High current utilization (~85%) limits near-term volume surge without Unit 3 ramp; Modest 1yr guidance (10-15%)",
+            "upgrade_blocker": null
+          },
+          "BLUEJET": {
+            "name": "Blue Jet Healthcare",
+            "symbol": "BLUEJET.NS",
+            "tier": "GREEN",
+            "action": "Concentrate",
+            "segment": "CDMO",
+            "ttm_pe": 32.7,
+            "ttm_pe_note": "~32.7",
+            "valuation": "Undervalued/Fair",
+            "roce": 26.1,
+            "opm": 31.0,
+            "guidance": "25-30% (1yr)",
+            "niches": "2/5",
+            "niches_detail": "2B: Peptides, GLP-1",
+            "usfda_status": "USFDA Clean",
+            "ksm_risk": "Low (Strong BI)",
+            "concentration_risk": "Very high GE Healthcare (~63% hist.) client concentration; Recent promoter stake trim (-6.66% QoQ, still 73.15%)",
+            "upgrade_blocker": null
+          },
+          "INNOVACAP": {
+            "name": "Innova Captab",
+            "symbol": "INNOVACAP.NS",
+            "tier": "GREEN",
+            "action": "Concentrate",
+            "segment": "CMO",
+            "ttm_pe": 32.1,
+            "ttm_pe_note": "~32.1",
+            "valuation": "Fairly Valued",
+            "roce": 15.0,
+            "opm": 15.0,
+            "guidance": "20% vol (2yr)",
+            "niches": "0/5",
+            "niches_detail": "Formulation CMO (no advanced bio-modalities)",
+            "usfda_status": "UK-MHRA / EU-GMP / Health Canada",
+            "ksm_risk": "High (API buyer)",
+            "concentration_risk": "High KSM/API input cost risk (net API buyer); Lower margins typical of CMO (OPM 15.0%, PAT ~8.7%); 0/5 advanced bio-modality niches",
+            "upgrade_blocker": null
+          },
+          "SYNGENE": {
+            "name": "Syngene International",
+            "symbol": "SYNGENE.NS",
+            "tier": "YELLOW",
+            "action": "Watch",
+            "segment": "CRDMO",
+            "ttm_pe": 67.4,
+            "ttm_pe_note": "~67.4",
+            "valuation": "Overvalued",
+            "roce": 9.99,
+            "opm": null,
+            "guidance": "0% (1yr)",
+            "niches": "4/5",
+            "niches_detail": "3E: ADC, Oligo, Biologics; 1B: Peptides",
+            "usfda_status": "USFDA/Global CRDMO track record",
+            "ksm_risk": "Moderate",
+            "concentration_risk": "Depressed ROCE (9.99%) and flat 0% 1yr guidance; Overvalued TTM PE (~67.4) relative to near-term growth",
+            "upgrade_blocker": "Return to >12% YoY growth & Mangalore/US Bayview biologics utilization inflection."
+          },
+          "NAVINFLUOR": {
+            "name": "Navin Fluorine International",
+            "symbol": "NAVINFLUOR.NS",
+            "tier": "YELLOW",
+            "action": "Watch",
+            "segment": "CDMO",
+            "ttm_pe": 67.8,
+            "ttm_pe_note": "~67.8",
+            "valuation": "Fairly Valued",
+            "roce": 21.0,
+            "opm": null,
+            "guidance": "20-25% (4yr)",
+            "niches": "0/5",
+            "niches_detail": "Fluorination specialist",
+            "usfda_status": "Global CDMO compliance",
+            "ksm_risk": "Low (Deep AHF BI)",
+            "concentration_risk": "AgChem and HPP cyclicality drag; 0/5 bio-modality niches",
+            "upgrade_blocker": "Confirm cGMP-4 ramp toward Rs 900+ Cr run-rate & reduce AgChem/HPP cyclicality drag."
+          },
+          "SENORES": {
+            "name": "Senores Pharmaceuticals",
+            "symbol": "SENORES.NS",
+            "tier": "YELLOW",
+            "action": "Watch",
+            "segment": "CDMO",
+            "ttm_pe": 40.6,
+            "ttm_pe_note": "~40.6",
+            "valuation": "Fairly Valued",
+            "roce": 15.1,
+            "opm": null,
+            "guidance": "30-40% (1yr)",
+            "niches": "2/5",
+            "niches_detail": "2B: Peptides, GLP-1",
+            "usfda_status": "US Atlanta USFDA plant",
+            "ksm_risk": "Moderate",
+            "concentration_risk": "Elevated debtor days (187 days) straining working capital",
+            "upgrade_blocker": "Debtor days (187) must drop below 120."
+          },
+          "GLAND": {
+            "name": "Gland Pharma",
+            "symbol": "GLAND.NS",
+            "tier": "YELLOW",
+            "action": "Watch",
+            "segment": "CDMO",
+            "ttm_pe": 44.1,
+            "ttm_pe_note": "~44.1",
+            "valuation": "Fairly Valued",
+            "roce": 15.1,
+            "opm": null,
+            "guidance": "15-20% (4yr)",
+            "niches": "2/5",
+            "niches_detail": "2B: GLP-1, Biologics",
+            "usfda_status": "USFDA Clean in India",
+            "ksm_risk": "Moderate",
+            "concentration_risk": "Cenexi EU profitability drag; Fosun promoter stake cuts (-6.02% QoQ)",
+            "upgrade_blocker": "Consecutive profitable quarters at Cenexi EU + pause in Fosun promoter stake cuts (-6.02% QoQ)."
+          },
+          "WINDLAS": {
+            "name": "Windlas Biotech",
+            "symbol": "WINDLAS.NS",
+            "tier": "YELLOW",
+            "action": "Watch",
+            "segment": "CMO",
+            "ttm_pe": 28.1,
+            "ttm_pe_note": "~28.1",
+            "valuation": "Undervalued/Fair",
+            "roce": 15.9,
+            "opm": null,
+            "guidance": "N/A",
+            "niches": "0/5",
+            "niches_detail": "Formulation CMO",
+            "usfda_status": "Domestic/regulated CMO",
+            "ksm_risk": "High",
+            "concentration_risk": "No explicit growth guidance; High KSM/API input cost risk; 0/5 bio-modality niches",
+            "upgrade_blocker": "Explicit growth guidance + Plant 2 injectable OPM >14%."
+          },
+          "AKUMS": {
+            "name": "Akums Drugs & Pharmaceuticals",
+            "symbol": "AKUMS.NS",
+            "tier": "YELLOW",
+            "action": "Watch",
+            "segment": "CMO",
+            "ttm_pe": 39.1,
+            "ttm_pe_note": "~39.1",
+            "valuation": "Fairly Valued",
+            "roce": 14.9,
+            "opm": null,
+            "guidance": "20-25% (1yr)",
+            "niches": "0/5",
+            "niches_detail": "Formulation CMO",
+            "usfda_status": "EU contract qualified",
+            "ksm_risk": "High",
+            "concentration_risk": "High KSM/API risk; API segment breakeven still pending; 0/5 bio-modality niches",
+            "upgrade_blocker": "Actual Q1/Q2 FY28 revenue booking from EUR 200M EU CDMO contract + API breakeven."
+          }
+        },
+        "excluded_orange_watchlist": [
+          {
+            "name": "Jubilant Pharmova",
+            "pledge_pct": null,
+            "reason": "Excluded from setups (ORANGE tier)."
+          },
+          {
+            "name": "Cohance Lifesciences",
+            "pledge_pct": 94.6,
+            "reason": "94.6% promoter pledge."
+          },
+          {
+            "name": "Anupam Rasayan",
+            "pledge_pct": 32.8,
+            "reason": "32.8% promoter pledge."
+          },
+          {
+            "name": "OneSource Specialty",
+            "pledge_pct": 38.8,
+            "reason": "38.8% promoter pledge."
+          },
+          {
+            "name": "Piramal Pharma",
+            "pledge_pct": null,
+            "reason": "Excluded from setups (ORANGE tier)."
+          },
+          {
+            "name": "Dishman Carbogen Amcis",
+            "pledge_pct": null,
+            "reason": "Excluded from setups (ORANGE tier)."
+          },
+          {
+            "name": "Ind-Swift Laboratories",
+            "pledge_pct": null,
+            "reason": "Excluded from setups (ORANGE tier)."
+          }
+        ],
+        "timeline_events": [
+          {
+            "month": "2027-01",
+            "period": "2027-01",
+            "fiscal_quarter": "Q4 FY27",
+            "events": [
+              "OMB BIOSECURE BCC list fallout (WuXi AppTec/Biologics/XDC binary trigger).",
+              "Early Q3 FY27 results (Laurus, Syngene, Acutaas, Blue Jet, Navin)."
+            ]
+          },
+          {
+            "month": "2027-02",
+            "period": "2027-02",
+            "fiscal_quarter": "Q4 FY27",
+            "events": [
+              "Union Budget FY28 (Feb 1: Rs 7,000 Cr bulk-drug/KSM scheme).",
+              "Peak Q3 FY27 results by Feb 14 (Divi's, Anthem, Sai Life, Neuland, Gland, Senores, Innova, Windlas, Akums)."
+            ]
+          },
+          {
+            "month": "2027-03",
+            "period": "2027-03",
+            "fiscal_quarter": "Q4 FY27",
+            "events": [
+              "Pre-FY28 capex audits.",
+              "Anthem Unit 3 & Sai Bidar runs.",
+              "Senores US/India expansion commissioning."
+            ]
+          },
+          {
+            "month": "2027-04",
+            "period": "2027-04 to 2027-05",
+            "fiscal_quarter": "Q1 FY28",
+            "events": [
+              "Audited FY27 results & FY28 guidance reset window opens (by May 30).",
+              "Laurus Bio-4 (LB4) commercial start.",
+              "Acutaas Indichem Semicon JV first revenues.",
+              "Akums EUR 200M EU contract supplies start.",
+              "Neuland Peptide Module 2 capex decision."
+            ]
+          },
+          {
+            "month": "2027-05",
+            "period": "2027-04 to 2027-05",
+            "fiscal_quarter": "Q1 FY28",
+            "events": [
+              "Audited FY27 results & FY28 guidance reset deadline (by May 30).",
+              "Laurus Bio-4 (LB4), Acutaas Indichem Semicon JV, Akums EUR 200M EU supplies, and Neuland Peptide Module 2 capex decision follow-through."
+            ]
+          },
+          {
+            "month": "2027-06",
+            "period": "2027-06 to 2027-07",
+            "fiscal_quarter": "Q1-Q2 FY28",
+            "events": [
+              "OMB BIOSECURE implementing guidance (~180d) & Pentagon Sec 805 expansion (Jun 30).",
+              "Laurus-KRKA Hyderabad plant Phase 1 startup.",
+              "Gland GLP-1 pen CDMO launches.",
+              "Navin cGMP-4 ramp."
+            ]
+          },
+          {
+            "month": "2027-07",
+            "period": "2027-06 to 2027-07",
+            "fiscal_quarter": "Q2 FY28",
+            "events": [
+              "OMB BIOSECURE implementing guidance follow-through (~180d).",
+              "Laurus-KRKA Hyderabad plant Phase 1 startup.",
+              "Gland GLP-1 pen CDMO launches.",
+              "Navin cGMP-4 ramp."
+            ]
+          },
+          {
+            "month": "2027-08",
+            "period": "2027-08 to 2027-09",
+            "fiscal_quarter": "Q2 FY28",
+            "events": [
+              "Q1 FY28 results (by Aug 14).",
+              "Divi's 3 custom synthesis projects & SPPS peptide revenue check.",
+              "Innova Kathua utilization check.",
+              "Blue Jet Mahad Unit III ramp."
+            ]
+          },
+          {
+            "month": "2027-09",
+            "period": "2027-08 to 2027-09",
+            "fiscal_quarter": "Q2 FY28",
+            "events": [
+              "Divi's 3 custom synthesis projects & SPPS peptide revenue check.",
+              "Innova Kathua utilization check.",
+              "Blue Jet Mahad Unit III ramp."
+            ]
+          },
+          {
+            "month": "2027-10",
+            "period": "2027-10 to 2027-11",
+            "fiscal_quarter": "Q3 FY28",
+            "events": [
+              "Q2/H1 FY28 results season begins (deadline Nov 14 — Yellow-to-Green upgrade checkpoint).",
+              "Sai Life Bidar Block 2 (225 kL) commissioning.",
+              "Laurus Shameerpet ADC/Gene Therapy & animal-health fermentation startup.",
+              "India-Canada CEPA signing & India-US final pact target window."
+            ]
+          },
+          {
+            "month": "2027-11",
+            "period": "2027-10 to 2027-11",
+            "fiscal_quarter": "Q3 FY28",
+            "events": [
+              "Q2/H1 FY28 results deadline (by Nov 14 — Yellow-to-Green upgrade checkpoint).",
+              "Sai Life Bidar Block 2 (225 kL) commissioning.",
+              "Laurus Shameerpet ADC/Gene Therapy & animal-health fermentation startup.",
+              "India-Canada CEPA signing & India-US final pact target window."
+            ]
+          },
+          {
+            "month": "2027-12",
+            "period": "2027-12",
+            "fiscal_quarter": "Q3 FY28",
+            "events": [
+              "Q3 FY28 pre-close & year-end US/EU Big Pharma commercial order checks."
+            ]
+          },
+          {
+            "month": "2028-01",
+            "period": "2028-01 to 2028-02",
+            "fiscal_quarter": "Q4 FY28",
+            "events": [
+              "Q3 FY28 results season begins (deadline Feb 14).",
+              "Senores Apnar ramp check.",
+              "Navin cGMP-4 peak run-rate check."
+            ]
+          },
+          {
+            "month": "2028-02",
+            "period": "2028-01 to 2028-02",
+            "fiscal_quarter": "Q4 FY28",
+            "events": [
+              "Q3 FY28 results deadline (by Feb 14) + Union Budget FY29 (Feb 1).",
+              "Senores Apnar ramp check.",
+              "Navin cGMP-4 peak run-rate check."
+            ]
+          },
+          {
+            "month": "2028-03",
+            "period": "2028-03",
+            "fiscal_quarter": "Q4 FY28",
+            "events": [
+              "Anthem Unit 4 Phase 1 commissioning (Rs 1,200 Cr — watch Commissioning Dip).",
+              "Acutaas Rs 1,000 Cr CDMO goal check.",
+              "Pre-FY29 BIOSECURE FAR (Jun 2028) & US Aug 2028 tariff codification check."
+            ]
+          }
+        ],
+        "trade_deals_summary": [
+          {
+            "id": "india_us_interim_pact",
+            "name": "India-US Interim Pact",
+            "effective_or_announced_date": "2026-12-15",
+            "status": "Interim pact announced",
+            "summary": "0% generic/API tariff retained; watch final text & Sec 232 patented onshoring.",
+            "beneficiaries": [
+              "ANTHEM.NS",
+              "SAILIFE.NS",
+              "LAURUSLABS.NS",
+              "NEULANDLAB.NS",
+              "DIVISLAB.NS",
+              "BLUEJET.NS",
+              "SYNGENE.NS",
+              "SENORES.NS"
+            ]
+          },
+          {
+            "id": "india_uk_ceta",
+            "name": "India-UK CETA",
+            "effective_or_announced_date": "2026-07-15",
+            "status": "Live",
+            "summary": "0% on 56 pharma lines + UK R&D mobility for Sai Life/Navin.",
+            "beneficiaries": [
+              "SAILIFE.NS",
+              "NAVINFLUOR.NS",
+              "INNOVACAP.NS"
+            ]
+          },
+          {
+            "id": "india_canada_cepa",
+            "name": "India-Canada CEPA",
+            "effective_or_announced_date": "2026-12-12",
+            "status": "Concluded; signing targeted in 2027",
+            "summary": "6-11% tariff cut to 0%.",
+            "beneficiaries": [
+              "INNOVACAP.NS"
+            ]
+          },
+          {
+            "id": "india_eu_fta",
+            "name": "India-EU FTA",
+            "effective_or_announced_date": "2026-12-16",
+            "status": "Announced",
+            "summary": "Benefits Acutaas, Divi's, Navin, Gland, Akums.",
+            "beneficiaries": [
+              "ACUTAAS.NS",
+              "DIVISLAB.NS",
+              "NAVINFLUOR.NS",
+              "GLAND.NS",
+              "AKUMS.NS"
+            ]
+          }
+        ]
+      }
     }
   },
   "companies": {
@@ -133,7 +720,7 @@
       "scheme_name": "GOBARdhan (Galvanizing Organic Bio-Agro Resources Dhan)",
       "relevance": "High",
       "mapping_rationale": "Leading technology provider for 1G/2G ethanol, CBG (Compressed Bio-Gas), and brewery plants.",
-      "latest_development": null,
+      "latest_development": "Downtrend below 50 DMA (₹255.5) with no active scheme catalysts.",
       "catalyst": null,
       "catalysts": [],
       "fundamental_score": 8.5,
@@ -213,20 +800,97 @@
       "fundamental_score_version": "v1.0",
       "fundamental_score_coverage": 100.0,
       "fundamental_score_data_as_of": "2026-06-30",
-      "technical_intelligence_score": null,
-      "technical_score_components": {},
+      "technical_intelligence_score": 3.4,
+      "technical_score_components": {
+        "trend": {
+          "score": 2.0,
+          "weight": 0.2,
+          "data_available": true,
+          "value": {
+            "ema20": 245.39,
+            "ema50": 259.62,
+            "sma200": null
+          },
+          "reason": "Price ₹231.39 vs EMA20 ₹245.39, EMA50 ₹259.62"
+        },
+        "momentum": {
+          "score": 3.6,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "rsi14": 36.4,
+            "macd_hist": -0.706
+          },
+          "reason": "RSI(14) at 36.4, MACD hist -0.706"
+        },
+        "structure": {
+          "score": 1.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "high_20d": 262.9,
+            "low_20d": 224.01,
+            "pos_in_range_pct": 19.0
+          },
+          "reason": "Position in 20D range: 19.0% (20D High ₹262.90)"
+        },
+        "volume": {
+          "score": 6.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "volume_ratio": 0.29,
+            "day_change_pct": -3.78
+          },
+          "reason": "Volume ratio 0.29x 20D avg on -3.78% day"
+        },
+        "relative_strength": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Benchmark data not available"
+        },
+        "volatility_structure": {
+          "score": 6.0,
+          "weight": 0.1,
+          "data_available": true,
+          "value": {
+            "atr_pct": 4.21,
+            "atr14": 9.75
+          },
+          "reason": "ATR% 4.21% (constructive volatility regime)"
+        },
+        "market_regime": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Market regime data not provided"
+        },
+        "price_action": {
+          "score": 2.0,
+          "weight": 0.05,
+          "data_available": true,
+          "value": {
+            "close_position_pct": 8.0,
+            "body_ratio": 0.74
+          },
+          "reason": "Closed at 8.0% of daily range"
+        }
+      },
       "technical_score_version": "v1.0",
-      "technical_score_data_as_of": null,
-      "technical_score_coverage": 0.0,
-      "price": 235.29,
-      "change_pct": -2.16,
-      "volume": 482585,
+      "technical_score_data_as_of": "2026-12-18",
+      "technical_score_coverage": 80.0,
+      "price": 231.39,
+      "change_pct": -3.78,
+      "volume": 904510,
       "volume_change_pct": null,
-      "avg_volume": 3167195,
+      "avg_volume": 3157130,
       "trend": "BEARISH",
       "support": 224.01,
       "resistance": 262.9,
-      "rsi": 56.3,
+      "rsi": 36.4,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -237,10 +901,10 @@
       "bear_thesis": null,
       "risk_summary": null,
       "waiting_conditions": [],
-      "next_session": null,
+      "next_session": "21 Dec 2026 (Monday)",
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-18T01:40:57.014455+00:00"
+      "updated_at": "2026-12-20T12:26:23.712202+00:00"
     },
     "TRUALT.NS": {
       "symbol": "TRUALT.NS",
@@ -250,7 +914,7 @@
       "scheme_name": "GOBARdhan (Galvanizing Organic Bio-Agro Resources Dhan)",
       "relevance": "High",
       "mapping_rationale": "Largest ethanol producer in India; major CBG plant setup under SATAT scheme.",
-      "latest_development": null,
+      "latest_development": "Downtrend below 50 DMA (₹351.0) with no active scheme catalysts.",
       "catalyst": null,
       "catalysts": [],
       "fundamental_score": null,
@@ -309,20 +973,97 @@
       "fundamental_score_version": "v1.0",
       "fundamental_score_coverage": 0.0,
       "fundamental_score_data_as_of": "Pre-IPO",
-      "technical_intelligence_score": null,
-      "technical_score_components": {},
+      "technical_intelligence_score": 1.9,
+      "technical_score_components": {
+        "trend": {
+          "score": 0.7,
+          "weight": 0.2,
+          "data_available": true,
+          "value": {
+            "ema20": 291.68,
+            "ema50": 336.73,
+            "sma200": null
+          },
+          "reason": "Price ₹236.80 vs EMA20 ₹291.68, EMA50 ₹336.73"
+        },
+        "momentum": {
+          "score": 2.4,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "rsi14": 15.2,
+            "macd_hist": -3.345
+          },
+          "reason": "RSI(14) at 15.2, MACD hist -3.345"
+        },
+        "structure": {
+          "score": 1.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "high_20d": 335.0,
+            "low_20d": 247.45,
+            "pos_in_range_pct": -12.2
+          },
+          "reason": "Position in 20D range: -12.2% (20D High ₹335.00)"
+        },
+        "volume": {
+          "score": 1.5,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "volume_ratio": 4.79,
+            "day_change_pct": -6.99
+          },
+          "reason": "Volume ratio 4.79x 20D avg on -6.99% day"
+        },
+        "relative_strength": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Benchmark data not available"
+        },
+        "volatility_structure": {
+          "score": 4.0,
+          "weight": 0.1,
+          "data_available": true,
+          "value": {
+            "atr_pct": 6.63,
+            "atr14": 15.7
+          },
+          "reason": "ATR% 6.63% (constructive volatility regime)"
+        },
+        "market_regime": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Market regime data not provided"
+        },
+        "price_action": {
+          "score": 5.5,
+          "weight": 0.05,
+          "data_available": true,
+          "value": {
+            "close_position_pct": 46.6,
+            "body_ratio": 0.44
+          },
+          "reason": "Closed at 46.6% of daily range"
+        }
+      },
       "technical_score_version": "v1.0",
-      "technical_score_data_as_of": null,
-      "technical_score_coverage": 0.0,
-      "price": 254.05,
-      "change_pct": -3.27,
-      "volume": 190770,
+      "technical_score_data_as_of": "2026-12-18",
+      "technical_score_coverage": 80.0,
+      "price": 236.8,
+      "change_pct": -6.99,
+      "volume": 1284520,
       "volume_change_pct": null,
-      "avg_volume": 206801,
+      "avg_volume": 206636,
       "trend": "BEARISH",
-      "support": 251.15,
-      "resistance": 346.2,
-      "rsi": 20.6,
+      "support": 217.75,
+      "resistance": 333.95,
+      "rsi": 15.2,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -333,10 +1074,10 @@
       "bear_thesis": null,
       "risk_summary": null,
       "waiting_conditions": [],
-      "next_session": null,
+      "next_session": "21 Dec 2026 (Monday)",
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-18T01:40:57.014455+00:00"
+      "updated_at": "2026-12-20T12:25:46.275513+00:00"
     },
     "IONEXCHANG.NS": {
       "symbol": "IONEXCHANG.NS",
@@ -426,20 +1167,97 @@
       "fundamental_score_version": "v1.0",
       "fundamental_score_coverage": 100.0,
       "fundamental_score_data_as_of": "2026-06-30",
-      "technical_intelligence_score": null,
-      "technical_score_components": {},
+      "technical_intelligence_score": 6.5,
+      "technical_score_components": {
+        "trend": {
+          "score": 7.7,
+          "weight": 0.2,
+          "data_available": true,
+          "value": {
+            "ema20": 213.56,
+            "ema50": 206.61,
+            "sma200": null
+          },
+          "reason": "Price ₹211.20 vs EMA20 ₹213.56, EMA50 ₹206.61"
+        },
+        "momentum": {
+          "score": 5.4,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "rsi14": 46.1,
+            "macd_hist": -0.163
+          },
+          "reason": "RSI(14) at 46.1, MACD hist -0.163"
+        },
+        "structure": {
+          "score": 6.5,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "high_20d": 223.9,
+            "low_20d": 198.5,
+            "pos_in_range_pct": 50.0
+          },
+          "reason": "Position in 20D range: 50.0% (20D High ₹223.90)"
+        },
+        "volume": {
+          "score": 6.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "volume_ratio": 0.58,
+            "day_change_pct": -1.54
+          },
+          "reason": "Volume ratio 0.58x 20D avg on -1.54% day"
+        },
+        "relative_strength": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Benchmark data not available"
+        },
+        "volatility_structure": {
+          "score": 9.0,
+          "weight": 0.1,
+          "data_available": true,
+          "value": {
+            "atr_pct": 2.51,
+            "atr14": 5.3
+          },
+          "reason": "ATR% 2.51% (constructive volatility regime)"
+        },
+        "market_regime": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Market regime data not provided"
+        },
+        "price_action": {
+          "score": 2.0,
+          "weight": 0.05,
+          "data_available": true,
+          "value": {
+            "close_position_pct": 0.0,
+            "body_ratio": 0.56
+          },
+          "reason": "Closed at 0.0% of daily range"
+        }
+      },
       "technical_score_version": "v1.0",
-      "technical_score_data_as_of": null,
-      "technical_score_coverage": 0.0,
-      "price": 249.0,
-      "change_pct": 1.94,
-      "volume": 1671345,
+      "technical_score_data_as_of": "2026-12-18",
+      "technical_score_coverage": 80.0,
+      "price": 248.55,
+      "change_pct": 0.69,
+      "volume": 509967,
       "volume_change_pct": null,
-      "avg_volume": 545107,
+      "avg_volume": 625274,
       "trend": "BEARISH",
       "support": 242.3,
-      "resistance": 305.95,
-      "rsi": 35.7,
+      "resistance": 304.0,
+      "rsi": 27.5,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -453,7 +1271,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-18T01:40:57.014455+00:00"
+      "updated_at": "2026-12-20T12:29:04.284718+00:00"
     },
     "WABAG.NS": {
       "symbol": "WABAG.NS",
@@ -543,34 +1361,111 @@
       "fundamental_score_version": "v1.0",
       "fundamental_score_coverage": 100.0,
       "fundamental_score_data_as_of": "2026-06-30",
-      "technical_intelligence_score": null,
-      "technical_score_components": {},
+      "technical_intelligence_score": 4.7,
+      "technical_score_components": {
+        "trend": {
+          "score": 3.6,
+          "weight": 0.2,
+          "data_available": true,
+          "value": {
+            "ema20": 1849.0,
+            "ema50": 1882.84,
+            "sma200": null
+          },
+          "reason": "Price ₹1,843.00 vs EMA20 ₹1,849.00, EMA50 ₹1,882.84"
+        },
+        "momentum": {
+          "score": 8.6,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "rsi14": 59.4,
+            "macd_hist": 3.606
+          },
+          "reason": "RSI(14) at 59.4, MACD hist +3.606"
+        },
+        "structure": {
+          "score": 1.7,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "high_20d": 1916.3,
+            "low_20d": 1760.1,
+            "pos_in_range_pct": 53.1
+          },
+          "reason": "Position in 20D range: 53.1% (20D High ₹1,916.30)"
+        },
+        "volume": {
+          "score": 1.5,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "volume_ratio": 2.21,
+            "day_change_pct": -0.67
+          },
+          "reason": "Volume ratio 2.21x 20D avg on -0.67% day"
+        },
+        "relative_strength": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Benchmark data not available"
+        },
+        "volatility_structure": {
+          "score": 9.0,
+          "weight": 0.1,
+          "data_available": true,
+          "value": {
+            "atr_pct": 2.33,
+            "atr14": 42.91
+          },
+          "reason": "ATR% 2.33% (constructive volatility regime)"
+        },
+        "market_regime": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Market regime data not provided"
+        },
+        "price_action": {
+          "score": 7.5,
+          "weight": 0.05,
+          "data_available": true,
+          "value": {
+            "close_position_pct": 65.1,
+            "body_ratio": 0.3
+          },
+          "reason": "Closed at 65.1% of daily range"
+        }
+      },
       "technical_score_version": "v1.0",
-      "technical_score_data_as_of": null,
-      "technical_score_coverage": 0.0,
-      "price": 1822.3,
-      "change_pct": -0.49,
-      "volume": 72537,
+      "technical_score_data_as_of": "2026-12-18",
+      "technical_score_coverage": 80.0,
+      "price": 1843.0,
+      "change_pct": -0.67,
+      "volume": 650094,
       "volume_change_pct": null,
-      "avg_volume": 319904,
-      "trend": "BEARISH",
+      "avg_volume": 291982,
+      "trend": "NEUTRAL",
       "support": 1760.1,
-      "resistance": 1924.3,
-      "rsi": 50.2,
-      "status": "NO_TRADE",
-      "archetype": null,
-      "score": null,
-      "trigger_price": null,
-      "stop_loss": null,
-      "target": null,
-      "bull_thesis": null,
-      "bear_thesis": null,
-      "risk_summary": null,
+      "resistance": 1916.3,
+      "rsi": 59.4,
+      "status": "QUALIFIED_SETUP",
+      "archetype": "Breakout Anticipation",
+      "score": 65,
+      "trigger_price": 1843.0,
+      "stop_loss": 1796.92,
+      "target": 1925.94,
+      "bull_thesis": "VA Tech Wabag is primed for a breakout above ₹1916.3 after a period of tight consolidation, supported by strong volume and a bullish moving‑average bias.",
+      "bear_thesis": "Immediate overhead supply near ₹1916.3 and lack of multi-day volume persistence creates false breakout risk.",
+      "risk_summary": "R:R 1.8:1 | Max Risk 0.25% | Target 1925.94",
       "waiting_conditions": [],
-      "next_session": null,
-      "ai_provider": null,
+      "next_session": "21 Dec 2026 (Monday)",
+      "ai_provider": "Deterministic Fallback",
       "evidence": [],
-      "updated_at": "2026-12-18T01:40:57.014455+00:00"
+      "updated_at": "2026-12-20T12:26:23.709993+00:00"
     },
     "KIRLPNU.NS": {
       "symbol": "KIRLPNU.NS",
@@ -580,7 +1475,7 @@
       "scheme_name": "GOBARdhan (Galvanizing Organic Bio-Agro Resources Dhan)",
       "relevance": "High",
       "mapping_rationale": "Gas compressors for CNG/CBG booster stations, essential for SATAT grid injection.",
-      "latest_development": null,
+      "latest_development": "Stop loss distance (14.2%) exceeds maximum allowable risk limit of 8.0%.",
       "catalyst": null,
       "catalysts": [],
       "fundamental_score": 8.6,
@@ -660,34 +1555,113 @@
       "fundamental_score_version": "v1.0",
       "fundamental_score_coverage": 100.0,
       "fundamental_score_data_as_of": "2026-06-30",
-      "technical_intelligence_score": null,
-      "technical_score_components": {},
+      "technical_intelligence_score": 8.8,
+      "technical_score_components": {
+        "trend": {
+          "score": 10.0,
+          "weight": 0.2,
+          "data_available": true,
+          "value": {
+            "ema20": 664.88,
+            "ema50": 656.13,
+            "sma200": null
+          },
+          "reason": "Price ₹749.10 vs EMA20 ₹664.88, EMA50 ₹656.13"
+        },
+        "momentum": {
+          "score": 6.9,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "rsi14": 81.1,
+            "macd_hist": 10.143
+          },
+          "reason": "RSI(14) at 81.1, MACD hist +10.143"
+        },
+        "structure": {
+          "score": 10.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "high_20d": 729.0,
+            "low_20d": 597.9,
+            "pos_in_range_pct": 115.3
+          },
+          "reason": "Position in 20D range: 115.3% (20D High ₹729.00)"
+        },
+        "volume": {
+          "score": 10.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "volume_ratio": 2.14,
+            "day_change_pct": 3.47
+          },
+          "reason": "Volume ratio 2.14x 20D avg on +3.47% day"
+        },
+        "relative_strength": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Benchmark data not available"
+        },
+        "volatility_structure": {
+          "score": 6.0,
+          "weight": 0.1,
+          "data_available": true,
+          "value": {
+            "atr_pct": 4.04,
+            "atr14": 30.26
+          },
+          "reason": "ATR% 4.04% (constructive volatility regime)"
+        },
+        "market_regime": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Market regime data not provided"
+        },
+        "price_action": {
+          "score": 7.5,
+          "weight": 0.05,
+          "data_available": true,
+          "value": {
+            "close_position_pct": 78.7,
+            "body_ratio": 0.63
+          },
+          "reason": "Closed at 78.7% of daily range"
+        }
+      },
       "technical_score_version": "v1.0",
-      "technical_score_data_as_of": null,
-      "technical_score_coverage": 0.0,
-      "price": 684.45,
-      "change_pct": 1.12,
-      "volume": 94268,
+      "technical_score_data_as_of": "2026-12-18",
+      "technical_score_coverage": 80.0,
+      "price": 749.1,
+      "change_pct": 3.47,
+      "volume": 528650,
       "volume_change_pct": null,
-      "avg_volume": 218962,
+      "avg_volume": 227747,
       "trend": "BULLISH",
-      "support": 597.9,
-      "resistance": 695.2,
-      "rsi": 74.0,
-      "status": "NO_TRADE",
-      "archetype": null,
-      "score": null,
-      "trigger_price": null,
-      "stop_loss": null,
-      "target": null,
-      "bull_thesis": null,
-      "bear_thesis": null,
-      "risk_summary": null,
-      "waiting_conditions": [],
-      "next_session": null,
-      "ai_provider": null,
+      "support": 600.3,
+      "resistance": 757.5,
+      "rsi": 81.1,
+      "status": "WAIT",
+      "archetype": "Breakout Anticipation",
+      "score": 85,
+      "trigger_price": 600.3,
+      "stop_loss": 600.3,
+      "target": 940.31,
+      "bull_thesis": "Breakout Anticipation setup supported by constructive momentum and volume expansion.",
+      "bear_thesis": "Immediate overhead supply near ₹757.5 and lack of multi-day volume persistence creates false breakout risk.",
+      "risk_summary": "Vetoed: Stop loss distance (14.2%) exceeds maximum allowable risk limit of 8.0%.",
+      "waiting_conditions": [
+        "Wait for price pullback closer to support ₹600.3 to narrow stop loss risk."
+      ],
+      "next_session": "21 Dec 2026 (Monday)",
+      "ai_provider": "Deterministic Fallback",
       "evidence": [],
-      "updated_at": "2026-12-18T01:40:57.014455+00:00"
+      "updated_at": "2026-12-20T12:26:34.142413+00:00"
     },
     "GAIL.NS": {
       "symbol": "GAIL.NS",
@@ -697,9 +1671,11 @@
       "scheme_name": "GOBARdhan (Galvanizing Organic Bio-Agro Resources Dhan)",
       "relevance": "High",
       "mapping_rationale": "National gas grid operator; mandated CBG offtake under SATAT; setting up 500+ CBG plants.",
-      "latest_development": null,
-      "catalyst": null,
-      "catalysts": [],
+      "latest_development": "Direct catalyst for GAIL: 'Upcoming dividend this week, Dec 21-25: PSU GAIL, Bambino to reward in' (Source: Mint - Tier 2, Certainty: High, Strength: 62/100, Duration: short-term).",
+      "catalyst": "Upcoming dividend this week, Dec 21-25: PSU GAIL, Bambino to reward investors - Check record date, amount, payment date (Strength: 62)",
+      "catalysts": [
+        "Upcoming dividend this week, Dec 21-25: PSU GAIL, Bambino to reward investors - Check record date, amount, payment date (Strength: 62): Direct catalyst for GAIL: 'Upcoming dividend this week, Dec 21-25: PSU GAIL, Bambino to reward in' (Source: Mint - Tier 2, Certainty: High, Strength: 62/100, Duration: short-term)."
+      ],
       "fundamental_score": 8.3,
       "fundamental_intelligence_score": 8.3,
       "fundamental_score_components": {
@@ -777,34 +1753,118 @@
       "fundamental_score_version": "v1.0",
       "fundamental_score_coverage": 100.0,
       "fundamental_score_data_as_of": "2026-06-30",
-      "technical_intelligence_score": null,
-      "technical_score_components": {},
+      "technical_intelligence_score": 6.1,
+      "technical_score_components": {
+        "trend": {
+          "score": 8.6,
+          "weight": 0.2,
+          "data_available": true,
+          "value": {
+            "ema20": 191.15,
+            "ema50": 185.41,
+            "sma200": null
+          },
+          "reason": "Price ₹189.53 vs EMA20 ₹191.15, EMA50 ₹185.41"
+        },
+        "momentum": {
+          "score": 5.4,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "rsi14": 48.5,
+            "macd_hist": -1.519
+          },
+          "reason": "RSI(14) at 48.5, MACD hist -1.519"
+        },
+        "structure": {
+          "score": 1.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "high_20d": 203.0,
+            "low_20d": 184.31,
+            "pos_in_range_pct": 27.9
+          },
+          "reason": "Position in 20D range: 27.9% (20D High ₹203.00)"
+        },
+        "volume": {
+          "score": 5.5,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "volume_ratio": 0.82,
+            "day_change_pct": 1.35
+          },
+          "reason": "Volume ratio 0.82x 20D avg on +1.35% day"
+        },
+        "relative_strength": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Benchmark data not available"
+        },
+        "volatility_structure": {
+          "score": 9.0,
+          "weight": 0.1,
+          "data_available": true,
+          "value": {
+            "atr_pct": 2.79,
+            "atr14": 5.28
+          },
+          "reason": "ATR% 2.79% (constructive volatility regime)"
+        },
+        "market_regime": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Market regime data not provided"
+        },
+        "price_action": {
+          "score": 9.5,
+          "weight": 0.05,
+          "data_available": true,
+          "value": {
+            "close_position_pct": 98.6,
+            "body_ratio": 0.41
+          },
+          "reason": "Closed at 98.6% of daily range"
+        }
+      },
       "technical_score_version": "v1.0",
-      "technical_score_data_as_of": null,
-      "technical_score_coverage": 0.0,
-      "price": 187.26,
-      "change_pct": 0.33,
-      "volume": 16249562,
+      "technical_score_data_as_of": "2026-12-18",
+      "technical_score_coverage": 80.0,
+      "price": 189.53,
+      "change_pct": 1.35,
+      "volume": 10818477,
       "volume_change_pct": null,
-      "avg_volume": 13162102,
+      "avg_volume": 13377956,
       "trend": "NEUTRAL",
       "support": 184.31,
       "resistance": 203.0,
-      "rsi": 49.1,
-      "status": "NO_TRADE",
-      "archetype": null,
-      "score": null,
-      "trigger_price": null,
-      "stop_loss": null,
-      "target": null,
-      "bull_thesis": null,
-      "bear_thesis": null,
-      "risk_summary": null,
+      "rsi": 48.5,
+      "status": "QUALIFIED_SETUP",
+      "archetype": "Pullback",
+      "score": 100,
+      "trigger_price": 190.31,
+      "stop_loss": 182.68,
+      "target": 204.04,
+      "bull_thesis": "GAIL is poised for a short‑term swing rally as it consolidates near its 20‑day moving‑average support while a dividend announcement injects buying interest.",
+      "bear_thesis": "Immediate overhead supply near ₹203.0 and lack of multi-day volume persistence creates false breakout risk.",
+      "risk_summary": "R:R 1.8:1 | Max Risk 0.4% | Target 204.04",
       "waiting_conditions": [],
-      "next_session": null,
-      "ai_provider": null,
-      "evidence": [],
-      "updated_at": "2026-12-18T01:40:57.014455+00:00"
+      "next_session": "21 Dec 2026 (Monday)",
+      "ai_provider": "Deterministic Fallback",
+      "evidence": [
+        {
+          "source": "Mint",
+          "title": "Upcoming dividend this week, Dec 21-25: PSU GAIL, Bambino to reward investors - Check record date, amount, payment date",
+          "url": "https://www.livemint.com/market/stock-market-news/upcoming-dividend-this-week-dec-21-25-psu-gail-bambino-to-reward-investors-check-record-date-amount-payment-date-11797738311755.html",
+          "date": "2026-12-20"
+        }
+      ],
+      "updated_at": "2026-12-20T12:26:39.944474+00:00"
     },
     "IOC.NS": {
       "symbol": "IOC.NS",
@@ -894,34 +1954,111 @@
       "fundamental_score_version": "v1.0",
       "fundamental_score_coverage": 100.0,
       "fundamental_score_data_as_of": "2026-06-30",
-      "technical_intelligence_score": null,
-      "technical_score_components": {},
+      "technical_intelligence_score": 6.4,
+      "technical_score_components": {
+        "trend": {
+          "score": 8.6,
+          "weight": 0.2,
+          "data_available": true,
+          "value": {
+            "ema20": 144.43,
+            "ema50": 141.67,
+            "sma200": null
+          },
+          "reason": "Price ₹145.00 vs EMA20 ₹144.43, EMA50 ₹141.67"
+        },
+        "momentum": {
+          "score": 6.3,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "rsi14": 54.8,
+            "macd_hist": -0.561
+          },
+          "reason": "RSI(14) at 54.8, MACD hist -0.561"
+        },
+        "structure": {
+          "score": 1.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "high_20d": 151.84,
+            "low_20d": 140.51,
+            "pos_in_range_pct": 39.6
+          },
+          "reason": "Position in 20D range: 39.6% (20D High ₹151.84)"
+        },
+        "volume": {
+          "score": 7.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "volume_ratio": 1.1,
+            "day_change_pct": 1.81
+          },
+          "reason": "Volume ratio 1.10x 20D avg on +1.81% day"
+        },
+        "relative_strength": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Benchmark data not available"
+        },
+        "volatility_structure": {
+          "score": 9.0,
+          "weight": 0.1,
+          "data_available": true,
+          "value": {
+            "atr_pct": 2.12,
+            "atr14": 3.07
+          },
+          "reason": "ATR% 2.12% (constructive volatility regime)"
+        },
+        "market_regime": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Market regime data not provided"
+        },
+        "price_action": {
+          "score": 7.5,
+          "weight": 0.05,
+          "data_available": true,
+          "value": {
+            "close_position_pct": 74.7,
+            "body_ratio": 0.6
+          },
+          "reason": "Closed at 74.7% of daily range"
+        }
+      },
       "technical_score_version": "v1.0",
-      "technical_score_data_as_of": null,
-      "technical_score_coverage": 0.0,
-      "price": 142.94,
-      "change_pct": -2.13,
-      "volume": 11485893,
+      "technical_score_data_as_of": "2026-12-18",
+      "technical_score_coverage": 80.0,
+      "price": 145.0,
+      "change_pct": 1.81,
+      "volume": 12221335,
       "volume_change_pct": null,
-      "avg_volume": 11235017,
+      "avg_volume": 11140331,
       "trend": "NEUTRAL",
       "support": 140.51,
       "resistance": 151.84,
-      "rsi": 46.3,
-      "status": "NO_TRADE",
-      "archetype": null,
-      "score": null,
-      "trigger_price": null,
-      "stop_loss": null,
-      "target": null,
-      "bull_thesis": null,
-      "bear_thesis": null,
-      "risk_summary": null,
+      "rsi": 54.8,
+      "status": "QUALIFIED_SETUP",
+      "archetype": "Pullback",
+      "score": 100,
+      "trigger_price": 144.69,
+      "stop_loss": 139.95,
+      "target": 153.22,
+      "bull_thesis": "Pullback setup supported by constructive momentum and volume expansion.",
+      "bear_thesis": "Immediate overhead supply near ₹151.84 and lack of multi-day volume persistence creates false breakout risk.",
+      "risk_summary": "R:R 1.8:1 | Max Risk 0.33% | Target 153.22",
       "waiting_conditions": [],
-      "next_session": null,
-      "ai_provider": null,
+      "next_session": "21 Dec 2026 (Monday)",
+      "ai_provider": "Deterministic Fallback",
       "evidence": [],
-      "updated_at": "2026-12-18T01:40:57.014455+00:00"
+      "updated_at": "2026-12-20T12:26:45.216252+00:00"
     },
     "ONGC.NS": {
       "symbol": "ONGC.NS",
@@ -945,15 +2082,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 214.51,
-      "change_pct": -1.6,
-      "volume": 8097659,
+      "price": 217.0,
+      "change_pct": 0.7,
+      "volume": 9283921,
       "volume_change_pct": null,
-      "avg_volume": 11267568,
+      "avg_volume": 11107714,
       "trend": "NEUTRAL",
       "support": 214.18,
       "resistance": 226.2,
-      "rsi": 33.4,
+      "rsi": 37.4,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -967,7 +2104,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-18T01:40:57.014455+00:00"
+      "updated_at": "2026-12-20T12:29:04.284718+00:00"
     },
     "OIL.NS": {
       "symbol": "OIL.NS",
@@ -991,15 +2128,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 419.35,
-      "change_pct": -0.75,
-      "volume": 1736071,
+      "price": 431.5,
+      "change_pct": 1.86,
+      "volume": 1801772,
       "volume_change_pct": null,
-      "avg_volume": 1696741,
-      "trend": "BEARISH",
-      "support": 417.05,
+      "avg_volume": 1535365,
+      "trend": "NEUTRAL",
+      "support": 413.1,
       "resistance": 449.1,
-      "rsi": 44.8,
+      "rsi": 36.3,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -1013,7 +2150,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-18T01:40:57.014455+00:00"
+      "updated_at": "2026-12-20T12:29:04.284718+00:00"
     },
     "RELIANCE.NS": {
       "symbol": "RELIANCE.NS",
@@ -1037,15 +2174,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 1240.0,
-      "change_pct": -2.44,
-      "volume": 11259477,
+      "price": 1246.0,
+      "change_pct": 0.16,
+      "volume": 14151721,
       "volume_change_pct": null,
-      "avg_volume": 17169294,
+      "avg_volume": 16931149,
       "trend": "NEUTRAL",
-      "support": 1238.0,
+      "support": 1227.3,
       "resistance": 1401.7,
-      "rsi": 6.9,
+      "rsi": 10.3,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -1059,7 +2196,7 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-18T01:40:57.014455+00:00"
+      "updated_at": "2026-12-20T12:29:04.284718+00:00"
     },
     "VEDL.NS": {
       "symbol": "VEDL.NS",
@@ -1083,15 +2220,15 @@
       "technical_score_version": "v1.0",
       "technical_score_data_as_of": null,
       "technical_score_coverage": 0.0,
-      "price": 226.78,
-      "change_pct": -1.65,
-      "volume": 15913209,
+      "price": 230.74,
+      "change_pct": 1.93,
+      "volume": 14096605,
       "volume_change_pct": null,
-      "avg_volume": 9811016,
+      "avg_volume": 10131162,
       "trend": "BEARISH",
-      "support": 225.2,
-      "resistance": 253.75,
-      "rsi": 37.6,
+      "support": 224.99,
+      "resistance": 248.88,
+      "rsi": 34.6,
       "status": "NO_TRADE",
       "archetype": null,
       "score": null,
@@ -1105,11 +2242,1763 @@
       "next_session": null,
       "ai_provider": null,
       "evidence": [],
-      "updated_at": "2026-12-18T01:40:57.014455+00:00"
+      "updated_at": "2026-12-20T12:29:04.284718+00:00"
+    },
+    "ANTHEM.NS": {
+      "symbol": "ANTHEM.NS",
+      "short_symbol": "ANTHEM",
+      "name": "Anthem Biosciences",
+      "scheme_id": "pharma_cdmo",
+      "scheme_name": "Pharma CDMO, CRDMO & CMO",
+      "relevance": "High",
+      "mapping_rationale": "[GREEN | CRDMO] | ROCE 30.4% | PE ~94.1 (Overvalued) | Guidance: 10-15% (1yr) | Niches: 5/5 (3E: Peptides, ADC, Oligo; 2B: GLP-1, Biologics) | KSM Risk: Moderate",
+      "latest_development": null,
+      "catalyst": null,
+      "catalysts": [],
+      "fundamental_score": null,
+      "fundamental_intelligence_score": null,
+      "fundamental_score_components": {},
+      "fundamental_score_version": "v1.0",
+      "fundamental_score_coverage": 0.0,
+      "fundamental_score_data_as_of": null,
+      "technical_intelligence_score": 7.7,
+      "technical_score_components": {
+        "trend": {
+          "score": 10.0,
+          "weight": 0.2,
+          "data_available": true,
+          "value": {
+            "ema20": 1011.41,
+            "ema50": 959.24,
+            "sma200": null
+          },
+          "reason": "Price ₹1,053.90 vs EMA20 ₹1,011.41, EMA50 ₹959.24"
+        },
+        "momentum": {
+          "score": 7.2,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "rsi14": 55.3,
+            "macd_hist": -3.243
+          },
+          "reason": "RSI(14) at 55.3, MACD hist -3.243"
+        },
+        "structure": {
+          "score": 6.6,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "high_20d": 1109.0,
+            "low_20d": 910.0,
+            "pos_in_range_pct": 72.3
+          },
+          "reason": "Position in 20D range: 72.3% (20D High ₹1,109.00)"
+        },
+        "volume": {
+          "score": 5.5,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "volume_ratio": 0.44,
+            "day_change_pct": 1.57
+          },
+          "reason": "Volume ratio 0.44x 20D avg on +1.57% day"
+        },
+        "relative_strength": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Benchmark data not available"
+        },
+        "volatility_structure": {
+          "score": 9.0,
+          "weight": 0.1,
+          "data_available": true,
+          "value": {
+            "atr_pct": 3.6,
+            "atr14": 37.94
+          },
+          "reason": "ATR% 3.60% (constructive volatility regime)"
+        },
+        "market_regime": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Market regime data not provided"
+        },
+        "price_action": {
+          "score": 7.5,
+          "weight": 0.05,
+          "data_available": true,
+          "value": {
+            "close_position_pct": 79.8,
+            "body_ratio": 0.69
+          },
+          "reason": "Closed at 79.8% of daily range"
+        }
+      },
+      "technical_score_version": "v1.0",
+      "technical_score_data_as_of": "2026-12-18",
+      "technical_score_coverage": 80.0,
+      "price": 1053.9,
+      "change_pct": 1.57,
+      "volume": 479660,
+      "volume_change_pct": null,
+      "avg_volume": 1092079,
+      "trend": "BULLISH",
+      "support": 929.0,
+      "resistance": 1109.0,
+      "rsi": 55.3,
+      "status": "QUALIFIED_SETUP",
+      "archetype": "Pullback",
+      "score": 75,
+      "trigger_price": 1033.39,
+      "stop_loss": 1003.57,
+      "target": 1087.07,
+      "bull_thesis": "Pullback setup supported by constructive momentum and volume expansion.",
+      "bear_thesis": "Immediate overhead supply near ₹1109.0 and lack of multi-day volume persistence creates false breakout risk.",
+      "risk_summary": "R:R 1.8:1 | Max Risk 0.29% | Target 1087.07",
+      "waiting_conditions": [],
+      "next_session": "21 Dec 2026 (Monday)",
+      "ai_provider": "Deterministic Fallback",
+      "evidence": [],
+      "updated_at": "2026-12-20T12:27:51.544076+00:00"
+    },
+    "SAILIFE.NS": {
+      "symbol": "SAILIFE.NS",
+      "short_symbol": "SAILIFE",
+      "name": "Sai Life Sciences",
+      "scheme_id": "pharma_cdmo",
+      "scheme_name": "Pharma CDMO, CRDMO & CMO",
+      "relevance": "High",
+      "mapping_rationale": "[GREEN | CRDMO] | ROCE 19.6% | PE ~117 (Overvalued) | Guidance: 15-20% (3-5yr) | Niches: 3/5 (3B: Peptides, ADC, Oligo) | KSM Risk: Moderate",
+      "latest_development": "Stop loss distance (9.4%) exceeds maximum allowable risk limit of 8.0%.",
+      "catalyst": null,
+      "catalysts": [],
+      "fundamental_score": null,
+      "fundamental_intelligence_score": null,
+      "fundamental_score_components": {},
+      "fundamental_score_version": "v1.0",
+      "fundamental_score_coverage": 0.0,
+      "fundamental_score_data_as_of": null,
+      "technical_intelligence_score": 7.7,
+      "technical_score_components": {
+        "trend": {
+          "score": 10.0,
+          "weight": 0.2,
+          "data_available": true,
+          "value": {
+            "ema20": 1960.36,
+            "ema50": 1797.44,
+            "sma200": null
+          },
+          "reason": "Price ₹2,112.30 vs EMA20 ₹1,960.36, EMA50 ₹1,797.44"
+        },
+        "momentum": {
+          "score": 6.9,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "rsi14": 79.9,
+            "macd_hist": 10.251
+          },
+          "reason": "RSI(14) at 79.9, MACD hist +10.251"
+        },
+        "structure": {
+          "score": 9.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "high_20d": 2168.7,
+            "low_20d": 1772.1,
+            "pos_in_range_pct": 85.8
+          },
+          "reason": "Position in 20D range: 85.8% (20D High ₹2,168.70)"
+        },
+        "volume": {
+          "score": 4.5,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "volume_ratio": 1.14,
+            "day_change_pct": -2.07
+          },
+          "reason": "Volume ratio 1.14x 20D avg on -2.07% day"
+        },
+        "relative_strength": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Benchmark data not available"
+        },
+        "volatility_structure": {
+          "score": 9.0,
+          "weight": 0.1,
+          "data_available": true,
+          "value": {
+            "atr_pct": 3.15,
+            "atr14": 66.64
+          },
+          "reason": "ATR% 3.15% (constructive volatility regime)"
+        },
+        "market_regime": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Market regime data not provided"
+        },
+        "price_action": {
+          "score": 3.5,
+          "weight": 0.05,
+          "data_available": true,
+          "value": {
+            "close_position_pct": 20.8,
+            "body_ratio": 0.65
+          },
+          "reason": "Closed at 20.8% of daily range"
+        }
+      },
+      "technical_score_version": "v1.0",
+      "technical_score_data_as_of": "2026-12-18",
+      "technical_score_coverage": 80.0,
+      "price": 2112.3,
+      "change_pct": -2.07,
+      "volume": 868920,
+      "volume_change_pct": null,
+      "avg_volume": 742287,
+      "trend": "BULLISH",
+      "support": 1775.0,
+      "resistance": 2184.0,
+      "rsi": 79.9,
+      "status": "WAIT",
+      "archetype": "Breakout Anticipation",
+      "score": 85,
+      "trigger_price": 1775.0,
+      "stop_loss": 1775.0,
+      "target": 2468.43,
+      "bull_thesis": "Sai Life Sciences is primed for a breakout above ₹2184 after a tight consolidation, with price firmly above its 20‑DMA and steady volume accumulation indicating bullish momentum.",
+      "bear_thesis": "Immediate overhead supply near ₹2184.0 and lack of multi-day volume persistence creates false breakout risk.",
+      "risk_summary": "Vetoed: Stop loss distance (9.4%) exceeds maximum allowable risk limit of 8.0%.",
+      "waiting_conditions": [
+        "Wait for price pullback closer to support ₹1775.0 to narrow stop loss risk."
+      ],
+      "next_session": "21 Dec 2026 (Monday)",
+      "ai_provider": "Deterministic Fallback",
+      "evidence": [],
+      "updated_at": "2026-12-20T12:27:57.900274+00:00"
+    },
+    "ACUTAAS.NS": {
+      "symbol": "ACUTAAS.NS",
+      "short_symbol": "ACUTAAS",
+      "name": "Acutaas Chemicals",
+      "scheme_id": "pharma_cdmo",
+      "scheme_name": "Pharma CDMO, CRDMO & CMO",
+      "relevance": "High",
+      "mapping_rationale": "[GREEN | CDMO] | ROCE 31.6% | PE ~79.3 (Overvalued) | Guidance: ~30% (1yr) | Niches: 0/5 (Battery VC/FEC + Semicon Indichem) | KSM Risk: Low (Deep BI)",
+      "latest_development": "RISK_BADGE [ACUTAAS]: High Fermion client concentration",
+      "catalyst": null,
+      "catalysts": [],
+      "fundamental_score": null,
+      "fundamental_intelligence_score": null,
+      "fundamental_score_components": {},
+      "fundamental_score_version": "v1.0",
+      "fundamental_score_coverage": 0.0,
+      "fundamental_score_data_as_of": null,
+      "technical_intelligence_score": 7.3,
+      "technical_score_components": {
+        "trend": {
+          "score": 10.0,
+          "weight": 0.2,
+          "data_available": true,
+          "value": {
+            "ema20": 4152.61,
+            "ema50": 3909.82,
+            "sma200": null
+          },
+          "reason": "Price ₹4,253.60 vs EMA20 ₹4,152.61, EMA50 ₹3,909.82"
+        },
+        "momentum": {
+          "score": 7.6,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "rsi14": 62.8,
+            "macd_hist": -21.94
+          },
+          "reason": "RSI(14) at 62.8, MACD hist -21.940"
+        },
+        "structure": {
+          "score": 3.6,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "high_20d": 4382.3,
+            "low_20d": 3720.2,
+            "pos_in_range_pct": 80.6
+          },
+          "reason": "Position in 20D range: 80.6% (20D High ₹4,382.30)"
+        },
+        "volume": {
+          "score": 7.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "volume_ratio": 1.13,
+            "day_change_pct": 1.08
+          },
+          "reason": "Volume ratio 1.13x 20D avg on +1.08% day"
+        },
+        "relative_strength": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Benchmark data not available"
+        },
+        "volatility_structure": {
+          "score": 9.0,
+          "weight": 0.1,
+          "data_available": true,
+          "value": {
+            "atr_pct": 2.56,
+            "atr14": 108.98
+          },
+          "reason": "ATR% 2.56% (constructive volatility regime)"
+        },
+        "market_regime": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Market regime data not provided"
+        },
+        "price_action": {
+          "score": 3.5,
+          "weight": 0.05,
+          "data_available": true,
+          "value": {
+            "close_position_pct": 36.8,
+            "body_ratio": 0.28
+          },
+          "reason": "Closed at 36.8% of daily range"
+        }
+      },
+      "technical_score_version": "v1.0",
+      "technical_score_data_as_of": "2026-12-18",
+      "technical_score_coverage": 80.0,
+      "price": 4253.6,
+      "change_pct": 1.08,
+      "volume": 460763,
+      "volume_change_pct": null,
+      "avg_volume": 400620,
+      "trend": "BULLISH",
+      "support": 3720.2,
+      "resistance": 4382.3,
+      "rsi": 62.8,
+      "status": "QUALIFIED_SETUP",
+      "archetype": "Breakout Anticipation",
+      "score": 100,
+      "trigger_price": 4253.6,
+      "stop_loss": 4126.13,
+      "target": 4483.05,
+      "bull_thesis": "Breakout Anticipation setup supported by constructive momentum and volume expansion.",
+      "bear_thesis": "Immediate overhead supply near ₹4382.3 and lack of multi-day volume persistence creates false breakout risk.",
+      "risk_summary": "R:R 1.8:1 | Max Risk 0.29% | Target 4483.05",
+      "waiting_conditions": [],
+      "next_session": "21 Dec 2026 (Monday)",
+      "ai_provider": "Deterministic Fallback",
+      "evidence": [],
+      "updated_at": "2026-12-20T12:28:03.485429+00:00"
+    },
+    "LAURUSLABS.NS": {
+      "symbol": "LAURUSLABS.NS",
+      "short_symbol": "LAURUSLABS",
+      "name": "Laurus Labs",
+      "scheme_id": "pharma_cdmo",
+      "scheme_name": "Pharma CDMO, CRDMO & CMO",
+      "relevance": "High",
+      "mapping_rationale": "[GREEN | CDMO] | ROCE 17.7% | PE ~110 (Overvalued) | Guidance: 25-30% (1yr) | Niches: 5/5 (2E: ADC, Biologics; 3B: Peptides, GLP-1, Oligo) | KSM Risk: Low (Strong BI)",
+      "latest_development": null,
+      "catalyst": null,
+      "catalysts": [],
+      "fundamental_score": null,
+      "fundamental_intelligence_score": null,
+      "fundamental_score_components": {},
+      "fundamental_score_version": "v1.0",
+      "fundamental_score_coverage": 0.0,
+      "fundamental_score_data_as_of": null,
+      "technical_intelligence_score": 7.9,
+      "technical_score_components": {
+        "trend": {
+          "score": 10.0,
+          "weight": 0.2,
+          "data_available": true,
+          "value": {
+            "ema20": 2624.97,
+            "ema50": 2414.98,
+            "sma200": null
+          },
+          "reason": "Price ₹2,719.70 vs EMA20 ₹2,624.97, EMA50 ₹2,414.98"
+        },
+        "momentum": {
+          "score": 7.4,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "rsi14": 59.4,
+            "macd_hist": -5.971
+          },
+          "reason": "RSI(14) at 59.4, MACD hist -5.971"
+        },
+        "structure": {
+          "score": 8.5,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "high_20d": 2846.0,
+            "low_20d": 2272.6,
+            "pos_in_range_pct": 78.0
+          },
+          "reason": "Position in 20D range: 78.0% (20D High ₹2,846.00)"
+        },
+        "volume": {
+          "score": 6.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "volume_ratio": 0.92,
+            "day_change_pct": -0.92
+          },
+          "reason": "Volume ratio 0.92x 20D avg on -0.92% day"
+        },
+        "relative_strength": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Benchmark data not available"
+        },
+        "volatility_structure": {
+          "score": 9.0,
+          "weight": 0.1,
+          "data_available": true,
+          "value": {
+            "atr_pct": 3.16,
+            "atr14": 86.06
+          },
+          "reason": "ATR% 3.16% (constructive volatility regime)"
+        },
+        "market_regime": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Market regime data not provided"
+        },
+        "price_action": {
+          "score": 2.0,
+          "weight": 0.05,
+          "data_available": true,
+          "value": {
+            "close_position_pct": 10.4,
+            "body_ratio": 0.82
+          },
+          "reason": "Closed at 10.4% of daily range"
+        }
+      },
+      "technical_score_version": "v1.0",
+      "technical_score_data_as_of": "2026-12-18",
+      "technical_score_coverage": 80.0,
+      "price": 2719.7,
+      "change_pct": -0.92,
+      "volume": 2050033,
+      "volume_change_pct": null,
+      "avg_volume": 2219951,
+      "trend": "BULLISH",
+      "support": 2286.8,
+      "resistance": 2846.0,
+      "rsi": 59.4,
+      "status": "QUALIFIED_SETUP",
+      "archetype": "Momentum Continuation",
+      "score": 70,
+      "trigger_price": 2719.7,
+      "stop_loss": 2585.42,
+      "target": 2961.4,
+      "bull_thesis": "Momentum Continuation setup supported by constructive momentum and volume expansion.",
+      "bear_thesis": "Immediate overhead supply near ₹2846.0 and lack of multi-day volume persistence creates false breakout risk.",
+      "risk_summary": "R:R 1.8:1 | Max Risk 0.48% | Target 2961.4",
+      "waiting_conditions": [],
+      "next_session": "21 Dec 2026 (Monday)",
+      "ai_provider": "Deterministic Fallback",
+      "evidence": [],
+      "updated_at": "2026-12-20T12:28:08.890410+00:00"
+    },
+    "NEULANDLAB.NS": {
+      "symbol": "NEULANDLAB.NS",
+      "short_symbol": "NEULANDLAB",
+      "name": "Neuland Laboratories",
+      "scheme_id": "pharma_cdmo",
+      "scheme_name": "Pharma CDMO, CRDMO & CMO",
+      "relevance": "High",
+      "mapping_rationale": "[GREEN | CDMO] | ROCE 26.5% | PE ~65.3 (Fairly Valued) | Guidance: 18-20% (2yr) | Niches: 1/5 (1B: Peptides) | KSM Risk: Moderate",
+      "latest_development": "Bear stress-test prevailed; waiting for confirmation.",
+      "catalyst": null,
+      "catalysts": [],
+      "fundamental_score": null,
+      "fundamental_intelligence_score": null,
+      "fundamental_score_components": {},
+      "fundamental_score_version": "v1.0",
+      "fundamental_score_coverage": 0.0,
+      "fundamental_score_data_as_of": null,
+      "technical_intelligence_score": 8.2,
+      "technical_score_components": {
+        "trend": {
+          "score": 10.0,
+          "weight": 0.2,
+          "data_available": true,
+          "value": {
+            "ema20": 22012.33,
+            "ema50": 21422.88,
+            "sma200": null
+          },
+          "reason": "Price ₹23,045.00 vs EMA20 ₹22,012.33, EMA50 ₹21,422.88"
+        },
+        "momentum": {
+          "score": 8.4,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "rsi14": 70.1,
+            "macd_hist": 121.785
+          },
+          "reason": "RSI(14) at 70.1, MACD hist +121.785"
+        },
+        "structure": {
+          "score": 8.9,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "high_20d": 23525.0,
+            "low_20d": 20480.0,
+            "pos_in_range_pct": 84.2
+          },
+          "reason": "Position in 20D range: 84.2% (20D High ₹23,525.00)"
+        },
+        "volume": {
+          "score": 5.5,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "volume_ratio": 0.52,
+            "day_change_pct": 0.41
+          },
+          "reason": "Volume ratio 0.52x 20D avg on +0.41% day"
+        },
+        "relative_strength": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Benchmark data not available"
+        },
+        "volatility_structure": {
+          "score": 9.0,
+          "weight": 0.1,
+          "data_available": true,
+          "value": {
+            "atr_pct": 3.03,
+            "atr14": 697.5
+          },
+          "reason": "ATR% 3.03% (constructive volatility regime)"
+        },
+        "market_regime": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Market regime data not provided"
+        },
+        "price_action": {
+          "score": 5.5,
+          "weight": 0.05,
+          "data_available": true,
+          "value": {
+            "close_position_pct": 49.2,
+            "body_ratio": 0.09
+          },
+          "reason": "Closed at 49.2% of daily range"
+        }
+      },
+      "technical_score_version": "v1.0",
+      "technical_score_data_as_of": "2026-12-18",
+      "technical_score_coverage": 80.0,
+      "price": 23045.0,
+      "change_pct": 0.41,
+      "volume": 22081,
+      "volume_change_pct": null,
+      "avg_volume": 43017,
+      "trend": "BULLISH",
+      "support": 20480.0,
+      "resistance": 23525.0,
+      "rsi": 70.1,
+      "status": "WAIT",
+      "archetype": "Breakout Anticipation",
+      "score": 70,
+      "trigger_price": 23525.0,
+      "stop_loss": 20480.0,
+      "target": 25699.66,
+      "bull_thesis": "Breakout Anticipation setup supported by constructive momentum and volume expansion.",
+      "bear_thesis": "Immediate overhead supply near ₹23525.0 and lack of multi-day volume persistence creates false breakout risk.",
+      "risk_summary": "R:R 1.8:1 | Max Risk 0.59% | Target 25699.66",
+      "waiting_conditions": [
+        "Wait for price to clear and close above ₹23525.0 with sustained volume, or buy on a low-volume retest of support ₹20480.0.",
+        "Bear invalidation signal: A decisive daily close above ₹23525.0 backed by >1.5x average daily volume."
+      ],
+      "next_session": "21 Dec 2026 (Monday)",
+      "ai_provider": "Deterministic Fallback",
+      "evidence": [],
+      "updated_at": "2026-12-20T12:28:14.103575+00:00"
+    },
+    "DIVISLAB.NS": {
+      "symbol": "DIVISLAB.NS",
+      "short_symbol": "DIVISLAB",
+      "name": "Divi's Laboratories",
+      "scheme_id": "pharma_cdmo",
+      "scheme_name": "Pharma CDMO, CRDMO & CMO",
+      "relevance": "High",
+      "mapping_rationale": "[GREEN | CDMO] | ROCE 22.0% | PE ~98.3 (Overvalued) | Guidance: 10-15% (1yr) | Niches: 2/5 (2B: Peptides, GLP-1) | KSM Risk: Low (Best-in-class BI, Kakinada Unit 3)",
+      "latest_development": "Bear stress-test prevailed; waiting for confirmation.",
+      "catalyst": null,
+      "catalysts": [],
+      "fundamental_score": null,
+      "fundamental_intelligence_score": null,
+      "fundamental_score_components": {},
+      "fundamental_score_version": "v1.0",
+      "fundamental_score_coverage": 0.0,
+      "fundamental_score_data_as_of": null,
+      "technical_intelligence_score": 7.9,
+      "technical_score_components": {
+        "trend": {
+          "score": 10.0,
+          "weight": 0.2,
+          "data_available": true,
+          "value": {
+            "ema20": 12295.7,
+            "ema50": 11266.14,
+            "sma200": null
+          },
+          "reason": "Price ₹12,655.00 vs EMA20 ₹12,295.70, EMA50 ₹11,266.14"
+        },
+        "momentum": {
+          "score": 7.6,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "rsi14": 63.4,
+            "macd_hist": -73.018
+          },
+          "reason": "RSI(14) at 63.4, MACD hist -73.018"
+        },
+        "structure": {
+          "score": 8.7,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "high_20d": 13039.0,
+            "low_20d": 10965.0,
+            "pos_in_range_pct": 81.5
+          },
+          "reason": "Position in 20D range: 81.5% (20D High ₹13,039.00)"
+        },
+        "volume": {
+          "score": 6.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "volume_ratio": 0.8,
+            "day_change_pct": -0.62
+          },
+          "reason": "Volume ratio 0.80x 20D avg on -0.62% day"
+        },
+        "relative_strength": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Benchmark data not available"
+        },
+        "volatility_structure": {
+          "score": 9.0,
+          "weight": 0.1,
+          "data_available": true,
+          "value": {
+            "atr_pct": 2.32,
+            "atr14": 293.21
+          },
+          "reason": "ATR% 2.32% (constructive volatility regime)"
+        },
+        "market_regime": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Market regime data not provided"
+        },
+        "price_action": {
+          "score": 2.0,
+          "weight": 0.05,
+          "data_available": true,
+          "value": {
+            "close_position_pct": 0.0,
+            "body_ratio": 0.89
+          },
+          "reason": "Closed at 0.0% of daily range"
+        }
+      },
+      "technical_score_version": "v1.0",
+      "technical_score_data_as_of": "2026-12-18",
+      "technical_score_coverage": 80.0,
+      "price": 12655.0,
+      "change_pct": -0.62,
+      "volume": 482352,
+      "volume_change_pct": null,
+      "avg_volume": 606049,
+      "trend": "BULLISH",
+      "support": 11025.0,
+      "resistance": 13039.0,
+      "rsi": 63.4,
+      "status": "WAIT",
+      "archetype": "Breakout Anticipation",
+      "score": 85,
+      "trigger_price": 13039.0,
+      "stop_loss": 11025.0,
+      "target": 13399.8,
+      "bull_thesis": "Breakout Anticipation setup supported by constructive momentum and volume expansion.",
+      "bear_thesis": "Immediate overhead supply near ₹13039.0 and lack of multi-day volume persistence creates false breakout risk.",
+      "risk_summary": "R:R 1.8:1 | Max Risk 0.29% | Target 13399.8",
+      "waiting_conditions": [
+        "Wait for price to clear and close above ₹13039.0 with sustained volume, or buy on a low-volume retest of support ₹11025.0.",
+        "Bear invalidation signal: A decisive daily close above ₹13039.0 backed by >1.5x average daily volume."
+      ],
+      "next_session": "21 Dec 2026 (Monday)",
+      "ai_provider": "Deterministic Fallback",
+      "evidence": [],
+      "updated_at": "2026-12-20T12:28:19.273979+00:00"
+    },
+    "BLUEJET.NS": {
+      "symbol": "BLUEJET.NS",
+      "short_symbol": "BLUEJET",
+      "name": "Blue Jet Healthcare",
+      "scheme_id": "pharma_cdmo",
+      "scheme_name": "Pharma CDMO, CRDMO & CMO",
+      "relevance": "High",
+      "mapping_rationale": "[GREEN | CDMO] | ROCE 26.1% | PE ~32.7 (Undervalued/Fair) | Guidance: 25-30% (1yr) | Niches: 2/5 (2B: Peptides, GLP-1) | KSM Risk: Low (Strong BI)",
+      "latest_development": "Downtrend below 50 DMA (₹512.2) with no active scheme catalysts.",
+      "catalyst": null,
+      "catalysts": [],
+      "fundamental_score": null,
+      "fundamental_intelligence_score": null,
+      "fundamental_score_components": {},
+      "fundamental_score_version": "v1.0",
+      "fundamental_score_coverage": 0.0,
+      "fundamental_score_data_as_of": null,
+      "technical_intelligence_score": 4.5,
+      "technical_score_components": {
+        "trend": {
+          "score": 2.6,
+          "weight": 0.2,
+          "data_available": true,
+          "value": {
+            "ema20": 501.22,
+            "ema50": 516.22,
+            "sma200": null
+          },
+          "reason": "Price ₹493.20 vs EMA20 ₹501.22, EMA50 ₹516.22"
+        },
+        "momentum": {
+          "score": 3.6,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "rsi14": 44.1,
+            "macd_hist": -2.477
+          },
+          "reason": "RSI(14) at 44.1, MACD hist -2.477"
+        },
+        "structure": {
+          "score": 1.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "high_20d": 543.0,
+            "low_20d": 470.4,
+            "pos_in_range_pct": 31.4
+          },
+          "reason": "Position in 20D range: 31.4% (20D High ₹543.00)"
+        },
+        "volume": {
+          "score": 7.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "volume_ratio": 1.19,
+            "day_change_pct": 3.56
+          },
+          "reason": "Volume ratio 1.19x 20D avg on +3.56% day"
+        },
+        "relative_strength": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Benchmark data not available"
+        },
+        "volatility_structure": {
+          "score": 9.0,
+          "weight": 0.1,
+          "data_available": true,
+          "value": {
+            "atr_pct": 3.72,
+            "atr14": 18.34
+          },
+          "reason": "ATR% 3.72% (constructive volatility regime)"
+        },
+        "market_regime": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Market regime data not provided"
+        },
+        "price_action": {
+          "score": 9.5,
+          "weight": 0.05,
+          "data_available": true,
+          "value": {
+            "close_position_pct": 83.4,
+            "body_ratio": 0.75
+          },
+          "reason": "Closed at 83.4% of daily range"
+        }
+      },
+      "technical_score_version": "v1.0",
+      "technical_score_data_as_of": "2026-12-18",
+      "technical_score_coverage": 80.0,
+      "price": 493.2,
+      "change_pct": 3.56,
+      "volume": 516253,
+      "volume_change_pct": null,
+      "avg_volume": 418508,
+      "trend": "BEARISH",
+      "support": 470.4,
+      "resistance": 543.0,
+      "rsi": 44.1,
+      "status": "NO_TRADE",
+      "archetype": null,
+      "score": null,
+      "trigger_price": null,
+      "stop_loss": null,
+      "target": null,
+      "bull_thesis": null,
+      "bear_thesis": null,
+      "risk_summary": null,
+      "waiting_conditions": [],
+      "next_session": "21 Dec 2026 (Monday)",
+      "ai_provider": null,
+      "evidence": [],
+      "updated_at": "2026-12-20T12:28:19.276253+00:00"
+    },
+    "INNOVACAP.NS": {
+      "symbol": "INNOVACAP.NS",
+      "short_symbol": "INNOVACAP",
+      "name": "Innova Captab",
+      "scheme_id": "pharma_cdmo",
+      "scheme_name": "Pharma CDMO, CRDMO & CMO",
+      "relevance": "High",
+      "mapping_rationale": "[GREEN | CMO] | ROCE 15.0% | PE ~32.1 (Fairly Valued) | Guidance: 20% vol (2yr) | Niches: 0/5 (Formulation CMO (no advanced bio-modalities)) | KSM Risk: High (API buyer)",
+      "latest_development": "Downtrend below 50 DMA (₹1017.5) with no active scheme catalysts.",
+      "catalyst": null,
+      "catalysts": [],
+      "fundamental_score": null,
+      "fundamental_intelligence_score": null,
+      "fundamental_score_components": {},
+      "fundamental_score_version": "v1.0",
+      "fundamental_score_coverage": 0.0,
+      "fundamental_score_data_as_of": null,
+      "technical_intelligence_score": 3.9,
+      "technical_score_components": {
+        "trend": {
+          "score": 2.3,
+          "weight": 0.2,
+          "data_available": true,
+          "value": {
+            "ema20": 971.97,
+            "ema50": 1012.42,
+            "sma200": null
+          },
+          "reason": "Price ₹934.95 vs EMA20 ₹971.97, EMA50 ₹1,012.42"
+        },
+        "momentum": {
+          "score": 3.9,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "rsi14": 32.9,
+            "macd_hist": -2.594
+          },
+          "reason": "RSI(14) at 32.9, MACD hist -2.594"
+        },
+        "structure": {
+          "score": 1.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "high_20d": 1052.9,
+            "low_20d": 915.3,
+            "pos_in_range_pct": 14.3
+          },
+          "reason": "Position in 20D range: 14.3% (20D High ₹1,052.90)"
+        },
+        "volume": {
+          "score": 5.5,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "volume_ratio": 0.45,
+            "day_change_pct": 0.47
+          },
+          "reason": "Volume ratio 0.45x 20D avg on +0.47% day"
+        },
+        "relative_strength": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Benchmark data not available"
+        },
+        "volatility_structure": {
+          "score": 9.0,
+          "weight": 0.1,
+          "data_available": true,
+          "value": {
+            "atr_pct": 3.36,
+            "atr14": 31.38
+          },
+          "reason": "ATR% 3.36% (constructive volatility regime)"
+        },
+        "market_regime": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Market regime data not provided"
+        },
+        "price_action": {
+          "score": 3.5,
+          "weight": 0.05,
+          "data_available": true,
+          "value": {
+            "close_position_pct": 34.4,
+            "body_ratio": 0.28
+          },
+          "reason": "Closed at 34.4% of daily range"
+        }
+      },
+      "technical_score_version": "v1.0",
+      "technical_score_data_as_of": "2026-12-18",
+      "technical_score_coverage": 80.0,
+      "price": 934.95,
+      "change_pct": 0.47,
+      "volume": 21026,
+      "volume_change_pct": null,
+      "avg_volume": 49213,
+      "trend": "BEARISH",
+      "support": 915.3,
+      "resistance": 1024.9,
+      "rsi": 32.9,
+      "status": "NO_TRADE",
+      "archetype": null,
+      "score": null,
+      "trigger_price": null,
+      "stop_loss": null,
+      "target": null,
+      "bull_thesis": null,
+      "bear_thesis": null,
+      "risk_summary": null,
+      "waiting_conditions": [],
+      "next_session": "21 Dec 2026 (Monday)",
+      "ai_provider": null,
+      "evidence": [],
+      "updated_at": "2026-12-20T12:28:19.277601+00:00"
+    },
+    "SYNGENE.NS": {
+      "symbol": "SYNGENE.NS",
+      "short_symbol": "SYNGENE",
+      "name": "Syngene International",
+      "scheme_id": "pharma_cdmo",
+      "scheme_name": "Pharma CDMO, CRDMO & CMO",
+      "relevance": "High",
+      "mapping_rationale": "[YELLOW | CRDMO] | ROCE 9.99% | PE ~67.4 (Overvalued) | Guidance: 0% (1yr) | Niches: 4/5 (3E: ADC, Oligo, Biologics; 1B: Peptides) | KSM Risk: Moderate | Upgrade Blocker: Return to >12% YoY growth & Mangalore/US Bayview biologics utilization inflection.",
+      "latest_development": "Stop loss distance (8.4%) exceeds maximum allowable risk limit of 8.0%.",
+      "catalyst": null,
+      "catalysts": [],
+      "fundamental_score": null,
+      "fundamental_intelligence_score": null,
+      "fundamental_score_components": {},
+      "fundamental_score_version": "v1.0",
+      "fundamental_score_coverage": 0.0,
+      "fundamental_score_data_as_of": null,
+      "technical_intelligence_score": 6.4,
+      "technical_score_components": {
+        "trend": {
+          "score": 8.6,
+          "weight": 0.2,
+          "data_available": true,
+          "value": {
+            "ema20": 443.29,
+            "ema50": 428.39,
+            "sma200": null
+          },
+          "reason": "Price ₹443.60 vs EMA20 ₹443.29, EMA50 ₹428.39"
+        },
+        "momentum": {
+          "score": 5.4,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "rsi14": 47.5,
+            "macd_hist": -4.06
+          },
+          "reason": "RSI(14) at 47.5, MACD hist -4.060"
+        },
+        "structure": {
+          "score": 1.6,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "high_20d": 472.0,
+            "low_20d": 413.6,
+            "pos_in_range_pct": 51.4
+          },
+          "reason": "Position in 20D range: 51.4% (20D High ₹472.00)"
+        },
+        "volume": {
+          "score": 7.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "volume_ratio": 1.1,
+            "day_change_pct": 1.49
+          },
+          "reason": "Volume ratio 1.10x 20D avg on +1.49% day"
+        },
+        "relative_strength": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Benchmark data not available"
+        },
+        "volatility_structure": {
+          "score": 9.0,
+          "weight": 0.1,
+          "data_available": true,
+          "value": {
+            "atr_pct": 3.53,
+            "atr14": 15.67
+          },
+          "reason": "ATR% 3.53% (constructive volatility regime)"
+        },
+        "market_regime": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Market regime data not provided"
+        },
+        "price_action": {
+          "score": 7.5,
+          "weight": 0.05,
+          "data_available": true,
+          "value": {
+            "close_position_pct": 62.9,
+            "body_ratio": 0.63
+          },
+          "reason": "Closed at 62.9% of daily range"
+        }
+      },
+      "technical_score_version": "v1.0",
+      "technical_score_data_as_of": "2026-12-18",
+      "technical_score_coverage": 80.0,
+      "price": 443.6,
+      "change_pct": 1.49,
+      "volume": 1063543,
+      "volume_change_pct": null,
+      "avg_volume": 928551,
+      "trend": "NEUTRAL",
+      "support": 413.6,
+      "resistance": 472.0,
+      "rsi": 47.5,
+      "status": "WAIT",
+      "archetype": "Pullback",
+      "score": 100,
+      "trigger_price": 413.6,
+      "stop_loss": 413.6,
+      "target": 512.66,
+      "bull_thesis": "Pullback setup supported by constructive momentum and volume expansion.",
+      "bear_thesis": "Immediate overhead supply near ₹472.0 and lack of multi-day volume persistence creates false breakout risk.",
+      "risk_summary": "Vetoed: Stop loss distance (8.4%) exceeds maximum allowable risk limit of 8.0%.",
+      "waiting_conditions": [
+        "Wait for price pullback closer to support ₹413.6 to narrow stop loss risk."
+      ],
+      "next_session": "21 Dec 2026 (Monday)",
+      "ai_provider": "Deterministic Fallback",
+      "evidence": [],
+      "updated_at": "2026-12-20T12:28:55.591229+00:00"
+    },
+    "NAVINFLUOR.NS": {
+      "symbol": "NAVINFLUOR.NS",
+      "short_symbol": "NAVINFLUOR",
+      "name": "Navin Fluorine International",
+      "scheme_id": "pharma_cdmo",
+      "scheme_name": "Pharma CDMO, CRDMO & CMO",
+      "relevance": "High",
+      "mapping_rationale": "[YELLOW | CDMO] | ROCE 21.0% | PE ~67.8 (Fairly Valued) | Guidance: 20-25% (4yr) | Niches: 0/5 (Fluorination specialist) | KSM Risk: Low (Deep AHF BI) | Upgrade Blocker: Confirm cGMP-4 ramp toward Rs 900+ Cr run-rate & reduce AgChem/HPP cyclicality drag.",
+      "latest_development": "Stop loss distance (9.9%) exceeds maximum allowable risk limit of 8.0%.",
+      "catalyst": null,
+      "catalysts": [],
+      "fundamental_score": null,
+      "fundamental_intelligence_score": null,
+      "fundamental_score_components": {},
+      "fundamental_score_version": "v1.0",
+      "fundamental_score_coverage": 0.0,
+      "fundamental_score_data_as_of": null,
+      "technical_intelligence_score": 8.4,
+      "technical_score_components": {
+        "trend": {
+          "score": 10.0,
+          "weight": 0.2,
+          "data_available": true,
+          "value": {
+            "ema20": 11082.38,
+            "ema50": 10083.86,
+            "sma200": null
+          },
+          "reason": "Price ₹12,090.00 vs EMA20 ₹11,082.38, EMA50 ₹10,083.86"
+        },
+        "momentum": {
+          "score": 6.9,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "rsi14": 84.0,
+            "macd_hist": 37.046
+          },
+          "reason": "RSI(14) at 84.0, MACD hist +37.046"
+        },
+        "structure": {
+          "score": 10.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "high_20d": 11959.0,
+            "low_20d": 9813.0,
+            "pos_in_range_pct": 106.1
+          },
+          "reason": "Position in 20D range: 106.1% (20D High ₹11,959.00)"
+        },
+        "volume": {
+          "score": 5.5,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "volume_ratio": 0.7,
+            "day_change_pct": 1.1
+          },
+          "reason": "Volume ratio 0.70x 20D avg on +1.10% day"
+        },
+        "relative_strength": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Benchmark data not available"
+        },
+        "volatility_structure": {
+          "score": 9.0,
+          "weight": 0.1,
+          "data_available": true,
+          "value": {
+            "atr_pct": 2.66,
+            "atr14": 321.0
+          },
+          "reason": "ATR% 2.66% (constructive volatility regime)"
+        },
+        "market_regime": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Market regime data not provided"
+        },
+        "price_action": {
+          "score": 9.5,
+          "weight": 0.05,
+          "data_available": true,
+          "value": {
+            "close_position_pct": 100.0,
+            "body_ratio": 0.51
+          },
+          "reason": "Closed at 100.0% of daily range"
+        }
+      },
+      "technical_score_version": "v1.0",
+      "technical_score_data_as_of": "2026-12-18",
+      "technical_score_coverage": 80.0,
+      "price": 12090.0,
+      "change_pct": 1.1,
+      "volume": 142834,
+      "volume_change_pct": null,
+      "avg_volume": 204868,
+      "trend": "BULLISH",
+      "support": 9813.0,
+      "resistance": 12090.0,
+      "rsi": 84.0,
+      "status": "WAIT",
+      "archetype": "Breakout Anticipation",
+      "score": 70,
+      "trigger_price": 9813.0,
+      "stop_loss": 9813.0,
+      "target": 14235.38,
+      "bull_thesis": "Breakout Anticipation setup supported by constructive momentum and volume expansion.",
+      "bear_thesis": "Immediate overhead supply near ₹12090.0 and lack of multi-day volume persistence creates false breakout risk.",
+      "risk_summary": "Vetoed: Stop loss distance (9.9%) exceeds maximum allowable risk limit of 8.0%.",
+      "waiting_conditions": [
+        "Wait for price pullback closer to support ₹9813.0 to narrow stop loss risk."
+      ],
+      "next_session": "21 Dec 2026 (Monday)",
+      "ai_provider": "Deterministic Fallback",
+      "evidence": [],
+      "updated_at": "2026-12-20T12:29:01.572315+00:00"
+    },
+    "SENORES.NS": {
+      "symbol": "SENORES.NS",
+      "short_symbol": "SENORES",
+      "name": "Senores Pharmaceuticals",
+      "scheme_id": "pharma_cdmo",
+      "scheme_name": "Pharma CDMO, CRDMO & CMO",
+      "relevance": "High",
+      "mapping_rationale": "[YELLOW | CDMO] | ROCE 15.1% | PE ~40.6 (Fairly Valued) | Guidance: 30-40% (1yr) | Niches: 2/5 (2B: Peptides, GLP-1) | KSM Risk: Moderate | Upgrade Blocker: Debtor days (187) must drop below 120.",
+      "latest_development": "YELLOW_BLOCKER: Debtor days (187) must drop below 120. | CONCENTRATION/KSM_RISK: KSM Risk=Moderate; Risks=Elevated debtor days (187 days) straining working capital",
+      "catalyst": null,
+      "catalysts": [],
+      "fundamental_score": null,
+      "fundamental_intelligence_score": null,
+      "fundamental_score_components": {},
+      "fundamental_score_version": "v1.0",
+      "fundamental_score_coverage": 0.0,
+      "fundamental_score_data_as_of": null,
+      "technical_intelligence_score": 5.5,
+      "technical_score_components": {
+        "trend": {
+          "score": 3.6,
+          "weight": 0.2,
+          "data_available": true,
+          "value": {
+            "ema20": 1168.19,
+            "ema50": 1205.52,
+            "sma200": null
+          },
+          "reason": "Price ₹1,175.90 vs EMA20 ₹1,168.19, EMA50 ₹1,205.52"
+        },
+        "momentum": {
+          "score": 8.7,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "rsi14": 61.2,
+            "macd_hist": 3.876
+          },
+          "reason": "RSI(14) at 61.2, MACD hist +3.876"
+        },
+        "structure": {
+          "score": 2.4,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "high_20d": 1246.9,
+            "low_20d": 1057.5,
+            "pos_in_range_pct": 62.5
+          },
+          "reason": "Position in 20D range: 62.5% (20D High ₹1,246.90)"
+        },
+        "volume": {
+          "score": 5.5,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "volume_ratio": 0.86,
+            "day_change_pct": 0.87
+          },
+          "reason": "Volume ratio 0.86x 20D avg on +0.87% day"
+        },
+        "relative_strength": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Benchmark data not available"
+        },
+        "volatility_structure": {
+          "score": 9.0,
+          "weight": 0.1,
+          "data_available": true,
+          "value": {
+            "atr_pct": 3.61,
+            "atr14": 42.41
+          },
+          "reason": "ATR% 3.61% (constructive volatility regime)"
+        },
+        "market_regime": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Market regime data not provided"
+        },
+        "price_action": {
+          "score": 5.5,
+          "weight": 0.05,
+          "data_available": true,
+          "value": {
+            "close_position_pct": 42.9,
+            "body_ratio": 0.06
+          },
+          "reason": "Closed at 42.9% of daily range"
+        }
+      },
+      "technical_score_version": "v1.0",
+      "technical_score_data_as_of": "2026-12-18",
+      "technical_score_coverage": 80.0,
+      "price": 1175.9,
+      "change_pct": 0.87,
+      "volume": 148997,
+      "volume_change_pct": null,
+      "avg_volume": 178373,
+      "trend": "NEUTRAL",
+      "support": 1057.5,
+      "resistance": 1246.9,
+      "rsi": 61.2,
+      "status": "WAIT",
+      "archetype": null,
+      "score": null,
+      "trigger_price": 1246.9,
+      "stop_loss": 1057.5,
+      "target": null,
+      "bull_thesis": null,
+      "bear_thesis": null,
+      "risk_summary": null,
+      "waiting_conditions": [
+        "Decisive breakout and close above resistance ₹1246.9.",
+        "Institutional volume expansion (>1.4x 20D average volume)."
+      ],
+      "next_session": "21 Dec 2026 (Monday)",
+      "ai_provider": null,
+      "evidence": [],
+      "updated_at": "2026-12-20T12:29:01.575367+00:00"
+    },
+    "GLAND.NS": {
+      "symbol": "GLAND.NS",
+      "short_symbol": "GLAND",
+      "name": "Gland Pharma",
+      "scheme_id": "pharma_cdmo",
+      "scheme_name": "Pharma CDMO, CRDMO & CMO",
+      "relevance": "High",
+      "mapping_rationale": "[YELLOW | CDMO] | ROCE 15.1% | PE ~44.1 (Fairly Valued) | Guidance: 15-20% (4yr) | Niches: 2/5 (2B: GLP-1, Biologics) | KSM Risk: Moderate | Upgrade Blocker: Consecutive profitable quarters at Cenexi EU + pause in Fosun promoter stake cuts (-6.02% QoQ).",
+      "latest_development": null,
+      "catalyst": null,
+      "catalysts": [],
+      "fundamental_score": null,
+      "fundamental_intelligence_score": null,
+      "fundamental_score_components": {},
+      "fundamental_score_version": "v1.0",
+      "fundamental_score_coverage": 0.0,
+      "fundamental_score_data_as_of": null,
+      "technical_intelligence_score": 5.8,
+      "technical_score_components": {
+        "trend": {
+          "score": 8.6,
+          "weight": 0.2,
+          "data_available": true,
+          "value": {
+            "ema20": 3354.79,
+            "ema50": 3234.89,
+            "sma200": null
+          },
+          "reason": "Price ₹3,349.50 vs EMA20 ₹3,354.79, EMA50 ₹3,234.89"
+        },
+        "momentum": {
+          "score": 4.2,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "rsi14": 38.8,
+            "macd_hist": -22.904
+          },
+          "reason": "RSI(14) at 38.8, MACD hist -22.904"
+        },
+        "structure": {
+          "score": 1.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "high_20d": 3533.9,
+            "low_20d": 3222.6,
+            "pos_in_range_pct": 40.8
+          },
+          "reason": "Position in 20D range: 40.8% (20D High ₹3,533.90)"
+        },
+        "volume": {
+          "score": 6.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "volume_ratio": 0.84,
+            "day_change_pct": -0.11
+          },
+          "reason": "Volume ratio 0.84x 20D avg on -0.11% day"
+        },
+        "relative_strength": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Benchmark data not available"
+        },
+        "volatility_structure": {
+          "score": 9.0,
+          "weight": 0.1,
+          "data_available": true,
+          "value": {
+            "atr_pct": 2.71,
+            "atr14": 90.62
+          },
+          "reason": "ATR% 2.71% (constructive volatility regime)"
+        },
+        "market_regime": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Market regime data not provided"
+        },
+        "price_action": {
+          "score": 7.5,
+          "weight": 0.05,
+          "data_available": true,
+          "value": {
+            "close_position_pct": 62.1,
+            "body_ratio": 0.38
+          },
+          "reason": "Closed at 62.1% of daily range"
+        }
+      },
+      "technical_score_version": "v1.0",
+      "technical_score_data_as_of": "2026-12-18",
+      "technical_score_coverage": 80.0,
+      "price": 3349.5,
+      "change_pct": -0.11,
+      "volume": 215889,
+      "volume_change_pct": null,
+      "avg_volume": 251707,
+      "trend": "NEUTRAL",
+      "support": 3260.0,
+      "resistance": 3533.9,
+      "rsi": 38.8,
+      "status": "NO_TRADE",
+      "archetype": null,
+      "score": null,
+      "trigger_price": null,
+      "stop_loss": null,
+      "target": null,
+      "bull_thesis": null,
+      "bear_thesis": null,
+      "risk_summary": null,
+      "waiting_conditions": [],
+      "next_session": null,
+      "ai_provider": null,
+      "evidence": [],
+      "updated_at": "2026-12-20T12:29:04.284718+00:00"
+    },
+    "WINDLAS.NS": {
+      "symbol": "WINDLAS.NS",
+      "short_symbol": "WINDLAS",
+      "name": "Windlas Biotech",
+      "scheme_id": "pharma_cdmo",
+      "scheme_name": "Pharma CDMO, CRDMO & CMO",
+      "relevance": "High",
+      "mapping_rationale": "[YELLOW | CMO] | ROCE 15.9% | PE ~28.1 (Undervalued/Fair) | Guidance: N/A | Niches: 0/5 (Formulation CMO) | KSM Risk: High | Upgrade Blocker: Explicit growth guidance + Plant 2 injectable OPM >14%.",
+      "latest_development": null,
+      "catalyst": null,
+      "catalysts": [],
+      "fundamental_score": null,
+      "fundamental_intelligence_score": null,
+      "fundamental_score_components": {},
+      "fundamental_score_version": "v1.0",
+      "fundamental_score_coverage": 0.0,
+      "fundamental_score_data_as_of": null,
+      "technical_intelligence_score": 4.6,
+      "technical_score_components": {
+        "trend": {
+          "score": 2.2,
+          "weight": 0.2,
+          "data_available": true,
+          "value": {
+            "ema20": 936.1,
+            "ema50": 951.13,
+            "sma200": null
+          },
+          "reason": "Price ₹895.30 vs EMA20 ₹936.10, EMA50 ₹951.13"
+        },
+        "momentum": {
+          "score": 3.6,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "rsi14": 36.5,
+            "macd_hist": -6.217
+          },
+          "reason": "RSI(14) at 36.5, MACD hist -6.217"
+        },
+        "structure": {
+          "score": 1.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "high_20d": 1002.3,
+            "low_20d": 887.5,
+            "pos_in_range_pct": 6.8
+          },
+          "reason": "Position in 20D range: 6.8% (20D High ₹1,002.30)"
+        },
+        "volume": {
+          "score": 10.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "volume_ratio": 2.54,
+            "day_change_pct": 0.21
+          },
+          "reason": "Volume ratio 2.54x 20D avg on +0.21% day"
+        },
+        "relative_strength": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Benchmark data not available"
+        },
+        "volatility_structure": {
+          "score": 9.0,
+          "weight": 0.1,
+          "data_available": true,
+          "value": {
+            "atr_pct": 3.66,
+            "atr14": 32.72
+          },
+          "reason": "ATR% 3.66% (constructive volatility regime)"
+        },
+        "market_regime": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Market regime data not provided"
+        },
+        "price_action": {
+          "score": 3.5,
+          "weight": 0.05,
+          "data_available": true,
+          "value": {
+            "close_position_pct": 23.1,
+            "body_ratio": 0.08
+          },
+          "reason": "Closed at 23.1% of daily range"
+        }
+      },
+      "technical_score_version": "v1.0",
+      "technical_score_data_as_of": "2026-12-18",
+      "technical_score_coverage": 80.0,
+      "price": 895.3,
+      "change_pct": 0.21,
+      "volume": 94422,
+      "volume_change_pct": null,
+      "avg_volume": 33820,
+      "trend": "NEUTRAL",
+      "support": 886.6,
+      "resistance": 1002.3,
+      "rsi": 36.5,
+      "status": "NO_TRADE",
+      "archetype": null,
+      "score": null,
+      "trigger_price": null,
+      "stop_loss": null,
+      "target": null,
+      "bull_thesis": null,
+      "bear_thesis": null,
+      "risk_summary": null,
+      "waiting_conditions": [],
+      "next_session": null,
+      "ai_provider": null,
+      "evidence": [],
+      "updated_at": "2026-12-20T12:29:04.284718+00:00"
+    },
+    "AKUMS.NS": {
+      "symbol": "AKUMS.NS",
+      "short_symbol": "AKUMS",
+      "name": "Akums Drugs & Pharmaceuticals",
+      "scheme_id": "pharma_cdmo",
+      "scheme_name": "Pharma CDMO, CRDMO & CMO",
+      "relevance": "High",
+      "mapping_rationale": "[YELLOW | CMO] | ROCE 14.9% | PE ~39.1 (Fairly Valued) | Guidance: 20-25% (1yr) | Niches: 0/5 (Formulation CMO) | KSM Risk: High | Upgrade Blocker: Actual Q1/Q2 FY28 revenue booking from EUR 200M EU CDMO contract + API breakeven.",
+      "latest_development": null,
+      "catalyst": null,
+      "catalysts": [],
+      "fundamental_score": null,
+      "fundamental_intelligence_score": null,
+      "fundamental_score_components": {},
+      "fundamental_score_version": "v1.0",
+      "fundamental_score_coverage": 0.0,
+      "fundamental_score_data_as_of": null,
+      "technical_intelligence_score": 8.7,
+      "technical_score_components": {
+        "trend": {
+          "score": 10.0,
+          "weight": 0.2,
+          "data_available": true,
+          "value": {
+            "ema20": 850.3,
+            "ema50": 799.94,
+            "sma200": null
+          },
+          "reason": "Price ₹937.55 vs EMA20 ₹850.30, EMA50 ₹799.94"
+        },
+        "momentum": {
+          "score": 6.9,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "rsi14": 83.4,
+            "macd_hist": 7.918
+          },
+          "reason": "RSI(14) at 83.4, MACD hist +7.918"
+        },
+        "structure": {
+          "score": 10.0,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "high_20d": 922.0,
+            "low_20d": 693.6,
+            "pos_in_range_pct": 106.8
+          },
+          "reason": "Position in 20D range: 106.8% (20D High ₹922.00)"
+        },
+        "volume": {
+          "score": 8.5,
+          "weight": 0.15,
+          "data_available": true,
+          "value": {
+            "volume_ratio": 1.7,
+            "day_change_pct": 1.89
+          },
+          "reason": "Volume ratio 1.70x 20D avg on +1.89% day"
+        },
+        "relative_strength": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Benchmark data not available"
+        },
+        "volatility_structure": {
+          "score": 9.0,
+          "weight": 0.1,
+          "data_available": true,
+          "value": {
+            "atr_pct": 3.64,
+            "atr14": 34.15
+          },
+          "reason": "ATR% 3.64% (constructive volatility regime)"
+        },
+        "market_regime": {
+          "score": null,
+          "weight": 0.1,
+          "data_available": false,
+          "value": null,
+          "reason": "Market regime data not provided"
+        },
+        "price_action": {
+          "score": 5.5,
+          "weight": 0.05,
+          "data_available": true,
+          "value": {
+            "close_position_pct": 58.2,
+            "body_ratio": 0.1
+          },
+          "reason": "Closed at 58.2% of daily range"
+        }
+      },
+      "technical_score_version": "v1.0",
+      "technical_score_data_as_of": "2026-12-18",
+      "technical_score_coverage": 80.0,
+      "price": 937.55,
+      "change_pct": 1.89,
+      "volume": 797594,
+      "volume_change_pct": null,
+      "avg_volume": 434415,
+      "trend": "BULLISH",
+      "support": 693.6,
+      "resistance": 948.0,
+      "rsi": 83.4,
+      "status": "NO_TRADE",
+      "archetype": null,
+      "score": null,
+      "trigger_price": null,
+      "stop_loss": null,
+      "target": null,
+      "bull_thesis": null,
+      "bear_thesis": null,
+      "risk_summary": null,
+      "waiting_conditions": [],
+      "next_session": null,
+      "ai_provider": null,
+      "evidence": [],
+      "updated_at": "2026-12-20T12:29:04.284718+00:00"
     }
   },
-  "qualified_setups": [],
-  "waiting_setups": [],
+  "qualified_setups": [
+    "WABAG.NS",
+    "GAIL.NS",
+    "IOC.NS",
+    "ANTHEM.NS",
+    "ACUTAAS.NS",
+    "LAURUSLABS.NS"
+  ],
+  "waiting_setups": [
+    "KIRLPNU.NS",
+    "SAILIFE.NS",
+    "NEULANDLAB.NS",
+    "DIVISLAB.NS",
+    "SYNGENE.NS",
+    "NAVINFLUOR.NS",
+    "SENORES.NS"
+  ],
   "performance": {
     "completed_trades": 0,
     "validation_threshold": 30,
@@ -1134,24 +4023,26 @@
     "reason": null
   },
   "indian_sentiment": {
-    "classification": "BEARISH",
-    "score": -15.9,
+    "classification": "BULLISH",
+    "score": 40.4,
     "confidence": "LOW",
     "nifty_direction": "UNAVAILABLE",
     "sensex_direction": null,
     "breadth": {
-      "advances": 3,
-      "declines": 8,
+      "advances": 18,
+      "declines": 7,
       "unchanged": 0,
-      "advance_decline_ratio": 0.38,
-      "positive_breadth_pct": 27.3
+      "advance_decline_ratio": 2.57,
+      "positive_breadth_pct": 72.0
     },
     "sector_rotation": [
       "Bio-Energy and Capital Goods domestic capex cycle active",
       "Infrastructure procurement pipeline monitored"
     ],
     "volatility_risk": "UNAVAILABLE",
-    "major_news": [],
+    "major_news": [
+      "Upcoming dividend this week, Dec 21-25: PSU GAIL, Bambino to reward investors - Check record date, amount, payment date"
+    ],
     "macro_policy_factors": [
       "Active central scheme procurement directives"
     ],
@@ -1162,7 +4053,7 @@
       "Water Infrastructure",
       "Capital Goods"
     ],
-    "timestamp": "2026-12-18T01:40:58.589936+00:00",
+    "timestamp": "2026-12-20T12:29:05.346344+00:00",
     "evidence": [],
     "methodology": "Deterministic composite: Nifty trend/return weight (40%) + Watchlist breadth (35%) + News/Policy sentiment balance (25%)."
   },
@@ -1187,14 +4078,14 @@
     "evidence": [
       "Baseline macro indicators within historical variance"
     ],
-    "timestamp": "2026-12-18T01:40:58.589970+00:00",
+    "timestamp": "2026-12-20T12:29:05.346399+00:00",
     "methodology": "Deterministic evaluation of reported international indices, commodities, and risk proxies. Missing indicators are explicitly marked None without synthetic fabrication."
   },
   "scheme_impacts": {
     "gobardhan": {
       "scheme_id": "gobardhan",
       "scheme_name": "GOBARdhan (Galvanizing Organic Bio-Agro Resources Dhan)",
-      "indian_sentiment": "BEARISH",
+      "indian_sentiment": "BULLISH",
       "global_sentiment": "NEUTRAL",
       "affected_sectors": [
         "Bio-Energy",
@@ -1218,28 +4109,29 @@
         "Domestic banking credit availability for infrastructure projects"
       ],
       "positive_factors": [
-        "Core policy mandates remain statutorily locked."
+        "Constructive domestic equity breadth supports capital raising for project capex.",
+        "Sustained budgetary policy focus on renewable energy transition."
       ],
       "negative_factors": [
-        "Broader domestic market volatility may induce temporary execution delays in private capex."
+        "Execution bottlenecks at state-level permitting remain constant."
       ],
       "neutral_uncertain_factors": [
         "Global commodity price range maintains steady feedstock parity without acute inflation."
       ],
-      "estimated_directional_impact": "NEGATIVE",
+      "estimated_directional_impact": "POSITIVE",
       "confidence": "MEDIUM",
       "supporting_evidence": [
-        "Indian Sentiment: BEARISH (Score: -15.9)",
+        "Indian Sentiment: BULLISH (Score: +40.4)",
         "Global Sentiment: NEUTRAL (Score: +0.0)",
         "Active Policy Sectors: Bio-Energy, Engineering, Bio-Energy"
       ],
-      "timestamp": "2026-12-18T01:40:58.589996+00:00",
+      "timestamp": "2026-12-20T12:29:05.346430+00:00",
       "disclaimer": "Analytical interpretation of macro conditions and scheme policy channels. Not an investment recommendation or trade instruction."
     },
     "samudra_manthan": {
       "scheme_id": "samudra_manthan",
       "scheme_name": "Samudra Manthan (National Offshore Exploration Scheme)",
-      "indian_sentiment": "BEARISH",
+      "indian_sentiment": "BULLISH",
       "global_sentiment": "NEUTRAL",
       "affected_sectors": [
         "Upstream Oil & Gas",
@@ -1262,22 +4154,97 @@
         "USD/INR exchange rate impact on imported subsea equipment and exploration contracts"
       ],
       "positive_factors": [
-        "Core policy mandates remain statutorily locked."
+        "Constructive domestic capital environment supports substantial upstream offshore capex.",
+        "National energy security priorities accelerate fast-track environmental and block clearances."
       ],
       "negative_factors": [
-        "Domestic market uncertainty may constrain debt syndication for high-risk frontier wells."
+        "Execution bottlenecks at state-level permitting remain constant."
       ],
       "neutral_uncertain_factors": [
         "Global offshore service costs and rig dayrates remain stable across Indian basins."
       ],
-      "estimated_directional_impact": "NEGATIVE",
+      "estimated_directional_impact": "POSITIVE",
       "confidence": "MEDIUM",
       "supporting_evidence": [
-        "Indian Sentiment: BEARISH (Score: -15.9)",
+        "Indian Sentiment: BULLISH (Score: +40.4)",
         "Global Sentiment: NEUTRAL (Score: +0.0)",
         "Active Policy Sectors: Upstream Oil & Gas, Offshore Exploration, Deepwater Drilling"
       ],
-      "timestamp": "2026-12-18T01:40:58.590028+00:00",
+      "timestamp": "2026-12-20T12:29:05.346474+00:00",
+      "disclaimer": "Analytical interpretation of macro conditions and scheme policy channels. Not an investment recommendation or trade instruction."
+    },
+    "pharma_cdmo": {
+      "scheme_id": "pharma_cdmo",
+      "scheme_name": "Pharma CDMO, CRDMO & CMO",
+      "indian_sentiment": "BULLISH",
+      "global_sentiment": "NEUTRAL",
+      "affected_sectors": [
+        "Pharma",
+        "CRDMO",
+        "CDMO / Specialty",
+        "Pharma",
+        "CRDMO",
+        "CDMO / Specialty",
+        "Pharma",
+        "CDMO",
+        "CDMO / Specialty",
+        "Pharma",
+        "CDMO",
+        "CDMO / Specialty",
+        "Pharma",
+        "CDMO",
+        "CDMO / Specialty",
+        "Pharma",
+        "CDMO",
+        "CDMO / Specialty",
+        "Pharma",
+        "CDMO",
+        "CDMO / Specialty",
+        "Pharma",
+        "CMO",
+        "CDMO / Specialty",
+        "Pharma",
+        "CRDMO",
+        "CDMO / Specialty",
+        "Pharma",
+        "CDMO",
+        "CDMO / Specialty",
+        "Pharma",
+        "CDMO",
+        "CDMO / Specialty",
+        "Pharma",
+        "CDMO",
+        "CDMO / Specialty",
+        "Pharma",
+        "CMO",
+        "CDMO / Specialty",
+        "Pharma",
+        "CMO",
+        "CDMO / Specialty"
+      ],
+      "transmission_channels": [
+        "Domestic capital expenditure allocation & central subsidy release",
+        "Crude oil pricing vs compressed biogas (CBG) procurement parity",
+        "Domestic banking credit availability for infrastructure projects"
+      ],
+      "positive_factors": [
+        "Constructive domestic equity breadth supports capital raising for project capex.",
+        "Sustained budgetary policy focus on renewable energy transition."
+      ],
+      "negative_factors": [
+        "Execution bottlenecks at state-level permitting remain constant."
+      ],
+      "neutral_uncertain_factors": [
+        "Global commodity price range maintains steady feedstock parity without acute inflation."
+      ],
+      "estimated_directional_impact": "POSITIVE",
+      "confidence": "MEDIUM",
+      "supporting_evidence": [
+        "Indian Sentiment: BULLISH (Score: +40.4)",
+        "Global Sentiment: NEUTRAL (Score: +0.0)",
+        "Active Policy Sectors: Pharma, CRDMO, CDMO / Specialty"
+      ],
+      "timestamp": "2026-12-20T12:29:05.346497+00:00",
       "disclaimer": "Analytical interpretation of macro conditions and scheme policy channels. Not an investment recommendation or trade instruction."
     }
   },
@@ -1287,326 +4254,719 @@
       "short_symbol": "PRAJIND",
       "name": "Praj Industries",
       "scheme_relationship": "HIGH",
-      "indian_market_impact": "NEGATIVE",
+      "indian_market_impact": "POSITIVE",
       "global_market_impact": "NEUTRAL",
-      "sector_impact": "NEUTRAL",
-      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
       "positive_drivers": [
-        "Structural multi-year government policy alignment."
+        "Supportive domestic market liquidity aids sector valuation multiples."
       ],
       "negative_drivers": [
-        "Broad market selling pressure may suppress breakout follow-through."
+        "Potential project execution delays."
       ],
       "risks": [
         "Overhead technical supply / resistance requires volume confirmation."
       ],
       "uncertainty": "Offtake volume realization timelines.",
-      "estimated_impact": "Moderate headwind (Market volatility overhang)",
+      "estimated_impact": "Neutral / Wait condition prevailing",
       "confidence": "MEDIUM",
       "evidence": [
-        "Indian Market: BEARISH",
+        "Indian Market: BULLISH",
         "Global Sentiment: NEUTRAL",
         "Trend: BEARISH"
       ],
-      "timestamp": "2026-12-18T01:40:58.590043+00:00"
+      "timestamp": "2026-12-20T12:29:05.346513+00:00"
     },
     "TRUALT.NS": {
       "stock": "TRUALT.NS",
       "short_symbol": "TRUALT",
       "name": "TruAlt Bioenergy",
       "scheme_relationship": "HIGH",
-      "indian_market_impact": "NEGATIVE",
+      "indian_market_impact": "POSITIVE",
       "global_market_impact": "NEUTRAL",
-      "sector_impact": "NEUTRAL",
-      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
       "positive_drivers": [
-        "Structural multi-year government policy alignment."
+        "Supportive domestic market liquidity aids sector valuation multiples."
       ],
       "negative_drivers": [
-        "Broad market selling pressure may suppress breakout follow-through."
+        "Potential project execution delays."
       ],
       "risks": [
         "Overhead technical supply / resistance requires volume confirmation."
       ],
       "uncertainty": "Offtake volume realization timelines.",
-      "estimated_impact": "Moderate headwind (Market volatility overhang)",
+      "estimated_impact": "Neutral / Wait condition prevailing",
       "confidence": "MEDIUM",
       "evidence": [
-        "Indian Market: BEARISH",
+        "Indian Market: BULLISH",
         "Global Sentiment: NEUTRAL",
         "Trend: BEARISH"
       ],
-      "timestamp": "2026-12-18T01:40:58.590062+00:00"
+      "timestamp": "2026-12-20T12:29:05.346535+00:00"
     },
     "IONEXCHANG.NS": {
       "stock": "IONEXCHANG.NS",
       "short_symbol": "IONEXCHANG",
       "name": "Ion Exchange",
       "scheme_relationship": "HIGH",
-      "indian_market_impact": "NEGATIVE",
+      "indian_market_impact": "POSITIVE",
       "global_market_impact": "NEUTRAL",
-      "sector_impact": "NEUTRAL",
-      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
       "positive_drivers": [
-        "Structural multi-year government policy alignment."
+        "Supportive domestic market liquidity aids sector valuation multiples."
       ],
       "negative_drivers": [
-        "Broad market selling pressure may suppress breakout follow-through."
+        "Potential project execution delays."
       ],
       "risks": [
         "Overhead technical supply / resistance requires volume confirmation."
       ],
       "uncertainty": "Offtake volume realization timelines.",
-      "estimated_impact": "Moderate headwind (Market volatility overhang)",
+      "estimated_impact": "Neutral / Wait condition prevailing",
       "confidence": "MEDIUM",
       "evidence": [
-        "Indian Market: BEARISH",
+        "Indian Market: BULLISH",
         "Global Sentiment: NEUTRAL",
         "Trend: BEARISH"
       ],
-      "timestamp": "2026-12-18T01:40:58.590070+00:00"
+      "timestamp": "2026-12-20T12:29:05.346546+00:00"
     },
     "WABAG.NS": {
       "stock": "WABAG.NS",
       "short_symbol": "WABAG",
       "name": "VA Tech Wabag",
       "scheme_relationship": "HIGH",
-      "indian_market_impact": "NEGATIVE",
+      "indian_market_impact": "POSITIVE",
       "global_market_impact": "NEUTRAL",
-      "sector_impact": "NEUTRAL",
-      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
       "positive_drivers": [
-        "Structural multi-year government policy alignment."
+        "Supportive domestic market liquidity aids sector valuation multiples."
       ],
       "negative_drivers": [
-        "Broad market selling pressure may suppress breakout follow-through."
+        "Potential project execution delays."
       ],
       "risks": [
-        "Overhead technical supply / resistance requires volume confirmation."
+        "Working capital cycle length."
       ],
       "uncertainty": "Offtake volume realization timelines.",
-      "estimated_impact": "Moderate headwind (Market volatility overhang)",
+      "estimated_impact": "Neutral / Wait condition prevailing",
       "confidence": "MEDIUM",
       "evidence": [
-        "Indian Market: BEARISH",
+        "Indian Market: BULLISH",
         "Global Sentiment: NEUTRAL",
-        "Trend: BEARISH"
+        "Trend: NEUTRAL"
       ],
-      "timestamp": "2026-12-18T01:40:58.590077+00:00"
+      "timestamp": "2026-12-20T12:29:05.346556+00:00"
     },
     "KIRLPNU.NS": {
       "stock": "KIRLPNU.NS",
       "short_symbol": "KIRLPNU",
       "name": "Kirloskar Pneumatic",
       "scheme_relationship": "HIGH",
-      "indian_market_impact": "NEGATIVE",
+      "indian_market_impact": "POSITIVE",
       "global_market_impact": "NEUTRAL",
-      "sector_impact": "NEUTRAL",
-      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
       "positive_drivers": [
-        "Structural multi-year government policy alignment."
+        "Supportive domestic market liquidity aids sector valuation multiples."
       ],
       "negative_drivers": [
-        "Broad market selling pressure may suppress breakout follow-through."
+        "Potential project execution delays."
       ],
       "risks": [
         "Working capital cycle length."
       ],
       "uncertainty": "Offtake volume realization timelines.",
-      "estimated_impact": "Moderate headwind (Market volatility overhang)",
+      "estimated_impact": "Neutral / Wait condition prevailing",
       "confidence": "MEDIUM",
       "evidence": [
-        "Indian Market: BEARISH",
+        "Indian Market: BULLISH",
         "Global Sentiment: NEUTRAL",
         "Trend: BULLISH"
       ],
-      "timestamp": "2026-12-18T01:40:58.590084+00:00"
+      "timestamp": "2026-12-20T12:29:05.346564+00:00"
     },
     "GAIL.NS": {
       "stock": "GAIL.NS",
       "short_symbol": "GAIL",
       "name": "GAIL (India)",
       "scheme_relationship": "HIGH",
-      "indian_market_impact": "NEGATIVE",
+      "indian_market_impact": "POSITIVE",
       "global_market_impact": "NEUTRAL",
-      "sector_impact": "NEUTRAL",
-      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "Active catalyst (Upcoming dividend this week, Dec 21-25: PSU GAIL, Bambino to...) operates alongside BULLISH market backdrop.",
       "positive_drivers": [
-        "Structural multi-year government policy alignment."
+        "Supportive domestic market liquidity aids sector valuation multiples.",
+        "Company catalyst: Upcoming dividend this week, Dec 21-25: PSU GAIL, Bambino to reward investors - "
       ],
       "negative_drivers": [
-        "Broad market selling pressure may suppress breakout follow-through."
+        "Potential project execution delays."
       ],
       "risks": [
         "Working capital cycle length."
       ],
       "uncertainty": "Offtake volume realization timelines.",
-      "estimated_impact": "Moderate headwind (Market volatility overhang)",
+      "estimated_impact": "Potentially supportive (Catalyst + Domestic Tailwind)",
       "confidence": "MEDIUM",
       "evidence": [
-        "Indian Market: BEARISH",
+        "Indian Market: BULLISH",
         "Global Sentiment: NEUTRAL",
         "Trend: NEUTRAL"
       ],
-      "timestamp": "2026-12-18T01:40:58.590090+00:00"
+      "timestamp": "2026-12-20T12:29:05.346572+00:00"
     },
     "IOC.NS": {
       "stock": "IOC.NS",
       "short_symbol": "IOC",
       "name": "Indian Oil Corporation",
       "scheme_relationship": "HIGH",
-      "indian_market_impact": "NEGATIVE",
+      "indian_market_impact": "POSITIVE",
       "global_market_impact": "NEUTRAL",
-      "sector_impact": "NEUTRAL",
-      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
       "positive_drivers": [
-        "Structural multi-year government policy alignment."
+        "Supportive domestic market liquidity aids sector valuation multiples."
       ],
       "negative_drivers": [
-        "Broad market selling pressure may suppress breakout follow-through."
+        "Potential project execution delays."
       ],
       "risks": [
         "Working capital cycle length."
       ],
       "uncertainty": "Offtake volume realization timelines.",
-      "estimated_impact": "Moderate headwind (Market volatility overhang)",
+      "estimated_impact": "Neutral / Wait condition prevailing",
       "confidence": "MEDIUM",
       "evidence": [
-        "Indian Market: BEARISH",
+        "Indian Market: BULLISH",
         "Global Sentiment: NEUTRAL",
         "Trend: NEUTRAL"
       ],
-      "timestamp": "2026-12-18T01:40:58.590096+00:00"
+      "timestamp": "2026-12-20T12:29:05.346582+00:00"
     },
     "ONGC.NS": {
       "stock": "ONGC.NS",
       "short_symbol": "ONGC",
       "name": "Oil and Natural Gas Corporation",
       "scheme_relationship": "HIGH",
-      "indian_market_impact": "NEGATIVE",
+      "indian_market_impact": "POSITIVE",
       "global_market_impact": "NEUTRAL",
-      "sector_impact": "NEUTRAL",
-      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
       "positive_drivers": [
-        "Structural multi-year government policy alignment."
+        "Supportive domestic market liquidity aids sector valuation multiples."
       ],
       "negative_drivers": [
-        "Broad market selling pressure may suppress breakout follow-through."
+        "Potential project execution delays."
       ],
       "risks": [
         "Working capital cycle length."
       ],
       "uncertainty": "Offtake volume realization timelines.",
-      "estimated_impact": "Moderate headwind (Market volatility overhang)",
+      "estimated_impact": "Neutral / Wait condition prevailing",
       "confidence": "MEDIUM",
       "evidence": [
-        "Indian Market: BEARISH",
+        "Indian Market: BULLISH",
         "Global Sentiment: NEUTRAL",
         "Trend: NEUTRAL"
       ],
-      "timestamp": "2026-12-18T01:40:58.590102+00:00"
+      "timestamp": "2026-12-20T12:29:05.346590+00:00"
     },
     "OIL.NS": {
       "stock": "OIL.NS",
       "short_symbol": "OIL",
       "name": "Oil India Limited",
       "scheme_relationship": "HIGH",
-      "indian_market_impact": "NEGATIVE",
+      "indian_market_impact": "POSITIVE",
       "global_market_impact": "NEUTRAL",
-      "sector_impact": "NEUTRAL",
-      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
       "positive_drivers": [
-        "Structural multi-year government policy alignment."
+        "Supportive domestic market liquidity aids sector valuation multiples."
       ],
       "negative_drivers": [
-        "Broad market selling pressure may suppress breakout follow-through."
+        "Potential project execution delays."
       ],
       "risks": [
-        "Overhead technical supply / resistance requires volume confirmation."
+        "Working capital cycle length."
       ],
       "uncertainty": "Offtake volume realization timelines.",
-      "estimated_impact": "Moderate headwind (Market volatility overhang)",
+      "estimated_impact": "Neutral / Wait condition prevailing",
       "confidence": "MEDIUM",
       "evidence": [
-        "Indian Market: BEARISH",
+        "Indian Market: BULLISH",
         "Global Sentiment: NEUTRAL",
-        "Trend: BEARISH"
+        "Trend: NEUTRAL"
       ],
-      "timestamp": "2026-12-18T01:40:58.590112+00:00"
+      "timestamp": "2026-12-20T12:29:05.346597+00:00"
     },
     "RELIANCE.NS": {
       "stock": "RELIANCE.NS",
       "short_symbol": "RELIANCE",
       "name": "Reliance Industries",
       "scheme_relationship": "HIGH",
-      "indian_market_impact": "NEGATIVE",
+      "indian_market_impact": "POSITIVE",
       "global_market_impact": "NEUTRAL",
-      "sector_impact": "NEUTRAL",
-      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
       "positive_drivers": [
-        "Structural multi-year government policy alignment."
+        "Supportive domestic market liquidity aids sector valuation multiples."
       ],
       "negative_drivers": [
-        "Broad market selling pressure may suppress breakout follow-through."
+        "Potential project execution delays."
       ],
       "risks": [
         "Working capital cycle length."
       ],
       "uncertainty": "Offtake volume realization timelines.",
-      "estimated_impact": "Moderate headwind (Market volatility overhang)",
+      "estimated_impact": "Neutral / Wait condition prevailing",
       "confidence": "MEDIUM",
       "evidence": [
-        "Indian Market: BEARISH",
+        "Indian Market: BULLISH",
         "Global Sentiment: NEUTRAL",
         "Trend: NEUTRAL"
       ],
-      "timestamp": "2026-12-18T01:40:58.590118+00:00"
+      "timestamp": "2026-12-20T12:29:05.346603+00:00"
     },
     "VEDL.NS": {
       "stock": "VEDL.NS",
       "short_symbol": "VEDL",
       "name": "Vedanta Limited",
       "scheme_relationship": "HIGH",
-      "indian_market_impact": "NEGATIVE",
+      "indian_market_impact": "POSITIVE",
       "global_market_impact": "NEUTRAL",
-      "sector_impact": "NEUTRAL",
-      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
       "positive_drivers": [
-        "Structural multi-year government policy alignment."
+        "Supportive domestic market liquidity aids sector valuation multiples."
       ],
       "negative_drivers": [
-        "Broad market selling pressure may suppress breakout follow-through."
+        "Potential project execution delays."
       ],
       "risks": [
         "Overhead technical supply / resistance requires volume confirmation."
       ],
       "uncertainty": "Offtake volume realization timelines.",
-      "estimated_impact": "Moderate headwind (Market volatility overhang)",
+      "estimated_impact": "Neutral / Wait condition prevailing",
       "confidence": "MEDIUM",
       "evidence": [
-        "Indian Market: BEARISH",
+        "Indian Market: BULLISH",
         "Global Sentiment: NEUTRAL",
         "Trend: BEARISH"
       ],
-      "timestamp": "2026-12-18T01:40:58.590126+00:00"
+      "timestamp": "2026-12-20T12:29:05.346611+00:00"
+    },
+    "ANTHEM.NS": {
+      "stock": "ANTHEM.NS",
+      "short_symbol": "ANTHEM",
+      "name": "Anthem Biosciences",
+      "scheme_relationship": "HIGH",
+      "indian_market_impact": "POSITIVE",
+      "global_market_impact": "NEUTRAL",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+      "positive_drivers": [
+        "Supportive domestic market liquidity aids sector valuation multiples."
+      ],
+      "negative_drivers": [
+        "Potential project execution delays."
+      ],
+      "risks": [
+        "Working capital cycle length."
+      ],
+      "uncertainty": "Offtake volume realization timelines.",
+      "estimated_impact": "Neutral / Wait condition prevailing",
+      "confidence": "MEDIUM",
+      "evidence": [
+        "Indian Market: BULLISH",
+        "Global Sentiment: NEUTRAL",
+        "Trend: BULLISH"
+      ],
+      "timestamp": "2026-12-20T12:29:05.346618+00:00"
+    },
+    "SAILIFE.NS": {
+      "stock": "SAILIFE.NS",
+      "short_symbol": "SAILIFE",
+      "name": "Sai Life Sciences",
+      "scheme_relationship": "HIGH",
+      "indian_market_impact": "POSITIVE",
+      "global_market_impact": "NEUTRAL",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+      "positive_drivers": [
+        "Supportive domestic market liquidity aids sector valuation multiples."
+      ],
+      "negative_drivers": [
+        "Potential project execution delays."
+      ],
+      "risks": [
+        "Working capital cycle length."
+      ],
+      "uncertainty": "Offtake volume realization timelines.",
+      "estimated_impact": "Neutral / Wait condition prevailing",
+      "confidence": "MEDIUM",
+      "evidence": [
+        "Indian Market: BULLISH",
+        "Global Sentiment: NEUTRAL",
+        "Trend: BULLISH"
+      ],
+      "timestamp": "2026-12-20T12:29:05.346626+00:00"
+    },
+    "ACUTAAS.NS": {
+      "stock": "ACUTAAS.NS",
+      "short_symbol": "ACUTAAS",
+      "name": "Acutaas Chemicals",
+      "scheme_relationship": "HIGH",
+      "indian_market_impact": "POSITIVE",
+      "global_market_impact": "NEUTRAL",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+      "positive_drivers": [
+        "Supportive domestic market liquidity aids sector valuation multiples."
+      ],
+      "negative_drivers": [
+        "Potential project execution delays."
+      ],
+      "risks": [
+        "Working capital cycle length."
+      ],
+      "uncertainty": "Offtake volume realization timelines.",
+      "estimated_impact": "Neutral / Wait condition prevailing",
+      "confidence": "MEDIUM",
+      "evidence": [
+        "Indian Market: BULLISH",
+        "Global Sentiment: NEUTRAL",
+        "Trend: BULLISH"
+      ],
+      "timestamp": "2026-12-20T12:29:05.346633+00:00"
+    },
+    "LAURUSLABS.NS": {
+      "stock": "LAURUSLABS.NS",
+      "short_symbol": "LAURUSLABS",
+      "name": "Laurus Labs",
+      "scheme_relationship": "HIGH",
+      "indian_market_impact": "POSITIVE",
+      "global_market_impact": "NEUTRAL",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+      "positive_drivers": [
+        "Supportive domestic market liquidity aids sector valuation multiples."
+      ],
+      "negative_drivers": [
+        "Potential project execution delays."
+      ],
+      "risks": [
+        "Working capital cycle length."
+      ],
+      "uncertainty": "Offtake volume realization timelines.",
+      "estimated_impact": "Neutral / Wait condition prevailing",
+      "confidence": "MEDIUM",
+      "evidence": [
+        "Indian Market: BULLISH",
+        "Global Sentiment: NEUTRAL",
+        "Trend: BULLISH"
+      ],
+      "timestamp": "2026-12-20T12:29:05.346640+00:00"
+    },
+    "NEULANDLAB.NS": {
+      "stock": "NEULANDLAB.NS",
+      "short_symbol": "NEULANDLAB",
+      "name": "Neuland Laboratories",
+      "scheme_relationship": "HIGH",
+      "indian_market_impact": "POSITIVE",
+      "global_market_impact": "NEUTRAL",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+      "positive_drivers": [
+        "Supportive domestic market liquidity aids sector valuation multiples."
+      ],
+      "negative_drivers": [
+        "Potential project execution delays."
+      ],
+      "risks": [
+        "Working capital cycle length."
+      ],
+      "uncertainty": "Offtake volume realization timelines.",
+      "estimated_impact": "Neutral / Wait condition prevailing",
+      "confidence": "MEDIUM",
+      "evidence": [
+        "Indian Market: BULLISH",
+        "Global Sentiment: NEUTRAL",
+        "Trend: BULLISH"
+      ],
+      "timestamp": "2026-12-20T12:29:05.346647+00:00"
+    },
+    "DIVISLAB.NS": {
+      "stock": "DIVISLAB.NS",
+      "short_symbol": "DIVISLAB",
+      "name": "Divi's Laboratories",
+      "scheme_relationship": "HIGH",
+      "indian_market_impact": "POSITIVE",
+      "global_market_impact": "NEUTRAL",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+      "positive_drivers": [
+        "Supportive domestic market liquidity aids sector valuation multiples."
+      ],
+      "negative_drivers": [
+        "Potential project execution delays."
+      ],
+      "risks": [
+        "Working capital cycle length."
+      ],
+      "uncertainty": "Offtake volume realization timelines.",
+      "estimated_impact": "Neutral / Wait condition prevailing",
+      "confidence": "MEDIUM",
+      "evidence": [
+        "Indian Market: BULLISH",
+        "Global Sentiment: NEUTRAL",
+        "Trend: BULLISH"
+      ],
+      "timestamp": "2026-12-20T12:29:05.346654+00:00"
+    },
+    "BLUEJET.NS": {
+      "stock": "BLUEJET.NS",
+      "short_symbol": "BLUEJET",
+      "name": "Blue Jet Healthcare",
+      "scheme_relationship": "HIGH",
+      "indian_market_impact": "POSITIVE",
+      "global_market_impact": "NEUTRAL",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+      "positive_drivers": [
+        "Supportive domestic market liquidity aids sector valuation multiples."
+      ],
+      "negative_drivers": [
+        "Potential project execution delays."
+      ],
+      "risks": [
+        "Overhead technical supply / resistance requires volume confirmation."
+      ],
+      "uncertainty": "Offtake volume realization timelines.",
+      "estimated_impact": "Neutral / Wait condition prevailing",
+      "confidence": "MEDIUM",
+      "evidence": [
+        "Indian Market: BULLISH",
+        "Global Sentiment: NEUTRAL",
+        "Trend: BEARISH"
+      ],
+      "timestamp": "2026-12-20T12:29:05.346661+00:00"
+    },
+    "INNOVACAP.NS": {
+      "stock": "INNOVACAP.NS",
+      "short_symbol": "INNOVACAP",
+      "name": "Innova Captab",
+      "scheme_relationship": "HIGH",
+      "indian_market_impact": "POSITIVE",
+      "global_market_impact": "NEUTRAL",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+      "positive_drivers": [
+        "Supportive domestic market liquidity aids sector valuation multiples."
+      ],
+      "negative_drivers": [
+        "Potential project execution delays."
+      ],
+      "risks": [
+        "Overhead technical supply / resistance requires volume confirmation."
+      ],
+      "uncertainty": "Offtake volume realization timelines.",
+      "estimated_impact": "Neutral / Wait condition prevailing",
+      "confidence": "MEDIUM",
+      "evidence": [
+        "Indian Market: BULLISH",
+        "Global Sentiment: NEUTRAL",
+        "Trend: BEARISH"
+      ],
+      "timestamp": "2026-12-20T12:29:05.346730+00:00"
+    },
+    "SYNGENE.NS": {
+      "stock": "SYNGENE.NS",
+      "short_symbol": "SYNGENE",
+      "name": "Syngene International",
+      "scheme_relationship": "HIGH",
+      "indian_market_impact": "POSITIVE",
+      "global_market_impact": "NEUTRAL",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+      "positive_drivers": [
+        "Supportive domestic market liquidity aids sector valuation multiples."
+      ],
+      "negative_drivers": [
+        "Potential project execution delays."
+      ],
+      "risks": [
+        "Working capital cycle length."
+      ],
+      "uncertainty": "Offtake volume realization timelines.",
+      "estimated_impact": "Neutral / Wait condition prevailing",
+      "confidence": "MEDIUM",
+      "evidence": [
+        "Indian Market: BULLISH",
+        "Global Sentiment: NEUTRAL",
+        "Trend: NEUTRAL"
+      ],
+      "timestamp": "2026-12-20T12:29:05.346737+00:00"
+    },
+    "NAVINFLUOR.NS": {
+      "stock": "NAVINFLUOR.NS",
+      "short_symbol": "NAVINFLUOR",
+      "name": "Navin Fluorine International",
+      "scheme_relationship": "HIGH",
+      "indian_market_impact": "POSITIVE",
+      "global_market_impact": "NEUTRAL",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+      "positive_drivers": [
+        "Supportive domestic market liquidity aids sector valuation multiples."
+      ],
+      "negative_drivers": [
+        "Potential project execution delays."
+      ],
+      "risks": [
+        "Working capital cycle length."
+      ],
+      "uncertainty": "Offtake volume realization timelines.",
+      "estimated_impact": "Neutral / Wait condition prevailing",
+      "confidence": "MEDIUM",
+      "evidence": [
+        "Indian Market: BULLISH",
+        "Global Sentiment: NEUTRAL",
+        "Trend: BULLISH"
+      ],
+      "timestamp": "2026-12-20T12:29:05.346744+00:00"
+    },
+    "SENORES.NS": {
+      "stock": "SENORES.NS",
+      "short_symbol": "SENORES",
+      "name": "Senores Pharmaceuticals",
+      "scheme_relationship": "HIGH",
+      "indian_market_impact": "POSITIVE",
+      "global_market_impact": "NEUTRAL",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+      "positive_drivers": [
+        "Supportive domestic market liquidity aids sector valuation multiples."
+      ],
+      "negative_drivers": [
+        "Potential project execution delays."
+      ],
+      "risks": [
+        "Working capital cycle length."
+      ],
+      "uncertainty": "Offtake volume realization timelines.",
+      "estimated_impact": "Neutral / Wait condition prevailing",
+      "confidence": "MEDIUM",
+      "evidence": [
+        "Indian Market: BULLISH",
+        "Global Sentiment: NEUTRAL",
+        "Trend: NEUTRAL"
+      ],
+      "timestamp": "2026-12-20T12:29:05.346751+00:00"
+    },
+    "GLAND.NS": {
+      "stock": "GLAND.NS",
+      "short_symbol": "GLAND",
+      "name": "Gland Pharma",
+      "scheme_relationship": "HIGH",
+      "indian_market_impact": "POSITIVE",
+      "global_market_impact": "NEUTRAL",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+      "positive_drivers": [
+        "Supportive domestic market liquidity aids sector valuation multiples."
+      ],
+      "negative_drivers": [
+        "Potential project execution delays."
+      ],
+      "risks": [
+        "Working capital cycle length."
+      ],
+      "uncertainty": "Offtake volume realization timelines.",
+      "estimated_impact": "Neutral / Wait condition prevailing",
+      "confidence": "MEDIUM",
+      "evidence": [
+        "Indian Market: BULLISH",
+        "Global Sentiment: NEUTRAL",
+        "Trend: NEUTRAL"
+      ],
+      "timestamp": "2026-12-20T12:29:05.346758+00:00"
+    },
+    "WINDLAS.NS": {
+      "stock": "WINDLAS.NS",
+      "short_symbol": "WINDLAS",
+      "name": "Windlas Biotech",
+      "scheme_relationship": "HIGH",
+      "indian_market_impact": "POSITIVE",
+      "global_market_impact": "NEUTRAL",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+      "positive_drivers": [
+        "Supportive domestic market liquidity aids sector valuation multiples."
+      ],
+      "negative_drivers": [
+        "Potential project execution delays."
+      ],
+      "risks": [
+        "Working capital cycle length."
+      ],
+      "uncertainty": "Offtake volume realization timelines.",
+      "estimated_impact": "Neutral / Wait condition prevailing",
+      "confidence": "MEDIUM",
+      "evidence": [
+        "Indian Market: BULLISH",
+        "Global Sentiment: NEUTRAL",
+        "Trend: NEUTRAL"
+      ],
+      "timestamp": "2026-12-20T12:29:05.346765+00:00"
+    },
+    "AKUMS.NS": {
+      "stock": "AKUMS.NS",
+      "short_symbol": "AKUMS",
+      "name": "Akums Drugs & Pharmaceuticals",
+      "scheme_relationship": "HIGH",
+      "indian_market_impact": "POSITIVE",
+      "global_market_impact": "NEUTRAL",
+      "sector_impact": "POSITIVE",
+      "company_catalyst_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+      "positive_drivers": [
+        "Supportive domestic market liquidity aids sector valuation multiples."
+      ],
+      "negative_drivers": [
+        "Potential project execution delays."
+      ],
+      "risks": [
+        "Working capital cycle length."
+      ],
+      "uncertainty": "Offtake volume realization timelines.",
+      "estimated_impact": "Neutral / Wait condition prevailing",
+      "confidence": "MEDIUM",
+      "evidence": [
+        "Indian Market: BULLISH",
+        "Global Sentiment: NEUTRAL",
+        "Trend: BULLISH"
+      ],
+      "timestamp": "2026-12-20T12:29:05.346772+00:00"
     }
   },
   "market_and_global_sentiment": {
     "section_title": "MARKET & GLOBAL SENTIMENT",
     "indian_market": {
-      "classification": "BEARISH",
-      "score": -15.9,
+      "classification": "BULLISH",
+      "score": 40.4,
       "confidence": "LOW",
       "key_drivers": [
         "UNAVAILABLE"
       ],
       "evidence": [],
       "breadth": {
-        "advances": 3,
-        "declines": 8,
+        "advances": 18,
+        "declines": 7,
         "unchanged": 0,
-        "advance_decline_ratio": 0.38,
-        "positive_breadth_pct": 27.3
+        "advance_decline_ratio": 2.57,
+        "positive_breadth_pct": 72.0
       },
       "sector_rotation": [
         "Bio-Energy and Capital Goods domestic capex cycle active",
@@ -1628,12 +4988,13 @@
     "scheme_impact": {
       "gobardhan": {
         "scheme_name": "GOBARdhan (Galvanizing Organic Bio-Agro Resources Dhan)",
-        "scheme_level_implications": "NEGATIVE",
+        "scheme_level_implications": "POSITIVE",
         "positive_factors": [
-          "Core policy mandates remain statutorily locked."
+          "Constructive domestic equity breadth supports capital raising for project capex.",
+          "Sustained budgetary policy focus on renewable energy transition."
         ],
         "negative_factors": [
-          "Broader domestic market volatility may induce temporary execution delays in private capex."
+          "Execution bottlenecks at state-level permitting remain constant."
         ],
         "uncertainties": [
           "Global commodity price range maintains steady feedstock parity without acute inflation."
@@ -1642,15 +5003,31 @@
       },
       "samudra_manthan": {
         "scheme_name": "Samudra Manthan (National Offshore Exploration Scheme)",
-        "scheme_level_implications": "NEGATIVE",
+        "scheme_level_implications": "POSITIVE",
         "positive_factors": [
-          "Core policy mandates remain statutorily locked."
+          "Constructive domestic capital environment supports substantial upstream offshore capex.",
+          "National energy security priorities accelerate fast-track environmental and block clearances."
         ],
         "negative_factors": [
-          "Domestic market uncertainty may constrain debt syndication for high-risk frontier wells."
+          "Execution bottlenecks at state-level permitting remain constant."
         ],
         "uncertainties": [
           "Global offshore service costs and rig dayrates remain stable across Indian basins."
+        ],
+        "confidence": "MEDIUM"
+      },
+      "pharma_cdmo": {
+        "scheme_name": "Pharma CDMO, CRDMO & CMO",
+        "scheme_level_implications": "POSITIVE",
+        "positive_factors": [
+          "Constructive domestic equity breadth supports capital raising for project capex.",
+          "Sustained budgetary policy focus on renewable energy transition."
+        ],
+        "negative_factors": [
+          "Execution bottlenecks at state-level permitting remain constant."
+        ],
+        "uncertainties": [
+          "Global commodity price range maintains steady feedstock parity without acute inflation."
         ],
         "confidence": "MEDIUM"
       }
@@ -1658,102 +5035,228 @@
     "watchlist_impact": {
       "PRAJIND.NS": {
         "relevant_stock": "PRAJIND.NS",
-        "sector_effect": "NEUTRAL",
+        "sector_effect": "POSITIVE",
         "scheme_effect": "HIGH",
         "global_effect": "NEUTRAL",
-        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
         "confidence": "MEDIUM",
-        "estimated_impact": "Moderate headwind (Market volatility overhang)"
+        "estimated_impact": "Neutral / Wait condition prevailing"
       },
       "TRUALT.NS": {
         "relevant_stock": "TRUALT.NS",
-        "sector_effect": "NEUTRAL",
+        "sector_effect": "POSITIVE",
         "scheme_effect": "HIGH",
         "global_effect": "NEUTRAL",
-        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
         "confidence": "MEDIUM",
-        "estimated_impact": "Moderate headwind (Market volatility overhang)"
+        "estimated_impact": "Neutral / Wait condition prevailing"
       },
       "IONEXCHANG.NS": {
         "relevant_stock": "IONEXCHANG.NS",
-        "sector_effect": "NEUTRAL",
+        "sector_effect": "POSITIVE",
         "scheme_effect": "HIGH",
         "global_effect": "NEUTRAL",
-        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
         "confidence": "MEDIUM",
-        "estimated_impact": "Moderate headwind (Market volatility overhang)"
+        "estimated_impact": "Neutral / Wait condition prevailing"
       },
       "WABAG.NS": {
         "relevant_stock": "WABAG.NS",
-        "sector_effect": "NEUTRAL",
+        "sector_effect": "POSITIVE",
         "scheme_effect": "HIGH",
         "global_effect": "NEUTRAL",
-        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
         "confidence": "MEDIUM",
-        "estimated_impact": "Moderate headwind (Market volatility overhang)"
+        "estimated_impact": "Neutral / Wait condition prevailing"
       },
       "KIRLPNU.NS": {
         "relevant_stock": "KIRLPNU.NS",
-        "sector_effect": "NEUTRAL",
+        "sector_effect": "POSITIVE",
         "scheme_effect": "HIGH",
         "global_effect": "NEUTRAL",
-        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
         "confidence": "MEDIUM",
-        "estimated_impact": "Moderate headwind (Market volatility overhang)"
+        "estimated_impact": "Neutral / Wait condition prevailing"
       },
       "GAIL.NS": {
         "relevant_stock": "GAIL.NS",
-        "sector_effect": "NEUTRAL",
+        "sector_effect": "POSITIVE",
         "scheme_effect": "HIGH",
         "global_effect": "NEUTRAL",
-        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+        "company_specific_interaction": "Active catalyst (Upcoming dividend this week, Dec 21-25: PSU GAIL, Bambino to...) operates alongside BULLISH market backdrop.",
         "confidence": "MEDIUM",
-        "estimated_impact": "Moderate headwind (Market volatility overhang)"
+        "estimated_impact": "Potentially supportive (Catalyst + Domestic Tailwind)"
       },
       "IOC.NS": {
         "relevant_stock": "IOC.NS",
-        "sector_effect": "NEUTRAL",
+        "sector_effect": "POSITIVE",
         "scheme_effect": "HIGH",
         "global_effect": "NEUTRAL",
-        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
         "confidence": "MEDIUM",
-        "estimated_impact": "Moderate headwind (Market volatility overhang)"
+        "estimated_impact": "Neutral / Wait condition prevailing"
       },
       "ONGC.NS": {
         "relevant_stock": "ONGC.NS",
-        "sector_effect": "NEUTRAL",
+        "sector_effect": "POSITIVE",
         "scheme_effect": "HIGH",
         "global_effect": "NEUTRAL",
-        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
         "confidence": "MEDIUM",
-        "estimated_impact": "Moderate headwind (Market volatility overhang)"
+        "estimated_impact": "Neutral / Wait condition prevailing"
       },
       "OIL.NS": {
         "relevant_stock": "OIL.NS",
-        "sector_effect": "NEUTRAL",
+        "sector_effect": "POSITIVE",
         "scheme_effect": "HIGH",
         "global_effect": "NEUTRAL",
-        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
         "confidence": "MEDIUM",
-        "estimated_impact": "Moderate headwind (Market volatility overhang)"
+        "estimated_impact": "Neutral / Wait condition prevailing"
       },
       "RELIANCE.NS": {
         "relevant_stock": "RELIANCE.NS",
-        "sector_effect": "NEUTRAL",
+        "sector_effect": "POSITIVE",
         "scheme_effect": "HIGH",
         "global_effect": "NEUTRAL",
-        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
         "confidence": "MEDIUM",
-        "estimated_impact": "Moderate headwind (Market volatility overhang)"
+        "estimated_impact": "Neutral / Wait condition prevailing"
       },
       "VEDL.NS": {
         "relevant_stock": "VEDL.NS",
-        "sector_effect": "NEUTRAL",
+        "sector_effect": "POSITIVE",
         "scheme_effect": "HIGH",
         "global_effect": "NEUTRAL",
-        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BEARISH sector trend.",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
         "confidence": "MEDIUM",
-        "estimated_impact": "Moderate headwind (Market volatility overhang)"
+        "estimated_impact": "Neutral / Wait condition prevailing"
+      },
+      "ANTHEM.NS": {
+        "relevant_stock": "ANTHEM.NS",
+        "sector_effect": "POSITIVE",
+        "scheme_effect": "HIGH",
+        "global_effect": "NEUTRAL",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+        "confidence": "MEDIUM",
+        "estimated_impact": "Neutral / Wait condition prevailing"
+      },
+      "SAILIFE.NS": {
+        "relevant_stock": "SAILIFE.NS",
+        "sector_effect": "POSITIVE",
+        "scheme_effect": "HIGH",
+        "global_effect": "NEUTRAL",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+        "confidence": "MEDIUM",
+        "estimated_impact": "Neutral / Wait condition prevailing"
+      },
+      "ACUTAAS.NS": {
+        "relevant_stock": "ACUTAAS.NS",
+        "sector_effect": "POSITIVE",
+        "scheme_effect": "HIGH",
+        "global_effect": "NEUTRAL",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+        "confidence": "MEDIUM",
+        "estimated_impact": "Neutral / Wait condition prevailing"
+      },
+      "LAURUSLABS.NS": {
+        "relevant_stock": "LAURUSLABS.NS",
+        "sector_effect": "POSITIVE",
+        "scheme_effect": "HIGH",
+        "global_effect": "NEUTRAL",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+        "confidence": "MEDIUM",
+        "estimated_impact": "Neutral / Wait condition prevailing"
+      },
+      "NEULANDLAB.NS": {
+        "relevant_stock": "NEULANDLAB.NS",
+        "sector_effect": "POSITIVE",
+        "scheme_effect": "HIGH",
+        "global_effect": "NEUTRAL",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+        "confidence": "MEDIUM",
+        "estimated_impact": "Neutral / Wait condition prevailing"
+      },
+      "DIVISLAB.NS": {
+        "relevant_stock": "DIVISLAB.NS",
+        "sector_effect": "POSITIVE",
+        "scheme_effect": "HIGH",
+        "global_effect": "NEUTRAL",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+        "confidence": "MEDIUM",
+        "estimated_impact": "Neutral / Wait condition prevailing"
+      },
+      "BLUEJET.NS": {
+        "relevant_stock": "BLUEJET.NS",
+        "sector_effect": "POSITIVE",
+        "scheme_effect": "HIGH",
+        "global_effect": "NEUTRAL",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+        "confidence": "MEDIUM",
+        "estimated_impact": "Neutral / Wait condition prevailing"
+      },
+      "INNOVACAP.NS": {
+        "relevant_stock": "INNOVACAP.NS",
+        "sector_effect": "POSITIVE",
+        "scheme_effect": "HIGH",
+        "global_effect": "NEUTRAL",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+        "confidence": "MEDIUM",
+        "estimated_impact": "Neutral / Wait condition prevailing"
+      },
+      "SYNGENE.NS": {
+        "relevant_stock": "SYNGENE.NS",
+        "sector_effect": "POSITIVE",
+        "scheme_effect": "HIGH",
+        "global_effect": "NEUTRAL",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+        "confidence": "MEDIUM",
+        "estimated_impact": "Neutral / Wait condition prevailing"
+      },
+      "NAVINFLUOR.NS": {
+        "relevant_stock": "NAVINFLUOR.NS",
+        "sector_effect": "POSITIVE",
+        "scheme_effect": "HIGH",
+        "global_effect": "NEUTRAL",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+        "confidence": "MEDIUM",
+        "estimated_impact": "Neutral / Wait condition prevailing"
+      },
+      "SENORES.NS": {
+        "relevant_stock": "SENORES.NS",
+        "sector_effect": "POSITIVE",
+        "scheme_effect": "HIGH",
+        "global_effect": "NEUTRAL",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+        "confidence": "MEDIUM",
+        "estimated_impact": "Neutral / Wait condition prevailing"
+      },
+      "GLAND.NS": {
+        "relevant_stock": "GLAND.NS",
+        "sector_effect": "POSITIVE",
+        "scheme_effect": "HIGH",
+        "global_effect": "NEUTRAL",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+        "confidence": "MEDIUM",
+        "estimated_impact": "Neutral / Wait condition prevailing"
+      },
+      "WINDLAS.NS": {
+        "relevant_stock": "WINDLAS.NS",
+        "sector_effect": "POSITIVE",
+        "scheme_effect": "HIGH",
+        "global_effect": "NEUTRAL",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+        "confidence": "MEDIUM",
+        "estimated_impact": "Neutral / Wait condition prevailing"
+      },
+      "AKUMS.NS": {
+        "relevant_stock": "AKUMS.NS",
+        "sector_effect": "POSITIVE",
+        "scheme_effect": "HIGH",
+        "global_effect": "NEUTRAL",
+        "company_specific_interaction": "No immediate single-stock filing; price driven primarily by BULLISH sector trend.",
+        "confidence": "MEDIUM",
+        "estimated_impact": "Neutral / Wait condition prevailing"
       }
     }
   },
@@ -1779,10 +5282,44 @@
     "business_standard_energy": "OK",
     "mint_energy": "OK",
     "offshore_technology": "OK",
-    "legacy_dgh_archive": "OK"
+    "legacy_dgh_archive": "OK",
+    "usfda_warning_letters": "OK",
+    "usfda_recalls_medwatch": "OK",
+    "us_federal_register_biosecure": "OK",
+    "nse_pharma_announcements": "OK",
+    "bse_pharma_announcements": "OK",
+    "pib_dop_dgtr": "OK",
+    "dop_portal": "OK",
+    "dgtr_anti_dumping": "OK",
+    "et_pharma_rss": "OK",
+    "mint_markets_rss": "OK",
+    "bs_pharma_rss": "OK",
+    "fe_markets_rss": "OK",
+    "reuters_healthcare_rss": "OK"
   },
   "source_health_records": [],
-  "events": [],
+  "events": [
+    {
+      "scheme_id": "pharma_cdmo",
+      "month": "2027-01",
+      "period": "2027-01",
+      "fiscal_quarter": "Q4 FY27",
+      "event": "OMB BIOSECURE BCC list fallout (WuXi AppTec/Biologics/XDC binary trigger).",
+      "scheduled": true,
+      "persistent": true,
+      "category": "SCHEDULED_TIMELINE_CATALYST"
+    },
+    {
+      "scheme_id": "pharma_cdmo",
+      "month": "2027-01",
+      "period": "2027-01",
+      "fiscal_quarter": "Q4 FY27",
+      "event": "Early Q3 FY27 results (Laurus, Syngene, Acutaas, Blue Jet, Navin).",
+      "scheduled": true,
+      "persistent": true,
+      "category": "SCHEDULED_TIMELINE_CATALYST"
+    }
+  ],
   "is_degraded": false,
   "quality_gate_status": "PASS",
   "quality_gate_violations": []

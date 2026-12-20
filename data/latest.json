@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T01:39:04.436956+00:00",
+  "generated_at": "2026-12-20T12:25:46.178116+00:00",
   "catalysts": [],
   "setups": [],
   "source_errors": [
@@ -22,6 +22,30 @@
     {
       "source": "ingestion::Financial Express (markets)",
       "error": "Failed to access Financial Express (markets): 403 Client Error: Forbidden for url: https://www.financialexpress.com/market/"
+    },
+    {
+      "source": "ingestion::NSE block deals",
+      "error": "Expecting value: line 2 column 1 (char 1)"
+    },
+    {
+      "source": "ingestion::BSE bulk deals",
+      "error": "403 Client Error: Forbidden for url: https://api.bseindia.com/BseIndiaAPI/api/BulkDeals/w?Group=&Date=&Segment=&Scripcode="
+    },
+    {
+      "source": "ingestion::NSE announcements (tenders/contracts)",
+      "error": "404 Client Error: Not Found for url: https://www.nseindia.in/not-found"
+    },
+    {
+      "source": "ingestion::BSE announcements (tenders/contracts)",
+      "error": "403 Client Error: Forbidden for url: https://api.bseindia.com/BseIndiaAPI/api/Announcements/w?pageno=1"
+    },
+    {
+      "source": "ingestion::Financial Express (markets)",
+      "error": "Failed to access Financial Express (markets): 403 Client Error: Forbidden for url: https://www.financialexpress.com/market/"
+    },
+    {
+      "source": "ingestion::coordinator::pharma_cdmo::dop_portal",
+      "error": "HTTPSConnectionPool(host='pharmaceuticals.gov.in', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='pharmaceuticals.gov.in', port=4"
     }
   ],
   "summary": "0 material catalysts and 0 setups generated."
