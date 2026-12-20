@@ -150,7 +150,7 @@ def _catalyst_matches_stock(cat: Any, norm_ticker: str, stock_meta: Optional[Dic
     if cat_sym and cat_sym == norm_ticker:
         return True
 
-    headline = str(_extract_catalyst_field(cat, "headline", "") or _extract_catalyst_field(cat, "title", "") or "").lower()
+    headline = str(_extract_catalyst_field(cat, "headline", "") or _extract_catalyst_field(cat, "title", "") or _extract_catalyst_field(cat, "catalyst_name", "") or "").lower()
     rationale = str(_extract_catalyst_field(cat, "rationale", "") or "").lower()
     combined = f"{headline} {rationale}"
     return any(t in combined for t in tokens if len(t) >= 4)
@@ -164,6 +164,7 @@ def _has_data_integrity_issue(cat: Any) -> bool:
     if obs_type == "data_integrity":
         return True
     text = " ".join([
+        str(_extract_catalyst_field(cat, "catalyst_name", "") or ""),
         str(_extract_catalyst_field(cat, "headline", "") or ""),
         str(_extract_catalyst_field(cat, "title", "") or ""),
         str(_extract_catalyst_field(cat, "rationale", "") or ""),
@@ -249,8 +250,9 @@ def cdmo_setup_safety_gate(
     stock_meta = _find_stock_in_memory(symbol, mem)
 
     # Filter Catalyst dataclass objects through resolve_active_catalysts so resolved 483s don't trigger!
+    # Skip resolve_active_catalysts for CatalystImpact objects from Stage2Pipeline (lack catalyst_type/published_at).
     raw_cats = list(active_catalysts or [])
-    if raw_cats and all(not isinstance(c, dict) for c in raw_cats):
+    if raw_cats and all(not isinstance(c, dict) and hasattr(c, "catalyst_type") and hasattr(c, "category") for c in raw_cats):
         ref_dt = datetime(current.year, current.month, current.day, 12, 0, tzinfo=timezone.utc)
         resolved_cats = resolve_active_catalysts(raw_cats, reference_time=ref_dt)
     else:
@@ -263,6 +265,23 @@ def cdmo_setup_safety_gate(
     has_commissioning_cat = False
     for cat in stock_cats:
         cat_type = str(_extract_catalyst_field(cat, "catalyst_type", "") or _extract_catalyst_field(cat, "category", "")).strip().upper()
+        if not cat_type or cat_type == "GENERAL MARKET":
+            raw_cat_text = " ".join([
+                str(_extract_catalyst_field(cat, "catalyst_name", "") or ""),
+                str(_extract_catalyst_field(cat, "headline", "") or ""),
+                str(_extract_catalyst_field(cat, "rationale", "") or ""),
+            ]).lower()
+            if (
+                "warning letter" in raw_cat_text
+                or "import alert" in raw_cat_text
+                or "official action indicated" in raw_cat_text
+                or " oai" in raw_cat_text
+            ):
+                cat_type = "USFDA_WL_OR_OAI"
+            elif "form 483" in raw_cat_text or "483 observation" in raw_cat_text:
+                cat_type = "USFDA_FORM_483"
+            elif "commissioning" in raw_cat_text or "commercial supplies" in raw_cat_text:
+                cat_type = "PLANT_COMMISSIONING"
         if cat_type == "USFDA_WL_OR_OAI":
             result.update({
                 "status": "BLOCKED",

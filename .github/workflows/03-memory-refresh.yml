@@ -1,10 +1,6 @@
 name: 03 Memory Refresh
 
 on:
-  workflow_run:
-    workflows: ["02 Intelligence Engine"]
-    types:
-      - completed
   workflow_dispatch:
 
 permissions:
@@ -14,7 +10,7 @@ jobs:
   memory:
     name: Build Fast Intelligence Snapshot
     runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     steps:
       - uses: actions/checkout@v4
         with:

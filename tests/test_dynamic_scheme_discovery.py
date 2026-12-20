@@ -250,32 +250,35 @@ def test_admin_approval_adds_stock_to_scheme_and_retrieval(discovery_store):
     )
     discovery_store.save_proposal(proposal)
 
-    # Approve as admin
-    approved_stock = discovery_store.approve_proposal("PROP-GOB-ADVAIT-TEST", admin_id="super_admin")
-    assert approved_stock is not None
-    assert approved_stock.symbol == "ADVAIT.NS"
+    # Approve as admin (always clean up global GOBARDHAN_CONFIG.watchlist afterwards)
+    try:
+        approved_stock = discovery_store.approve_proposal("PROP-GOB-ADVAIT-TEST", admin_id="super_admin")
+        assert approved_stock is not None
+        assert approved_stock.symbol == "ADVAIT.NS"
 
-    # Verify state in database
-    updated_prop = discovery_store.get_proposal("PROP-GOB-ADVAIT-TEST")
-    assert updated_prop.status == "APPROVED"
-    assert updated_prop.resolved_by == "super_admin"
+        # Verify state in database
+        updated_prop = discovery_store.get_proposal("PROP-GOB-ADVAIT-TEST")
+        assert updated_prop.status == "APPROVED"
+        assert updated_prop.resolved_by == "super_admin"
 
-    # Verify stock is now in SchemeRegistry watchlist
-    assert scfg.is_company_in_universe("ADVAIT.NS") is True
-    assert scfg.get_stock("ADVAIT.NS") is not None
-    assert len(scfg.watchlist) == initial_count + 1
+        # Verify stock is now in SchemeRegistry watchlist
+        assert scfg.is_company_in_universe("ADVAIT.NS") is True
+        assert scfg.get_stock("ADVAIT.NS") is not None
+        assert len(scfg.watchlist) == initial_count + 1
 
-    # Verify FastIntelligenceRetriever immediately resolves it
-    retriever = FastIntelligenceRetriever()
-    comp = retriever.get_company("ADVAIT", scheme_id="gobardhan")
-    assert comp is not None
-    assert comp.name == "Advait Infratech"
-    assert comp.scheme_id == "gobardhan"
+        # Verify FastIntelligenceRetriever immediately resolves it
+        retriever = FastIntelligenceRetriever()
+        comp = retriever.get_company("ADVAIT", scheme_id="gobardhan")
+        assert comp is not None
+        assert comp.name == "Advait Infratech"
+        assert comp.scheme_id == "gobardhan"
 
-    # Verify it appears in get_watchlist
-    wl = retriever.get_watchlist(scheme_id="gobardhan")
-    symbols_in_wl = [c.symbol for c in wl]
-    assert "ADVAIT.NS" in symbols_in_wl
+        # Verify it appears in get_watchlist
+        wl = retriever.get_watchlist(scheme_id="gobardhan")
+        symbols_in_wl = [c.symbol for c in wl]
+        assert "ADVAIT.NS" in symbols_in_wl
+    finally:
+        scfg.watchlist[:] = [s for s in scfg.watchlist if s.symbol != "ADVAIT.NS"]
 
 
 def test_admin_rejection_does_not_add_to_watchlist(discovery_store):

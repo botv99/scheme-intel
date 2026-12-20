@@ -220,9 +220,13 @@ class FastIntelligenceRetriever:
                         seen_bases.add(base)
                         matched.append(c)
 
-        # 2. Add any SchemeRegistry watchlist members (including newly approved dynamic additions)
+        # 2. Fallback to full SchemeRegistry watchlist when snapshot has no companies for this scheme;
+        # otherwise only merge newly approved dynamic discovery stocks so mock snapshots stay isolated.
         if scfg.watchlist:
+            snapshot_has_scheme_companies = bool(matched)
             for s in scfg.watchlist:
+                if snapshot_has_scheme_companies and s.source != "Scheme Intel Dynamic Discovery Engine":
+                    continue
                 base = s.symbol.split(".")[0].upper()
                 if base not in seen_bases:
                     seen_bases.add(base)

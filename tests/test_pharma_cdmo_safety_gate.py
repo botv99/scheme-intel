@@ -205,3 +205,25 @@ def test_rule6_concentration_and_ksm_badges():
             current_date="2026-12-20",
         )
         assert any(snippet in b for b in gated["risk_badges"]), f"Missing '{snippet}' badge for {sym}: {gated['risk_badges']}"
+
+
+def test_live_stage2_catalyst_impact_triggers_usfda_circuit_breaker():
+    from scheme_intel.stage2.models import CatalystImpact
+
+    memory = load_pharma_cdmo_memory()
+    impact_wl = CatalystImpact(
+        catalyst_name="Divi's Laboratories receives USFDA Warning Letter",
+        company="Divi's Laboratories",
+        beneficiary_type="Direct",
+        strength=90,
+        rationale="USFDA Warning Letter issued for manufacturing facility.",
+    )
+    gated = cdmo_setup_safety_gate(
+        symbol="DIVISLAB.NS",
+        setup_dict={"status": "QUALIFIED_SETUP"},
+        memory=memory,
+        active_catalysts=[impact_wl],
+        current_date="2026-12-20",
+    )
+    assert gated["status"] == "BLOCKED"
+    assert gated["reason"] == "Active USFDA Regulatory Risk"

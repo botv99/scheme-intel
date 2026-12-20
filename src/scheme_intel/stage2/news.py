@@ -160,9 +160,7 @@ class NewsEngine:
                         "summary": cat.headline if hasattr(cat, "headline") else cat.get("headline", ""),
                         "published_at": cat.published_at if hasattr(cat, "published_at") else cat.get("published_at"),
                     })
-                if live_items:
-                    return live_items
-           except Exception as e:
+            except Exception as e:
                 logger.debug("Stage 1 database news lookup unavailable (%s)", e)
 
             # Always merge data/ingested.json news and announcements (includes pharma_cdmo feeds)
