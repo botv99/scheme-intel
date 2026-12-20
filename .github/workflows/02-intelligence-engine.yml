@@ -50,11 +50,17 @@ jobs:
           OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
           LLM_PROVIDER_ORDER: ${{ vars.LLM_PROVIDER_ORDER || secrets.LLM_PROVIDER_ORDER || '' }}
           PYTHONPATH: src
+      - name: Build Fast Intelligence Snapshot with fresh Stage 2 DB
+        run: |
+          python -c "from scheme_intel.intelligence_memory.builder import IntelligenceSnapshotBuilder; b = IntelligenceSnapshotBuilder(); path = b.build_and_save(); print(f'Saved fresh Stage 2 intelligence snapshot: {path}')"
+        env:
+          PYTHONPATH: src
       - name: Store updated intelligence & performance snapshots
         run: |
           git config user.name "scheme-intel[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f data/latest.json
+          git add -f data/intelligence/latest.json
           git add -f data/performance/latest.json data/performance/latest.md
           git checkout -- . || true
           git diff --cached --quiet || (git commit -m "chore(intelligence): update trade setups and performance reports [skip ci]" && git push)

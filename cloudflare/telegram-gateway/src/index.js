@@ -667,20 +667,35 @@ export default {
             replyMarkup = getBackAndSwitchKeyboard(currentScheme);
             break;
           case IntentType.RESEARCH_PROMPT: {
-            const schemeName = currentScheme === "samudra_manthan" ? "Samudra Manthan" : "Gobardhan";
+            const schemeName =
+              currentScheme === "pharma_cdmo"
+                ? "Pharma CDMO"
+                : (currentScheme === "samudra_manthan" ? "Samudra Manthan" : "Gobardhan");
+            const exampleQuery =
+              currentScheme === "pharma_cdmo"
+                ? `\`/research Analyze BIOSECURE Act impact on Divi's Laboratories and Sai Life\``
+                : (currentScheme === "samudra_manthan"
+                  ? `\`/research Analyze ONGC deepwater block allocations in KG basin\``
+                  : `\`/research Analyze CBG blending mandate impact on Praj\``);
             replyText =
               `🔬 *${schemeName.toUpperCase()} RESEARCH*\n\n` +
               `To submit a deep policy or company investigation, use:\n` +
               `\`/research <your question>\`\n\n` +
               `Example:\n` +
-              (currentScheme === "samudra_manthan"
-                ? `\`/research Analyze ONGC deepwater block allocations in KG basin\``
-                : `\`/research Analyze CBG blending mandate impact on Praj\``);
+              exampleQuery;
             replyMarkup = getBackAndSwitchKeyboard(currentScheme);
             break;
           }
           case IntentType.INTELLIGENCE_LOOKUP: {
-            if (currentScheme === "samudra_manthan") {
+            if (currentScheme === "pharma_cdmo") {
+              replyText =
+                `📰 *PHARMA CDMO INTELLIGENCE*\n\n` +
+                `• *Modalities Focus:* Peptides, ADCs, Oligonucleotides, GLP-1, Biologics\n` +
+                `• *Regulatory Tracking:* USFDA Warning Letters, Form 483, EIR & Federal Register BIOSECURE\n` +
+                `• *Trade & KSM:* India-US Interim Pact, UK CETA, Canada CEPA, EU FTA & Bulk Drug PLI\n` +
+                `• *Fast Commands:* \`/moat SYMBOL\` | \`/timeline\` | \`/blockers\`\n\n` +
+                `_Source redundancy enabled via USFDA, Federal Register, DoP/DGTR, and NSE/BSE filings._`;
+            } else if (currentScheme === "samudra_manthan") {
               replyText =
                 `📰 *SAMUDRA MANTHAN INTELLIGENCE*\n\n` +
                 `• *OALP Round IX:* Deepwater block bids evaluating offshore commitments\n` +
@@ -704,7 +719,7 @@ export default {
             replyText =
               `💚 *System Health: READY*\n\n` +
               `• Gateway: Cloudflare Worker\n` +
-              `• Scheme: ${currentScheme === "samudra_manthan" ? "🌊 Samudra Manthan" : "🌱 Gobardhan"}\n` +
+              `• Scheme: ${currentScheme === "pharma_cdmo" ? "💊 Pharma CDMO" : (currentScheme === "samudra_manthan" ? "🌊 Samudra Manthan" : "🌱 Gobardhan")}\n` +
               `• Snapshot ID: \`${snapshot.snapshot_id}\`\n` +
               `• Status: ${isStale ? "⚠️ STALE (>26h)" : "🟢 FRESH"}\n` +
               `• Authorized Stocks: ${Object.keys(snapshot.companies || {}).length}\n` +
@@ -804,7 +819,7 @@ export default {
             break;
           }
           case IntentType.SCHEME_LOOKUP:
-            replyText = renderSchemesCard(snapshot, isStale);
+            replyText = renderSchemesCard(snapshot, isStale, currentScheme);
             replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
           case IntentType.PERFORMANCE_LOOKUP:

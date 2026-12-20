@@ -160,3 +160,73 @@ def test_ingest_merge_preserves_existing_stocks():
     assert by_sym == {"PRAJIND.NS": 500.0, "BLUEJET.NS": 750.0}
     assert len(merged["announcements"]) == 2
     assert len(merged["news"]) == 2
+
+
+def test_stage2_pipeline_tags_pharma_cdmo_scheme_id(tmp_path):
+    from scheme_intel.stage2.pipeline import Stage2Pipeline
+    from scheme_intel.stage2.providers.mock import MockProvider
+
+    cfg_path = str(Path(__file__).resolve().parents[1] / "config" / "pharma_cdmo.yaml")
+    pipe = Stage2Pipeline(
+        provider=MockProvider(),
+        db_path=tmp_path / "stage2_pharma.db",
+        config_path=cfg_path,
+        mode="mock",
+        scheme_id="pharma_cdmo",
+    )
+    res = pipe.run(session_date="2026-12-20", dry_run=False, send=False)
+    setups = res["setups"]
+    assert len(setups) == 14
+    assert all(s.scheme_id == "pharma_cdmo" for s in setups)
+
+    persisted = pipe.db.list_setups(scheme_id="pharma_cdmo")
+    assert len(persisted) == 14
+    assert all(s.scheme_id == "pharma_cdmo" for s in persisted)
+    # Zero leakage into gobardhan partition
+    assert pipe.db.list_setups(scheme_id="gobardhan") == []
+
+
+def test_ingest_merges_coordinator_events_for_pharma_cdmo(tmp_path):
+    from scheme_intel import ingest as ingest_mod
+    from scheme_intel.ingestion.models import NormalizedSchemeEvent, SchemeIngestionBatch
+
+    fake_event = NormalizedSchemeEvent(
+        event_id="EVT-USFDA-TEST-01",
+        scheme_id="pharma_cdmo",
+        source_id="usfda_warning_letters",
+        event_type="REGULATORY_POLICY",
+        title="USFDA issues Warning Letter update",
+        content="Detailed FDA regulatory text",
+        summary="Summary of FDA letter",
+        published_at="2026-12-20T01:00:00+00:00",
+        retrieved_at="2026-12-20T01:05:00+00:00",
+        url="https://www.fda.gov/warning-letters/test",
+    )
+    fake_batch = SchemeIngestionBatch(
+        scheme_id="pharma_cdmo",
+        run_id="RUN-TEST",
+        timestamp="2026-12-20T01:05:00+00:00",
+        events=[fake_event],
+    )
+
+    fake_root = tmp_path
+    (fake_root / "config").mkdir()
+    (fake_root / "config" / "pharma_cdmo.yaml").write_text("stocks: []\n", encoding="utf-8")
+
+    with patch.object(ingest_mod, "ROOT", fake_root), \
+         patch.object(ingest_mod, "load_config", return_value={"stocks": []}), \
+         patch.object(ingest_mod, "collect_prices", return_value=[]), \
+         patch.object(ingest_mod, "collect_exchange_activity", return_value=([], [], [])), \
+         patch.object(ingest_mod, "collect_news", return_value=([], [])), \
+         patch("scheme_intel.ingestion.coordinator.SchemeIngestionCoordinator.ingest_scheme", return_value=fake_batch):
+        report = ingest_mod.ingest(include_schemes=["pharma_cdmo"])
+
+    saved = json.loads((fake_root / "data" / "ingested.json").read_text(encoding="utf-8"))
+    assert len(saved["news"]) == 1
+    item = saved["news"][0]
+    assert item["title"] == "USFDA issues Warning Letter update"
+    assert item["url"] == "https://www.fda.gov/warning-letters/test"
+    assert item["source"] == "usfda_warning_letters"
+    assert item["published_at"] == "2026-12-20T01:00:00+00:00"
+    assert item["summary"] == "Summary of FDA letter"
+    assert item["scheme_id"] == "pharma_cdmo"

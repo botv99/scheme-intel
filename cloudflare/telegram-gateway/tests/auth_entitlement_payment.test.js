@@ -17,7 +17,18 @@ import { RazorpayProvider } from "../src/payments/razorpay.js";
 import { handlePaymentWebhook } from "../src/payments/webhook.js";
 import { handleAdminCommand } from "../src/admin.js";
 import { resolveIntent, IntentType, ExecutionPath } from "../src/resolver.js";
-import { renderMoatCard, renderTimelineCard, renderBlockersCard } from "../src/snapshot.js";
+import {
+  renderMoatCard,
+  renderTimelineCard,
+  renderBlockersCard,
+  renderWatchlistCard,
+  renderSchemesCard,
+  renderSchemesSelectMenu,
+  getSchemesInlineKeyboard,
+  renderSchemeHeaderMenu,
+  getSchemeInlineKeyboard,
+  getActivationSuccessKeyboard,
+} from "../src/snapshot.js";
 
 // Helper to construct test environment
 function makeTestEnv(overrides = {}) {
@@ -1331,6 +1342,89 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
       assert.equal(sentMessages.length, 1);
       assert.match(sentMessages[0].text, /LOCKED|ACCESS|RESTRICTED|SUBSCRIBE/i);
       assert.ok(!sentMessages[0].text.includes("Debtor days (187)"));
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  test("29. /switch pharma_cdmo (and aliases) + menus/keyboards include pharma_cdmo", async () => {
+    for (const cmd of ["/switch pharma_cdmo", "/switch pharma", "/switch cdmo"]) {
+      const r = resolveIntent(cmd, "gobardhan");
+      assert.equal(r.intentType, IntentType.SWITCH_SCHEME);
+      assert.equal(r.schemeId, "pharma_cdmo");
+      assert.equal(r.targetScheme, "pharma_cdmo");
+    }
+
+    const selectMenu = renderSchemesSelectMenu(["gobardhan", "samudra_manthan", "pharma_cdmo"]);
+    assert.match(selectMenu, /Pharma CDMO/i);
+    const selectKb = getSchemesInlineKeyboard(["gobardhan", "samudra_manthan", "pharma_cdmo"]);
+    assert.ok(selectKb.inline_keyboard.flat().some((b) => b.callback_data === "scheme_select:pharma_cdmo"));
+
+    const header = renderSchemeHeaderMenu("pharma_cdmo", true);
+    assert.match(header, /PHARMA CDMO/i);
+    assert.match(header, /Peptides, ADCs, Oligos, GLP-1/i);
+    assert.ok(!/GOBARDHAN|SATAT|CBG/i.test(header));
+
+    const schemeKb = getSchemeInlineKeyboard("pharma_cdmo");
+    const callbacks = schemeKb.inline_keyboard.flat().map((b) => b.callback_data);
+    assert.ok(callbacks.includes("/timeline"));
+    assert.ok(callbacks.includes("/blockers"));
+
+    const actKb = getActivationSuccessKeyboard(["pharma_cdmo"]);
+    assert.ok(actKb.inline_keyboard.flat().some((b) => b.text.includes("Pharma CDMO") && b.callback_data === "scheme_select:pharma_cdmo"));
+  });
+
+  test("30. /watchlist, /scheme pharma_cdmo, and /health in pharma_cdmo never leak Gobardhan text", async () => {
+    const snap = makePharmaSnapshot();
+    snap.companies = {
+      "PRAJIND.NS": { symbol: "PRAJIND.NS", short_symbol: "PRAJIND", name: "Praj Industries", scheme_id: "gobardhan", price: 500, status: "WAIT" },
+      "DIVISLAB.NS": { symbol: "DIVISLAB.NS", short_symbol: "DIVISLAB", name: "Divi's Laboratories", scheme_id: "pharma_cdmo", price: 5900, status: "WAIT" },
+      "BLUEJET.NS": { symbol: "BLUEJET.NS", short_symbol: "BLUEJET", name: "Blue Jet Healthcare", scheme_id: "pharma_cdmo", price: 780, status: "WAIT" },
+    };
+
+    const wl = renderWatchlistCard(snap, "pharma_cdmo", false);
+    assert.match(wl, /PHARMA CDMO SCHEME WATCHLIST/);
+    assert.match(wl, /DIVISLAB/);
+    assert.ok(!/PRAJIND|GOBARDHAN|TRUALT|GAIL/i.test(wl));
+
+    const schemeCard = renderSchemesCard(snap, false, "pharma_cdmo");
+    assert.match(schemeCard, /PHARMA CDMO, CRDMO & CMO/);
+    assert.match(schemeCard, /GREEN — Concentrate/);
+    assert.match(schemeCard, /YELLOW — Watch/);
+    assert.ok(!/GOBARDHAN|SAMUDRA/i.test(schemeCard));
+
+    // Verify /health in pharma_cdmo via worker.fetch shows Pharma CDMO, never Gobardhan
+    const adminId = "admin_user_1";
+    const keyRes = await generateAccessKey(env, { schemeIds: ["pharma_cdmo"], maxUses: 1, durationDays: 30, createdBy: "admin" });
+    await activateAccessKey(env, { rawKey: keyRes.plaintextKey, telegramUserId: "pharma_health_user" });
+    const store = getMockStore();
+    const u = store.tables.users.find((x) => x.telegram_user_id === "pharma_health_user");
+    u.last_selected_scheme = "pharma_cdmo";
+
+    const sentMessages = [];
+    const executionCtx = { waitUntil: (p) => Promise.resolve(p) };
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = async (url, opts) => {
+      if (typeof url === "string" && url.includes("/sendMessage")) {
+        sentMessages.push(JSON.parse(opts.body));
+        return new Response(JSON.stringify({ ok: true, result: { message_id: 202 } }), { status: 200 });
+      }
+      return originalFetch(url, opts);
+    };
+    try {
+      const req = new Request("https://gateway.internal/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Telegram-Bot-Api-Secret-Token": env.TELEGRAM_WEBHOOK_SECRET },
+        body: JSON.stringify({
+          update_id: 7020,
+          message: { from: { id: "pharma_health_user" }, chat: { id: "pharma_health_user" }, text: "/health" },
+        }),
+      });
+      await worker.fetch(req, env, executionCtx);
+      assert.equal(sentMessages.length, 1);
+      assert.match(sentMessages[0].text, /Pharma CDMO/i);
+      assert.ok(!/Gobardhan/i.test(sentMessages[0].text));
+      assert.ok(adminId); // keep lint clean
     } finally {
       globalThis.fetch = originalFetch;
     }

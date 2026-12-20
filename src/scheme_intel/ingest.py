@@ -128,6 +128,36 @@ def ingest(
                 news=ex_news,
                 source_errors=ex_exc_err + ex_news_err,
             ).to_dict()
+
+            # Also poll scheme-registered official regulatory sources (e.g., USFDA, MedWatch, Federal Register, DoP, DGTR)
+            try:
+                from .ingestion.coordinator import SchemeIngestionCoordinator
+                coord = SchemeIngestionCoordinator()
+                batch = coord.ingest_scheme(norm_sid)
+                coord_news = []
+                for ev in batch.events:
+                    coord_news.append({
+                        "title": ev.title,
+                        "url": ev.url or "",
+                        "source": ev.source_id,
+                        "published_at": ev.published_at,
+                        "summary": ev.summary or ev.content or "",
+                        "scheme_id": norm_sid,
+                    })
+                if coord_news:
+                    extra_report["news"] = list(extra_report.get("news", [])) + coord_news
+                if batch.errors:
+                    extra_report["source_errors"] = list(extra_report.get("source_errors", [])) + [
+                        {"source": f"coordinator::{norm_sid}::{err.get('source_id', 'unknown')}", "error": err.get("error", "")}
+                        for err in batch.errors
+                    ]
+                logger.info(f"Coordinator ingested {len(coord_news)} official events for '{norm_sid}'.")
+            except Exception as coord_err:
+                logger.warning(f"Coordinator ingestion failed for '{norm_sid}': {coord_err}")
+                extra_report["source_errors"] = list(extra_report.get("source_errors", [])) + [
+                    {"source": f"coordinator::{norm_sid}", "error": str(coord_err)}
+                ]
+
             report = _merge_scheme_report(report, extra_report)
             logger.info(f"Merged scheme '{norm_sid}' into ingestion report ({len(ex_prices)} prices, {len(ex_news)} news).")
         except Exception as exc:

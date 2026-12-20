@@ -534,8 +534,18 @@ export function resolveIntent(message, activeScheme = "gobardhan") {
         };
       case "/switch": {
         const target = remainder ? remainder.toLowerCase().replace(/[^a-z0-9_]/g, "") : "";
-        if (target === "gobardhan" || target === "samudra_manthan" || target === "samudra") {
-          const canonical = target === "samudra" ? "samudra_manthan" : target;
+        if (
+          target === "gobardhan" ||
+          target === "samudra_manthan" ||
+          target === "samudra" ||
+          target === "pharma_cdmo" ||
+          target === "pharma" ||
+          target === "cdmo"
+        ) {
+          const canonical =
+            target === "samudra"
+              ? "samudra_manthan"
+              : (target === "pharma" || target === "cdmo" ? "pharma_cdmo" : target);
           return {
             intentType: IntentType.SWITCH_SCHEME,
             executionPath: ExecutionPath.FAST,

@@ -256,6 +256,7 @@ class Stage2Pipeline:
                     data_status=status,
                     wait_conditions=None,
                     no_trade_reason=f"Market data unavailable: {reason}",
+                    scheme_id=effective_scheme_id or "gobardhan",
                 )
             elif cand:
                 # Run Adversarial Debate (Bull, Bear, Arbitrator)
@@ -301,6 +302,7 @@ class Stage2Pipeline:
                     wait_conditions=wait_cond,
                     no_trade_reason=no_trade_reason,
                     ai_provider=debate.provider if debate else None,
+                    scheme_id=effective_scheme_id or "gobardhan",
                 )
             else:
                 # Not a candidate: Check if WAIT or NO_TRADE
@@ -324,6 +326,7 @@ class Stage2Pipeline:
                     data_status=DATA_OK,
                     wait_conditions=wait_cond,
                     no_trade_reason=no_trade_reason,
+                    scheme_id=effective_scheme_id or "gobardhan",
                 )
 
             # Pre-Setup Safety Gate (strictly scoped to pharma_cdmo only)
@@ -391,12 +394,8 @@ class Stage2Pipeline:
             try:
                 from ..intelligence_memory.builder import IntelligenceSnapshotBuilder
                 builder = IntelligenceSnapshotBuilder(db=self.db)
-                stage2_partial = {
-                    "session_info": session_info,
-                    "setups": trade_setups,
-                    "performance_report": perf_report,
-                }
-                saved_p = builder.build_and_save(stage2_result=stage2_partial)
+                # Build from self.db so ALL schemes' latest setups are preserved (never overwrite gobardhan with a single-scheme partial)
+                saved_p = builder.build_and_save()
                 snapshot_path = str(saved_p)
                 logger.info("Saved Stage 3 Intelligence Snapshot to %s", snapshot_path)
             except Exception as e:

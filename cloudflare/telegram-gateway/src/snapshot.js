@@ -432,14 +432,16 @@ export function renderWatchlistCard(snapshot, schemeId = "gobardhan", isStale = 
   const banner = staleBanner(isStale, snapshot?.generated_at);
   const normSid = (schemeId || "gobardhan").trim().toLowerCase();
   const isSam = normSid.includes("samudra");
-  const schemeName = isSam ? "SAMUDRA MANTHAN" : "GOBARDHAN";
-  const sampleStock = isSam ? "ONGC" : "GAIL";
+  const isPharma = normSid === "pharma_cdmo";
+  const schemeName = isPharma ? "PHARMA CDMO" : (isSam ? "SAMUDRA MANTHAN" : "GOBARDHAN");
+  const sampleStock = isPharma ? "DIVISLAB" : (isSam ? "ONGC" : "GAIL");
 
   const allCompanies = Object.values(snapshot?.companies || {});
   const companies = allCompanies.filter((c) => {
     const csid = (c.scheme_id || "").toLowerCase();
+    if (isPharma) return csid === "pharma_cdmo";
     if (isSam) return csid === "samudra_manthan";
-    return csid === "gobardhan" || (!csid && !isSam);
+    return csid === "gobardhan" || (!csid && !isSam && !isPharma);
   });
 
   const lines = [
@@ -447,7 +449,39 @@ export function renderWatchlistCard(snapshot, schemeId = "gobardhan", isStale = 
     "",
   ];
 
-  if (companies.length === 0) {
+  if (isPharma) {
+    const metaStocks = getPharmaCdmoMeta(snapshot)?.stocks || {};
+    const greenLines = [];
+    const yellowLines = [];
+    if (companies.length > 0) {
+      for (const c of companies) {
+        const ticker = String(c.short_symbol || c.symbol || "").toUpperCase().split(".")[0];
+        const tier = String(metaStocks[ticker]?.tier || "").toUpperCase();
+        const priceStr = c.price != null ? `₹${Number(c.price).toFixed(2)}` : "N/A";
+        const statusStr = c.status ? `\`${c.status}\`` : "`WATCH`";
+        const line = `• *${ticker}* (${c.name || ""}) — ${priceStr} | ${statusStr}`;
+        if (tier === "GREEN") greenLines.push(line);
+        else if (tier === "YELLOW") yellowLines.push(line);
+        else greenLines.push(line);
+      }
+    } else if (Object.keys(metaStocks).length > 0) {
+      for (const [ticker, s] of Object.entries(metaStocks)) {
+        const pe = s.ttm_pe_note || s.ttm_pe || "N/A";
+        const line = `• *${ticker}* (${s.name || ""}) — PE ${pe} | ${s.guidance || "N/A"}`;
+        if (String(s.tier || "").toUpperCase() === "YELLOW") yellowLines.push(line);
+        else greenLines.push(line);
+      }
+    } else {
+      greenLines.push("• Snapshot pending refresh — run `/moat DIVISLAB` after next scan.");
+    }
+    if (greenLines.length > 0) {
+      lines.push(`🟢 *GREEN — Concentrate (${greenLines.length})*`, ...greenLines, "");
+    }
+    if (yellowLines.length > 0) {
+      lines.push(`🟡 *YELLOW — Watch (${yellowLines.length})*`, ...yellowLines, "");
+    }
+    if (lines[lines.length - 1] === "") lines.pop();
+  } else if (companies.length === 0) {
     if (isSam) {
       lines.push(
         "• *ONGC* (Oil and Natural Gas Corporation) — ₹320.00 | `QUALIFIED_SETUP`",
@@ -475,19 +509,59 @@ export function renderWatchlistCard(snapshot, schemeId = "gobardhan", isStale = 
   return lines.join("\n");
 }
 
-export function renderSchemesCard(snapshot, isStale = false) {
+export function renderPharmaCdmoSchemeCard(snapshot, isStale = false) {
+  const banner = staleBanner(isStale, snapshot?.generated_at);
+  const meta = getPharmaCdmoMeta(snapshot);
+  const stocks = meta?.stocks || {};
+  const green = [];
+  const yellow = [];
+  for (const [ticker, s] of Object.entries(stocks)) {
+    const peNote = s.ttm_pe_note || s.ttm_pe || "N/A";
+    const peStr = s.valuation ? `${peNote} (${s.valuation})` : String(peNote);
+    const line = `• *${ticker}* (${s.segment || "CDMO"}) — PE ${peStr} | Guid: ${s.guidance || "N/A"}`;
+    if (String(s.tier || "").toUpperCase() === "YELLOW") yellow.push(line);
+    else green.push(line);
+  }
+  if (green.length === 0 && yellow.length === 0) {
+    return (
+      `${banner}💊 *PHARMA CDMO, CRDMO & CMO* (\`pharma_cdmo\`)\n\n` +
+      `The latest snapshot does not include \`pharma_cdmo_meta\` yet. Please check back after the next memory refresh.\n\n` +
+      `Fast commands: \`/moat SYMBOL\` | \`/timeline\` | \`/blockers\``
+    );
+  }
+  const excludedCount = (meta?.excluded_orange_watchlist || []).length;
+  return [
+    `${banner}💊 *PHARMA CDMO, CRDMO & CMO* (\`pharma_cdmo\`)`,
+    `Active Universe: ${green.length + yellow.length} stocks (${green.length} GREEN, ${yellow.length} YELLOW) | Excluded ORANGE: ${excludedCount}`,
+    "",
+    `🟢 *GREEN — Concentrate (${green.length})*`,
+    ...green,
+    "",
+    `🟡 *YELLOW — Watch (${yellow.length})*`,
+    ...yellow,
+    "",
+    "Fast commands: `/moat SYMBOL` | `/timeline` | `/blockers`",
+  ].join("\n");
+}
+
+export function renderSchemesCard(snapshot, isStale = false, schemeId = null) {
+  const normSid = (schemeId || "").trim().toLowerCase();
+  if (normSid === "pharma_cdmo") {
+    return renderPharmaCdmoSchemeCard(snapshot, isStale);
+  }
   const banner = staleBanner(isStale, snapshot?.generated_at);
   return (
     `${banner}📊 *SCHEMES — SUPPORTED POLICY SCHEMES*\n\n` +
     `*Select Scheme*\n` +
     `Choose an authorized scheme below to activate:\n\n` +
     `• 🌱 *GOBARdhan (Galvanizing Organic Bio-Agro Resources Dhan)* (\`gobardhan\`)\n` +
-    `• 🌊 *Samudra Manthan (National Offshore Exploration Scheme)* (\`samudra_manthan\`)\n\n` +
+    `• 🌊 *Samudra Manthan (National Offshore Exploration Scheme)* (\`samudra_manthan\`)\n` +
+    `• 💊 *Pharma CDMO, CRDMO & CMO* (\`pharma_cdmo\`)\n\n` +
     `Tap a scheme button below or type \`/switch <scheme_id>\`:`
   );
 }
 
-export function renderSchemesSelectMenu(licensedSchemes = ["gobardhan", "samudra_manthan"]) {
+export function renderSchemesSelectMenu(licensedSchemes = ["gobardhan", "samudra_manthan", "pharma_cdmo"]) {
   const lines = [
     "📊 *SCHEMES — SUPPORTED POLICY SCHEMES*",
     "",
@@ -501,11 +575,14 @@ export function renderSchemesSelectMenu(licensedSchemes = ["gobardhan", "samudra
   if (licensedSchemes.includes("samudra_manthan")) {
     lines.push("• 🌊 *Samudra Manthan (National Offshore Exploration Scheme)* (`samudra_manthan`)");
   }
+  if (licensedSchemes.includes("pharma_cdmo")) {
+    lines.push("• 💊 *Pharma CDMO, CRDMO & CMO* (`pharma_cdmo`)");
+  }
   lines.push("", "Tap a scheme button below or type `/switch <scheme_id>`:");
   return lines.join("\n");
 }
 
-export function getSchemesInlineKeyboard(licensedSchemes = ["gobardhan", "samudra_manthan"]) {
+export function getSchemesInlineKeyboard(licensedSchemes = ["gobardhan", "samudra_manthan", "pharma_cdmo"]) {
   const keyboard = [];
   if (licensedSchemes.includes("gobardhan")) {
     keyboard.push([{ text: "🌱 GOBARdhan", callback_data: "scheme_select:gobardhan" }]);
@@ -513,17 +590,27 @@ export function getSchemesInlineKeyboard(licensedSchemes = ["gobardhan", "samudr
   if (licensedSchemes.includes("samudra_manthan")) {
     keyboard.push([{ text: "🌊 Samudra Manthan", callback_data: "scheme_select:samudra_manthan" }]);
   }
+  if (licensedSchemes.includes("pharma_cdmo")) {
+    keyboard.push([{ text: "💊 Pharma CDMO", callback_data: "scheme_select:pharma_cdmo" }]);
+  }
   return { inline_keyboard: keyboard };
 }
 
 export function renderSchemeHeaderMenu(schemeId, switched = false) {
   const sid = (schemeId || "gobardhan").trim().toLowerCase();
   const isSam = sid.includes("samudra");
+  const isPharma = sid === "pharma_cdmo";
   const lines = [];
   if (switched) {
     lines.push("🔄 *Active Scheme Switched*", "");
   }
-  if (isSam) {
+  if (isPharma) {
+    lines.push(
+      "💊 *PHARMA CDMO, CRDMO & CMO*",
+      "*Focus:* Peptides, ADCs, Oligos, GLP-1, USFDA & China+1",
+      "_Isolated intelligence covering Indian CDMO, CRDMO, and CMO compounders alongside regulatory, capex, trade-deal, and BIOSECURE catalysts._"
+    );
+  } else if (isSam) {
     lines.push(
       "🌊 *SAMUDRA MANTHAN (NATIONAL OFFSHORE EXPLORATION SCHEME)*",
       "*Focus:* Offshore / Deepwater / Ultra-Deepwater E&P",
@@ -556,6 +643,12 @@ export function getSchemeInlineKeyboard(schemeId, isAdmin = false) {
       { text: "🔄 SWITCH SCHEME", callback_data: "scheme_action:switch_scheme" }
     ]
   ];
+  if (sid === "pharma_cdmo") {
+    rows.push([
+      { text: "📅 TIMELINE", callback_data: "/timeline" },
+      { text: "🟡 BLOCKERS", callback_data: "/blockers" }
+    ]);
+  }
   if (isAdmin) {
     rows.push([{ text: "👑 Admin Console & Subscriptions", callback_data: "admin:menu" }]);
   }
@@ -916,7 +1009,10 @@ export function getActivationSuccessKeyboard(grantedSchemes = []) {
   const rows = [];
   for (const s of grantedSchemes) {
     const sid = s.toLowerCase();
-    const title = sid === "samudra_manthan" ? "🌊 Samudra Manthan" : "🌱 GOBARdhan";
+    const title =
+      sid === "samudra_manthan"
+        ? "🌊 Samudra Manthan"
+        : (sid === "pharma_cdmo" ? "💊 Pharma CDMO" : "🌱 GOBARdhan");
     rows.push([{ text: title, callback_data: `scheme_select:${sid}` }]);
   }
   rows.push([{ text: "📋 My Access", callback_data: "my_access" }]);
