@@ -127,3 +127,24 @@ def test_refresh_workflows_are_silent():
         assert all("--send" not in step.get("run", "") and "TELEGRAM_BOT_TOKEN" not in step.get("env", {}) for step in steps)
         if number in (2, 3):
             assert any("scheme_intel.mega_trend.snapshot" in step.get("run", "") for step in steps)
+
+
+def test_catalyst_memory_reuses_cdmo_persistence_not_automatic_clearance():
+    from scheme_intel.mega_trend.catalysts import company_catalysts
+
+    company = {"name": "Demo Manufacturing", "symbol": STOCK.symbol, "aliases": ["Demo Manufacturing"],
+               "schemes": [{"id": "pharma_cdmo"}]}
+    item = {"date": "2026-11-15", "title": "USFDA Warning Letter to Demo Manufacturing",
+            "url": "https://www.fda.gov/example", "source": "USFDA"}
+    result = company_catalysts(company, [], [item], NOW)
+    assert result and result[0]["persistent"]
+    assert result[0]["status"] == "needs_review" and result[0]["scheme_id"] == "pharma_cdmo"
+
+
+def test_market_flows_csv_is_date_scoped_and_market_wide():
+    from scheme_intel.mega_trend.flows import parse_market_flows_csv
+
+    out = parse_market_flows_csv("Category, Date, Net Value (Crores)\nFII/FPI,18-Dec-2026,\"-1,200.50\"\nDII,18-Dec-2026,1230")
+    assert len(out) == 1
+    assert out[0]["fii_net_crore"] == -1200.5 and out[0]["dii_net_crore"] == 1230
+    assert "symbol" not in out[0]

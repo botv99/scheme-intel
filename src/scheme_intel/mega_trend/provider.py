@@ -75,6 +75,10 @@ class YahooResearchProvider:
         from .flows import fetch_quarterly_holdings
         return fetch_quarterly_holdings(screener_id) if screener_id else []
 
+    def market_flows(self):
+        from .flows import fetch_market_flows
+        return fetch_market_flows()
+
     def benchmark(self) -> dict[str, float]:
         import yfinance as yf
         history = yf.Ticker("^NSEI").history(period="3mo", auto_adjust=False, timeout=12)

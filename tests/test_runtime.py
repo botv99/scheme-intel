@@ -269,7 +269,9 @@ class TestResearchWorkerLoop:
         queue = ResearchQueue(db_path=db_path)
         job = queue.enqueue_job("Loop test job", user_id="u1", chat_id="c1")
 
-        worker = ResearchWorker(queue=queue)
+        executor = MagicMock()
+        executor.execute.return_value = ("Sample research result", [])
+        worker = ResearchWorker(queue=queue, executor=executor)
 
         worker_thread = threading.Thread(
             target=worker.run_forever,
@@ -277,18 +279,17 @@ class TestResearchWorkerLoop:
         )
         worker_thread.start()
 
-        # Wait for worker to pick up and process job
-        for _ in range(50):
-            time.sleep(0.05)
-            j = queue.get_job(job.job_id)
-            if j and j.status == ResearchStatus.COMPLETED:
-                break
-
-        assert queue.get_job(job.job_id).status == ResearchStatus.COMPLETED
-
-        # Signal stop
-        worker.stop()
-        worker_thread.join(timeout=2.0)
+        try:
+            for _ in range(50):
+                time.sleep(0.05)
+                j = queue.get_job(job.job_id)
+                if j and j.status == ResearchStatus.COMPLETED:
+                    break
+            assert queue.get_job(job.job_id).status == ResearchStatus.COMPLETED
+            executor.execute.assert_called_once()
+        finally:
+            worker.stop()
+            worker_thread.join(timeout=2.0)
         assert not worker_thread.is_alive()
 
 

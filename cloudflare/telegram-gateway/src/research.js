@@ -93,6 +93,7 @@ export function renderResearchCard(company, { valuationOnly = false, stale = fal
     notes(company.guidance, "Guidance");
     notes(company.risks, "Risks");
     notes(company.policy, "Recent policy or trade development");
+    notes(array(company.catalysts).filter((row) => row.status === "needs_review"), "Catalysts to verify");
     const policy = array(company.policy).find((row) => row?.title || row?.summary);
     if (policy) m.push(`Policy: ${cite(policy.url, policy.title || policy.summary)}`);
     const event = array(company.events).find((row) => row?.title || row?.summary);

@@ -145,7 +145,7 @@ export function filterSnapshotForUser(snapshot, allowedSchemeIds, isAdmin = fals
     return [[key, { ...comp, schemes, news: visible(comp.news), sources: visible(comp.sources),
       risks: visible(comp.risks), guidance: visible(comp.guidance),
       policy: visible(comp.policy), events: visible(comp.events), shareholding: visible(comp.shareholding),
-      delivery: visible(comp.delivery), bulk_deals: visible(comp.bulk_deals) }]];
+      delivery: visible(comp.delivery), bulk_deals: visible(comp.bulk_deals), catalysts: visible(comp.catalysts) }]];
   }));
 
   for (const comp of Object.values(researchCompanies)) {

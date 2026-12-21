@@ -83,3 +83,51 @@ def fetch_quarterly_holdings(screener_id: str) -> list[dict]:
     except requests.RequestException:
         # Missing or blocked feeds are not bypassed or silently inferred.
         return []
+
+
+NSE_INSTITUTIONAL_REPORT = "https://www.nseindia.com/reports/fii-dii"
+
+
+def parse_market_flows_csv(text: str, source: str = NSE_INSTITUTIONAL_REPORT) -> list[dict]:
+    """Ingest NSE's combined cash-market export; never distribute totals to stocks."""
+    parsed = {}
+    for raw in csv.DictReader(io.StringIO(text.removeprefix("\ufeff"))):
+        row = {str(k).strip().casefold(): str(v or "").strip() for k, v in raw.items() if k is not None}
+        category = row.get("category", "").upper()
+        field = "dii_net_crore" if category == "DII" else "fii_net_crore" if "FII" in category or "FPI" in category else None
+        stamp = None
+        for fmt in ("%d-%b-%Y", "%d-%b-%y", "%Y-%m-%d", "%d %b %Y"):
+            try:
+                stamp = datetime.strptime(row.get("date", ""), fmt).date().isoformat()
+                break
+            except ValueError:
+                continue
+        net = next((number(value.replace(",", "")) for key, value in row.items() if key.startswith("net")), None)
+        if stamp and field and net is not None:
+            parsed.setdefault(stamp, {"date": stamp, "url": source, "scope": "combined market; provisional"})[field] = net
+    return [parsed[d] for d in sorted(parsed, reverse=True)]
+
+
+def fetch_market_flows() -> list[dict]:
+    """Read the public combined table when present; don't bulk scrape or bypass blocked feeds."""
+    try:
+        response = requests.get(NSE_INSTITUTIONAL_REPORT, timeout=8)
+        response.raise_for_status()
+    except requests.RequestException:
+        return []
+    soup = BeautifulSoup(response.text, "html.parser")
+    for node in soup.find_all(["h1", "h2", "h3", "h4", "caption", "div"]):
+        heading = node.string or ""
+        if "trading activity on NSE, BSE and MSEI" not in heading:
+            continue
+        table = node.find_parent("table") if node.name == "caption" else node.find_next("table")
+        if not table:
+            continue
+        output = io.StringIO()
+        writer = csv.writer(output)
+        for row in table.select("tr"):
+            writer.writerow([cell.get_text(" ", strip=True) for cell in row.find_all(["th", "td"], recursive=False)])
+        parsed = parse_market_flows_csv(output.getvalue())
+        if parsed:
+            return parsed
+    return []

@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 import yaml
 
 from ..schemes.registry import SchemeRegistry
+from .catalysts import company_catalysts
 from .fundamentals import add_comparables, change, fiscal_date, normalize_financials, number, quality_view, ratio, scenario_bands
 from .provider import YahooResearchProvider
 
@@ -136,7 +137,7 @@ def thesis_context(company: dict) -> dict:
         return {"state": "VALUATION_UNAVAILABLE", "summary": "There is not enough comparable earnings data to call the stock cheaper."}
     if memory.get("new_financial_period") or company.get("guidance"):
         return {"state": "REVIEW_DISCLOSURES", "summary": "Check results and dated guidance before interpreting the move; a lower multiple alone is not evidence of upside."}
-    if company.get("news"):
+    if company.get("news") or any(c.get("status") == "needs_review" for c in company.get("catalysts", [])):
         return {"state": "REVIEW_CATALYST", "summary": "Relevant headlines exist, but timing alone does not establish what caused the move or whether earnings changed."}
     return {"state": "NO_CONFIRMED_THESIS_CHANGE", "summary": "The current evidence does not establish a thesis change. Missing coverage is not proof that nothing changed."}
 
@@ -206,7 +207,9 @@ def build_snapshot(schemes, ingested, provider, *, as_of: datetime, previous=Non
                   "delivery": delivery_rows,
                   "bulk_deals": [r for r in ingested.get("bulk_deals", []) if str(r.get("symbol", "")).upper() == symbol.split(".")[0]
                                  and (d := fiscal_date(r.get("date"))) and 0 <= (today-d).days < 7 and url(r.get("source_url"))][:5]})
-        c["memory"] = observation_memory(c, previous.get("research_companies", {}).get(symbol, {}).get("memory", {}).get("observations", []), today)
+        previous_company = previous.get("research_companies", {}).get(symbol, {})
+        c["memory"] = observation_memory(c, previous_company.get("memory", {}).get("observations", []), today)
+        c["catalysts"] = company_catalysts(c, c["news"], previous_company.get("catalysts", []), as_of)
         c["quality"] = quality_view(symbol, f)
         scenario = dated_entries([notes.get("scenarios")], today, 1)
         c["scenarios"] = scenario_bands(m.get("price"), f, c["quality"], scenario[0]) if scenario and m["status"] == "AVAILABLE" else {}
@@ -216,6 +219,9 @@ def build_snapshot(schemes, ingested, provider, *, as_of: datetime, previous=Non
     with ThreadPoolExecutor(max_workers=4) as pool:
         companies = dict(pool.map(get_company, universe.items()))
     add_comparables(companies)
+    flow_input = provider.market_flows() if hasattr(provider, "market_flows") else []
+    flow_by_day = {row.get("date"): row for row in [*previous.get("market_flows", []), *flow_input, *(evidence.get("market_flows") or [])]}
+    market_flows = dated_entries(list(flow_by_day.values()), today, 10)
     for sym, company in companies.items():
         market = company["market"]
         matches = [other["market"]["change_pct"] for other_sym, other in companies.items()
@@ -241,7 +247,7 @@ def build_snapshot(schemes, ingested, provider, *, as_of: datetime, previous=Non
     errors = [str(row.get("source", "")) for row in ingested.get("source_errors", [])]
     return {"snapshot_id": f"MEGA-{as_of:%Y%m%d-%H%M%S}", "schema_version": "2.0", "generated_at": as_of.isoformat(),
             "scheme_ids": list(themes), "schemes": themes, "companies": compatible, "research_companies": companies,
-            "total_companies_monitored": len(companies), "market_flows": dated_entries(evidence.get("market_flows"), today, 7),
+            "total_companies_monitored": len(companies), "market_flows": market_flows,
             "source_health": {name: "DEGRADED" for name in errors if name},
             "is_degraded": bool(errors or any(c["coverage_notes"] for c in companies.values()))}
 
@@ -251,10 +257,15 @@ def main():
     parser.add_argument("--input", type=Path, default=ROOT / "data/ingested.json")
     parser.add_argument("--output", type=Path, default=ROOT / "data/intelligence/latest.json")
     parser.add_argument("--evidence", type=Path, default=ROOT / "config/research_evidence.yaml")
+    parser.add_argument("--institutional-csv", type=Path, help="NSE combined provisional market-wide CSV export")
     args = parser.parse_args()
     prior = json.loads(args.output.read_text()) if args.output.exists() else {}
     ingest = json.loads(args.input.read_text())
     evidence = (yaml.safe_load(args.evidence.read_text()) or {}) if args.evidence.exists() else {}
+    if args.institutional_csv:
+        from .flows import parse_market_flows_csv
+        evidence["market_flows"] = [*(evidence.get("market_flows") or []),
+                                    *parse_market_flows_csv(args.institutional_csv.read_text(encoding="utf-8"))]
     result = build_snapshot(SchemeRegistry.get_active_schemes(), ingest, YahooResearchProvider(),
                             previous=prior, evidence=evidence, as_of=datetime.now(timezone.utc))
     args.output.parent.mkdir(parents=True, exist_ok=True)

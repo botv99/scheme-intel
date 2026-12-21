@@ -39,7 +39,7 @@ def scoped_companies(companies: dict, allowed, scheme_id: str | None = None) -> 
         if schemes:
             # Strip data that may come from a different licensed theme when consolidating a company.
             result[symbol] = {**company, "schemes": schemes}
-            for name in ("policy", "guidance", "events", "risks", "news", "sources", "shareholding", "delivery", "bulk_deals"):
+            for name in ("policy", "guidance", "events", "risks", "news", "sources", "shareholding", "delivery", "bulk_deals", "catalysts"):
                 result[symbol][name] = [r for r in company.get(name, []) if not r.get("scheme_id") or str(r["scheme_id"]).lower() in allow]
     for company in result.values():
         fundamentals = company.get("fundamentals") or {}
@@ -48,11 +48,14 @@ def scoped_companies(companies: dict, allowed, scheme_id: str | None = None) -> 
 
 
 def _pick_rows(companies: dict, query: str, explicit: str | None) -> list[dict]:
+    matched = [c for sym, c in companies.items()
+               if match_terms(query, [sym.split(".")[0], c.get("name", ""), *c.get("aliases", [])])]
+    if len(matched) > 1 and re.search(r"\b(?:compare|vs|versus)\b", query, re.I):
+        return matched[:3]
     if explicit:
         base = explicit.upper().split(".")[0]
         return [c for sym, c in companies.items() if sym.upper().split(".")[0] == base][:1]
-    return [c for sym, c in companies.items()
-            if match_terms(query, [sym.split(".")[0], c.get("name", ""), *c.get("aliases", [])])][:3]
+    return matched[:3]
 
 
 def fetch_fresh_news(company: dict, now=None) -> list[dict]:
@@ -106,7 +109,10 @@ def _facts(c: dict, fresh: list[dict]) -> list[dict]:
                          "url": url(s.get("evidence_url"))})
     seen = set()
     for label, items in (("News / coverage", fresh + c.get("news", [])), ("Management guidance", c.get("guidance", [])),
-                         ("Policy context", c.get("policy", [])), ("Risk", c.get("risks", []))):
+                         ("Policy context", c.get("policy", [])), ("Risk", c.get("risks", [])),
+                         ("Classified catalyst; resolution not verified", [
+                             r for r in c.get("catalysts", []) if r.get("status") == "needs_review"
+                         ])):
         for item in items[:4]:
             link = url(item.get("url"))
             title = item.get("title") or item.get("summary") or item.get("text")
