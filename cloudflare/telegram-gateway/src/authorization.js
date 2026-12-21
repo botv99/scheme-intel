@@ -134,6 +134,20 @@ export function filterSnapshotForUser(snapshot, allowedSchemeIds, isAdmin = fals
     }
   }
 
+  // Keep shared research only for authorized affiliations, and omit other evidence.
+  const researchCompanies = Object.fromEntries(Object.entries(snapshot.research_companies || {}).flatMap(([key, comp]) => {
+    if (!Array.isArray(comp?.schemes)) return [];
+    const schemes = comp.schemes.filter((scheme) =>
+      typeof scheme?.id === "string" && allowedSet.has(scheme.id.trim().toLowerCase()));
+    if (!schemes.length) return [];
+    const visible = (entries) => Array.isArray(entries) ? entries.filter((item) =>
+      !item?.scheme_id || (typeof item.scheme_id === "string" && allowedSet.has(item.scheme_id.trim().toLowerCase()))) : entries;
+    return [[key, { ...comp, schemes, news: visible(comp.news), sources: visible(comp.sources),
+      risks: visible(comp.risks), guidance: visible(comp.guidance),
+      policy: visible(comp.policy), events: visible(comp.events), shareholding: visible(comp.shareholding),
+      delivery: visible(comp.delivery), bulk_deals: visible(comp.bulk_deals) }]];
+  }));
+
   // Filter qualified setups (symbols must be in filteredCompanies)
   const filteredQualified = (snapshot.qualified_setups || []).filter((item) => {
     const sym = typeof item === "string" ? item : (item?.symbol || item?.short_symbol);
@@ -188,6 +202,7 @@ export function filterSnapshotForUser(snapshot, allowedSchemeIds, isAdmin = fals
   return {
     ...snapshot,
     companies: filteredCompanies,
+    ...(snapshot.research_companies ? { research_companies: researchCompanies } : {}),
     qualified_setups: filteredQualified,
     waiting_setups: filteredWaiting,
     schemes: filteredSchemes,

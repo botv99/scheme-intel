@@ -22,6 +22,7 @@ permissions:
 
 jobs:
   discovery:
+    if: github.ref == 'refs/heads/main'
     name: Weekly Scheme Stock & Contract Discovery
     runs-on: ubuntu-latest
     steps:
@@ -35,21 +36,18 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run Weekly Discovery Engine
         run: |
-          FORCE_ARG=""
-          if [ "${{ inputs.force }}" = "true" ]; then
-            FORCE_ARG="--force"
+          args=(--run --check-schedule)
+          if [ "$DISCOVERY_FORCE" = "true" ]; then
+            args+=(--force)
           fi
-          SCHEME_ARG=""
-          if [ -n "${{ inputs.scheme_id }}" ]; then
-            SCHEME_ARG="--scheme ${{ inputs.scheme_id }}"
+          if [ -n "$DISCOVERY_SCHEME" ]; then
+            args+=(--scheme "$DISCOVERY_SCHEME")
           fi
-          python -m scheme_intel.discovery.cli --run --check-schedule --send-telegram $FORCE_ARG $SCHEME_ARG
+          python -m scheme_intel.discovery.cli "${args[@]}"
         env:
           PYTHONPATH: src
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
-          TELEGRAM_ADMIN_USER_ID: ${{ secrets.TELEGRAM_ADMIN_USER_ID || '' }}
+          DISCOVERY_FORCE: ${{ inputs.force }}
+          DISCOVERY_SCHEME: ${{ inputs.scheme_id }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}

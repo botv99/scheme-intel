@@ -78,26 +78,25 @@ export async function generateAccessKey(
     .insert(keyRecord)
     .single();
 
-  if (keyErr) {
-    safeLog("error", "access_key_insert_failed", { error: keyErr });
-    throw new Error(`Failed to create access key: ${JSON.stringify(keyErr)}`);
+  if (keyErr || !insertedKey?.id) {
+    safeLog("error", "access_key_insert_failed", { dbCode: keyErr?.code });
+    throw new Error("Could not save the access key; check the Worker database configuration.");
   }
 
-  const keyId = insertedKey?.id || keyRecord.id;
-
-  // 2. Insert key_entitlements
-  const cleanSchemes = Array.isArray(schemeIds) && schemeIds.length > 0 ? schemeIds : ["gobardhan"];
-  for (const sid of cleanSchemes) {
-    const normSid = sid.trim().toLowerCase();
-    await client.from("key_entitlements").insert({
-      access_key_id: keyId,
-      scheme_id: normSid,
-      created_at: nowIso,
-    });
+  // Write all affiliations in one statement. Do not reveal a key unless its
+  // intended affiliations persisted, e.g. the CDMO migration is present.
+  const cleanSchemes = [...new Set((Array.isArray(schemeIds) && schemeIds.length ? schemeIds : ["gobardhan"])
+    .map((sid) => sid.trim().toLowerCase()))];
+  const { error: entitlementErr } = await client.from("key_entitlements").insert(cleanSchemes.map((scheme_id) => ({
+    access_key_id: insertedKey.id, scheme_id, created_at: nowIso,
+  })));
+  if (entitlementErr) {
+    const { error: cleanupErr } = await client.from("access_keys").delete().eq("id", insertedKey.id);
+    safeLog("error", "access_key_scheme_save_failed", { dbCode: entitlementErr.code, cleanupFailed: Boolean(cleanupErr) });
+    throw new Error("Could not save the key’s schemes; check that the selected schemes are installed in Supabase.");
   }
 
   safeLog("info", "access_key_generated", {
-    prefix: keyDisplayPrefix,
     schemes: cleanSchemes,
     maxUses,
     durationDays,
@@ -140,7 +139,6 @@ export async function activateAccessKey(
     userId: user.id,
     telegramUserId: String(telegramUserId),
     eventType: "KEY_ATTEMPT",
-    metadata: { keyPrefix: rawKey.slice(0, 8) },
   });
 
   // 2. Lookup key by hash
@@ -207,6 +205,17 @@ export async function activateAccessKey(
     };
   }
 
+  // Confirm the intended schemes before consuming a use. Never silently
+  // turn a missing or failed association into a different scheme entitlement.
+  const { data: schemeRows, error: schemeErr } = await client
+    .from("key_entitlements").select("scheme_id").eq("access_key_id", keyRecord.id);
+  const targetSchemes = Array.isArray(schemeRows)
+    ? schemeRows.map((e) => typeof e.scheme_id === "string" ? e.scheme_id.trim().toLowerCase() : "").filter(Boolean) : [];
+  if (schemeErr || targetSchemes.length === 0) {
+    safeLog("error", "activation_scheme_unavailable", { dbCode: schemeErr?.code });
+    return { success: false, reason: "MISSING_SCHEMES", message: "This key has no available scheme assignment. Ask an administrator for a replacement." };
+  }
+
   // 4. Atomically consume key usage with concurrency guard
   const newUsedCount = keyRecord.used_count + 1;
   const newStatus = newUsedCount >= keyRecord.max_uses ? "EXPIRED" : "ACTIVE";
@@ -241,17 +250,6 @@ export async function activateAccessKey(
       reason: "MAX_USES_REACHED",
       message: "This access key has already reached its maximum number of uses.",
     };
-  }
-
-  // 5. Retrieve key scheme entitlements
-  const { data: entitlements } = await client
-    .from("key_entitlements")
-    .select("scheme_id")
-    .eq("access_key_id", keyRecord.id);
-
-  let targetSchemes = (entitlements || []).map((e) => e.scheme_id.trim().toLowerCase());
-  if (targetSchemes.length === 0) {
-    targetSchemes = ["gobardhan"];
   }
 
   // 6. Grant entitlements to user

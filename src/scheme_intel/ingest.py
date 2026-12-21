@@ -74,6 +74,7 @@ def ingest(
     config_path: Path | str | None = None,
     days_back: int | None = None,
     include_schemes: list[str] | None = None,
+    research_universe: bool = False,
 ) -> dict:
     """
     Run the full ingestion pipeline and persist the snapshot.
@@ -89,6 +90,19 @@ def ingest(
         Ingestion report as a dictionary (also written to data/ingested.json).
     """
     config = load_config(config_path)
+
+    if research_universe:
+        from .schemes.registry import SchemeRegistry
+
+        schemes = SchemeRegistry.get_active_schemes()
+        unique = {stock.symbol.upper(): stock for scheme in schemes for stock in scheme.watchlist}
+        known = {entry["symbol"].upper(): entry for entry in config["stocks"] if entry.get("symbol")}
+        config["stocks"] = [
+            {**known.get(symbol, {}), "symbol": symbol, "name": stock.name, "aliases": stock.aliases,
+             "screener_id": stock.screener_id or known.get(symbol, {}).get("screener_id") or symbol.split(".")[0]}
+            for symbol, stock in unique.items()
+        ]
+        include_schemes = [scheme.id for scheme in schemes]
 
     prices = collect_prices(config)
     bulk_deals, announcements, exchange_errors = collect_exchange_activity(config, days_back=days_back)
@@ -112,22 +126,25 @@ def ingest(
     for sid in (include_schemes or []):
         norm_sid = sid.strip().lower()
         scheme_cfg_path = ROOT / "config" / f"{norm_sid}.yaml"
-        if not norm_sid or not scheme_cfg_path.exists():
+        if not norm_sid or (not research_universe and not scheme_cfg_path.exists()):
             logger.warning(f"Skipping unknown include-scheme '{sid}' (missing {scheme_cfg_path})")
             continue
         try:
-            extra_cfg = load_config(scheme_cfg_path)
-            ex_prices = collect_prices(extra_cfg)
-            ex_deals, ex_ann, ex_exc_err = collect_exchange_activity(extra_cfg, days_back=days_back)
-            ex_news, ex_news_err = collect_news(extra_cfg)
-            extra_report = IngestionResult(
-                generated_at=now_utc().isoformat(),
-                prices=ex_prices,
-                bulk_deals=ex_deals,
-                announcements=ex_ann,
-                news=ex_news,
-                source_errors=ex_exc_err + ex_news_err,
-            ).to_dict()
+            if research_universe:
+                extra_report = {}
+            else:
+                extra_cfg = load_config(scheme_cfg_path)
+                ex_prices = collect_prices(extra_cfg)
+                ex_deals, ex_ann, ex_exc_err = collect_exchange_activity(extra_cfg, days_back=days_back)
+                ex_news, ex_news_err = collect_news(extra_cfg)
+                extra_report = IngestionResult(
+                    generated_at=now_utc().isoformat(),
+                    prices=ex_prices,
+                    bulk_deals=ex_deals,
+                    announcements=ex_ann,
+                    news=ex_news,
+                    source_errors=ex_exc_err + ex_news_err,
+                ).to_dict()
 
             # Also poll scheme-registered official regulatory sources (e.g., USFDA, MedWatch, Federal Register, DoP, DGTR)
             try:
@@ -184,9 +201,11 @@ def main() -> None:
                         help="keep exchange deals/announcements from the last N days")
     parser.add_argument("--include-schemes", nargs="*", default=None,
                         help="additional scheme IDs to merge into data/ingested.json (e.g. pharma_cdmo)")
+    parser.add_argument("--research-universe", action="store_true", help="Refresh all enabled Mega Trend watchlists silently")
     args = parser.parse_args()
 
-    report = ingest(config_path=args.config, days_back=args.days_back, include_schemes=args.include_schemes)
+    report = ingest(config_path=args.config, days_back=args.days_back, include_schemes=args.include_schemes,
+                    research_universe=args.research_universe)
     print(json.dumps(report, indent=2))
 
 

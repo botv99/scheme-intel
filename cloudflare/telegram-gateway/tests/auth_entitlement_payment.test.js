@@ -946,8 +946,7 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
       });
       await worker.fetch(reqSetups, env, executionCtx);
       assert.equal(sentMessages.length, 1);
-      assert.match(sentMessages[0].text, /Today's Qualified Setups/i);
-      assert.match(sentMessages[0].text, /GAIL/);
+      assert.match(sentMessages[0].text, /research has replaced trade setups/i);
       assert.ok(!sentMessages[0].text.includes("undefined"));
 
       // 2. /watchlist
@@ -962,8 +961,8 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
       });
       await worker.fetch(reqWatchlist, env, executionCtx);
       assert.equal(sentMessages.length, 1);
-      assert.match(sentMessages[0].text, /GOBARDHAN SCHEME WATCHLIST/i);
-      assert.match(sentMessages[0].text, /GAIL/);
+      assert.match(sentMessages[0].text, /scheme watchlist/i);
+      assert.match(sentMessages[0].text, /No research records/);
 
       // 3. /stock (prompt)
       sentMessages.length = 0;
@@ -977,7 +976,7 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
       });
       await worker.fetch(reqStockPrompt, env, executionCtx);
       assert.equal(sentMessages.length, 1);
-      assert.match(sentMessages[0].text, /Query Help: \/stock/i);
+      assert.match(sentMessages[0].text, /Usage: \/stock/i);
     } finally {
       globalThis.fetch = originalFetch;
     }

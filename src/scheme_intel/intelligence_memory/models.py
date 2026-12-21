@@ -142,6 +142,8 @@ class IntelligenceSnapshot(BaseModel):
     total_companies_monitored: Optional[int] = None
     schemes: Dict[str, SchemeIntelligence] = Field(default_factory=dict)
     companies: Dict[str, CompanyIntelligence] = Field(default_factory=dict)
+    research_companies: Dict[str, Dict[str, Any]] = Field(default_factory=dict)
+    market_flows: List[Dict[str, Any]] = Field(default_factory=list)
     qualified_setups: List[str] = Field(default_factory=list)
     waiting_setups: List[str] = Field(default_factory=list)
     performance: PerformanceIntelligence = Field(default_factory=PerformanceIntelligence)

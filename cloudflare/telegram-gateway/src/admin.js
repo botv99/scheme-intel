@@ -406,8 +406,12 @@ function getAdminGenKeyMenuKeyboard() {
         { text: "🌊 Samudra (30 Days)", callback_data: "admin:genkey:samudra_manthan:30" },
       ],
       [
-        { text: "🌱🌊 All-Access (1 Year)", callback_data: "admin:genkey:all:365" },
-        { text: "🌱🌊 All-Access (30 Days)", callback_data: "admin:genkey:all:30" },
+        { text: "💊 Pharma CDMO (1 Year)", callback_data: "admin:genkey:pharma_cdmo:365" },
+        { text: "💊 Pharma CDMO (30 Days)", callback_data: "admin:genkey:pharma_cdmo:30" },
+      ],
+      [
+        { text: "All-Access (1 Year)", callback_data: "admin:genkey:all:365" },
+        { text: "All-Access (30 Days)", callback_data: "admin:genkey:all:30" },
       ],
       [
         { text: "← Back to Admin Console", callback_data: "admin:menu" },
@@ -422,7 +426,7 @@ function getAdminGenKeyMenuKeyboard() {
 export async function handleAdminCommand(text, userId, chatId, env) {
   const isAdmin = isPlatformAdmin(userId, chatId, env);
   if (!isAdmin) {
-    safeLog("warn", "admin_command_unauthorized_attempt", { userId, chatId, text });
+    safeLog("warn", "admin_command_unauthorized_attempt", { userId, chatId });
     return {
       replyText: "🔒 *Access Restricted*\n\nYou do not have administrator privileges.",
       replyMarkup: null,
@@ -507,7 +511,7 @@ export async function handleAdminCommand(text, userId, chatId, env) {
     const maxUses = parseInt(args[2], 10) || 1;
 
     const prefix = schemeId === "all" ? "ALL" : schemeId.slice(0, 3).toUpperCase();
-    const schemeIds = schemeId === "all" ? ["gobardhan", "samudra_manthan"] : [schemeId];
+    const schemeIds = schemeId === "all" ? ["gobardhan", "samudra_manthan", "pharma_cdmo"] : [schemeId];
 
     try {
       const generated = await generateAccessKey(env, {

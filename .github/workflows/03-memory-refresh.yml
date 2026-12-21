@@ -6,11 +6,15 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: mega-trend-snapshot-main
+  cancel-in-progress: false
+
 jobs:
   memory:
     name: Build Fast Intelligence Snapshot
     runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'workflow_dispatch' }}
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,8 +25,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Build Fast Intelligence Memory Snapshot
-        run: |
-          python -c "from scheme_intel.intelligence_memory.builder import IntelligenceSnapshotBuilder; b = IntelligenceSnapshotBuilder(); path = b.build_and_save(); print(f'🟢 Fast Intelligence Memory Snapshot Ready: {path}')"
+        run: python -m scheme_intel.mega_trend.snapshot
         env:
           PYTHONPATH: src
       - name: Store Fast Intelligence Memory Snapshot
