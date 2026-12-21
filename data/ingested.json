@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T12:24:14.510593+00:00",
+  "generated_at": "2026-12-21T01:27:44.284544+00:00",
   "prices": [
     {
       "company": "TruAlt Bioenergy",
@@ -18539,7 +18539,7 @@
       "high_52w": 3535.0,
       "low_52w": 1574.0,
       "price_source": "screener.in",
-      "dma200": 2694.59,
+      "dma200": 2694.6,
       "error": null,
       "history": [
         {
@@ -23934,104 +23934,6 @@
         "GAIL"
       ],
       "summary": "GAIL and Bambino Agro Industries have announced dividends of  \u20b95 and  \u20b91.60 per share, respectively. Their record dates are December 22 and 23. Neither company has confirmed a dividend payment date."
-    },
-    {
-      "title": "Indian Oil dividend announcement next week: Check PSU stock dividend yield, past payout-record date trends, stock return",
-      "url": "https://www.livemint.com/market/stock-market-news/indian-oil-dividend-announcement-next-week-check-psu-stock-dividend-yield-past-payout-record-date-trends-stock-return-11797669511382.html",
-      "source": "Mint",
-      "published_at": "2026-12-19T09:38:14+00:00",
-      "matched_stocks": [
-        "Indian Oil"
-      ],
-      "summary": "Indian Oil\u2019s board is scheduled to consider an interim dividend for FY27 and announce a record date. The company paid  \u20b93.25 per share over the past year, representing a 2.24% annual yield at the cited share price.&amp;nbsp;"
-    },
-    {
-      "title": "Vascular Guidewire Recall: Heraeus Medical Components Removes Vascular Guidewires",
-      "url": "http://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/vascular-guidewire-recall-heraeus-medical-components-removes-vascular-guidewires",
-      "source": "usfda_recalls_medwatch",
-      "published_at": "2026-12-17T05:00:00+00:00",
-      "summary": "Vascular guidewire coating may displace or detach and enter patient bloodstream.",
-      "scheme_id": "pharma_cdmo"
-    },
-    {
-      "title": "Spring Wire Guide Recall: Arrow International Removes Products Containing Spring Wire Guide Components",
-      "url": "http://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/spring-wire-guide-recall-arrow-international-removes-products-containing-spring-wire-guide",
-      "source": "usfda_recalls_medwatch",
-      "published_at": "2026-12-15T05:00:00+00:00",
-      "summary": "Spring Wire Guides containing hydrophilic coating may detach and release particles into the bloodstream, risking embolism.",
-      "scheme_id": "pharma_cdmo"
-    },
-    {
-      "title": "B. Braun Medical Inc. Issues Nationwide Recall of Certain B3 Low Volume Bloodlines Due to Potential Blood Leakage",
-      "url": "http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/b-braun-medical-inc-issues-nationwide-recall-certain-b3-low-volume-bloodlines-due-potential-blood",
-      "source": "usfda_recalls_medwatch",
-      "published_at": "2026-12-14T05:00:00+00:00",
-      "summary": "FOR IMMEDIATE RELEASE \u2013 December 14, 2026\u2013 Bethlehem, PA, B. Braun Medical Inc. is recalling 11 lots of B3 Low Volume Bloodlines, product codes B3-3632M3705 (Low Vol, No <br />\nChamber 2.6mm Pump Segment) and B3-4630M4705 (Low Vol, No Chamber 4.8mm Pump Segment), to the hospital/healthcare facility level",
-      "scheme_id": "pharma_cdmo"
-    },
-    {
-      "title": "Gland Pharma Ltd. Issues Voluntary Nationwide Recall for Phytonadione Injectable Emulsion, USP 10 mg/mL, Single-Dose Ampul, 1 mL Due To Ampuls Breaking And Shattering Upon Opening",
-      "url": "http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/gland-pharma-ltd-issues-voluntary-nationwide-recall-phytonadione-injectable-emulsion-usp-10-mgml",
-      "source": "usfda_recalls_medwatch",
-      "published_at": "2026-12-08T05:00:00+00:00",
-      "summary": "Gland Pharma Ltd., India, is voluntarily recalling two (2) batches of Phytonadione Injectable Emulsion, USP 10 mg/mL, single-dose ampul, 1 mL, to the user/hospital level. Gland\u2019s U.S. distribution partner, Glenmark Pharmaceuticals Inc., USA, has received customer complaints regarding difficulty brea",
-      "scheme_id": "pharma_cdmo"
-    },
-    {
-      "title": "Bag-Valve-Mask Resuscitator Recall: Compact Medical Removes and Updates Use Instructions for ButterflyBVM Bag-Valve-Mask Resuscitators",
-      "url": "http://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/bag-valve-mask-resuscitator-recall-compact-medical-removes-and-updates-use-instructions-butterflybvm",
-      "source": "usfda_recalls_medwatch",
-      "published_at": "2026-12-03T05:00:00+00:00",
-      "summary": "Compact Medical removes and updates use instructions for certain ButterflyBVM devices due to development of holes in bellows. <br />",
-      "scheme_id": "pharma_cdmo"
-    },
-    {
-      "title": "Reverse Central Venous Recanalization System Recall: Merit Medical Systems Removes Surfacer Inside-Out Access Catheter System",
-      "url": "http://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/reverse-central-venous-recanalization-system-recall-merit-medical-systems-removes-surfacer-inside",
-      "source": "usfda_recalls_medwatch",
-      "published_at": "2026-12-02T05:00:00+00:00",
-      "summary": "The tip of the Surfacer Access Catheter\u2019s introducer may separate and result in thrombosis, pulmonary embolus, and vascular damage during foreign body removal.",
-      "scheme_id": "pharma_cdmo"
-    },
-    {
-      "title": "Dechra Veterinary Products, LLC Recalls Eighteen Lots of Tzed\u00ae (Tiletamine and Zolazepam [A1.1] for Injection), 100 mg/mL, 5 mL Vials For Use in Dogs and Cats Due to Potential Presence of Particulate Matter",
-      "url": "http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/dechra-veterinary-products-llc-recalls-eighteen-lots-tzedr-tiletamine-and-zolazepam-a11-injection",
-      "source": "usfda_recalls_medwatch",
-      "published_at": "2026-12-01T05:00:00+00:00",
-      "summary": "BOSTON, Massachusetts, December 1, 2026: Dechra Veterinary Products, LLC is recalling eighteen lots of Tzed\u00ae (tiletamine and zolazepam for injection), 100mg/mL, 5 mL vials for use in dogs and cats at the wholesale, distributor, and veterinary clinic level. This recall is being initiated due to a pot",
-      "scheme_id": "pharma_cdmo"
-    },
-    {
-      "title": "Electric Bed Recall: Medline Removes or Corrects All Medline Brand Beds and Accessories",
-      "url": "http://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/electric-bed-recall-medline-removes-or-corrects-all-medline-brand-beds-and-accessories",
-      "source": "usfda_recalls_medwatch",
-      "published_at": "2026-12-01T05:00:00+00:00",
-      "summary": "Medline removes or corrects all brand beds &amp; accessories due to fire, electrical overheating, entrapment &amp; asphyxiation risks. Risk of serious injury or death.",
-      "scheme_id": "pharma_cdmo"
-    },
-    {
-      "title": "Hemodialysis Bloodline Set Recall: B. Braun Medical Inc. Removes Streamline Bloodline Set for Dialog+",
-      "url": "http://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/hemodialysis-bloodline-set-recall-b-braun-medical-inc-removes-streamline-bloodline-set-dialog",
-      "source": "usfda_recalls_medwatch",
-      "published_at": "2026-12-01T05:00:00+00:00",
-      "summary": "The dialyzer connector may not be attached appropriately, resulting in leaking and potential blood loss.<br />\n<br />",
-      "scheme_id": "pharma_cdmo"
-    },
-    {
-      "title": "Insulin Pump Recall: Tandem Diabetes Removes Tandem Mobi Insulin Pumps",
-      "url": "http://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/insulin-pump-recall-tandem-diabetes-removes-tandem-mobi-insulin-pumps",
-      "source": "usfda_recalls_medwatch",
-      "published_at": "2026-11-25T05:00:00+00:00",
-      "summary": "Certain Tandem Mobi insulin pumps may generate false-positive occlusion alarms and incorrectly suspend insulin delivery.",
-      "scheme_id": "pharma_cdmo"
-    },
-    {
-      "title": "Breathing Systems Recall: Intersurgical Inc. Removes 22mm Smoothbore Breathing Tubes and Systems",
-      "url": "http://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/breathing-systems-recall-intersurgical-inc-removes-22mm-smoothbore-breathing-tubes-and-systems",
-      "source": "usfda_recalls_medwatch",
-      "published_at": "2026-11-25T05:00:00+00:00",
-      "summary": "Intersurgical removes 22mm Smoothbore breathing tubes and systems because connectors may detach, causing ventilation loss, brain damage, or death.",
-      "scheme_id": "pharma_cdmo"
     }
   ],
   "source_errors": [
@@ -24052,10 +23954,6 @@
       "error": "403 Client Error: Forbidden for url: https://api.bseindia.com/BseIndiaAPI/api/Announcements/w?pageno=1"
     },
     {
-      "source": "Financial Express (markets)",
-      "error": "Failed to access Financial Express (markets): 403 Client Error: Forbidden for url: https://www.financialexpress.com/market/"
-    },
-    {
       "source": "NSE block deals",
       "error": "Expecting value: line 2 column 1 (char 1)"
     },
@@ -24072,13 +23970,9 @@
       "error": "403 Client Error: Forbidden for url: https://api.bseindia.com/BseIndiaAPI/api/Announcements/w?pageno=1"
     },
     {
-      "source": "Financial Express (markets)",
-      "error": "Failed to access Financial Express (markets): 403 Client Error: Forbidden for url: https://www.financialexpress.com/market/"
-    },
-    {
       "source": "coordinator::pharma_cdmo::dop_portal",
       "error": "HTTPSConnectionPool(host='pharmaceuticals.gov.in', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='pharmaceuticals.gov.in', port=443): Failed to resol"
     }
   ],
-  "summary": "21 price snapshots, 165 bulk/block deals, 0 tender/contract announcements, 13 news items"
+  "summary": "21 price snapshots, 165 bulk/block deals, 0 tender/contract announcements, 1 news items"
 }
