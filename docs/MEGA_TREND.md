@@ -144,3 +144,27 @@ horizon are not made artificially current. Within a metric/horizon, a newer attr
 with the same tracking key supersedes older entries. Some tickers have project disclosure, capex
 or an exposure correction rather than a quantified earnings outlook. VEDL stays on the configured
 watchlist, but its current card notes that the demerged oil-and-gas business is VOGL.
+
+### Owner-only research baseline and memory-first queries
+
+The private baseline is stored outside Git and the generated intelligence snapshot. The full
+extracted document is kept in a restricted database schema; the gateway can read only a single
+ticker profile through a server-only, invoker-rights RPC. No anonymous or authenticated client
+role has access. No private document content is sent to the GitHub workflow, model provider,
+or request store. Use the schema-only setup in `supabase/setup_private_research_baseline.sql`
+if the database does not already have it. Never put actual private imports in that migration.
+
+Before deployment, set `SCHEME_INTEL_PRIVATE_OWNER_ID` to the verified owner's Telegram numeric
+user ID in the Worker environment. This is an explicit owner setting, not an entitlement or
+the broad admin list. In the owner's private bot chat, with Pharma CDMO access, `/memory SYMBOL`
+`/research SYMBOL` with no question, or `/research SYMBOL what did my PDF say?` renders the original study entry alongside the latest
+saved public snapshot, when available. Telegram content protection is applied. An archive-only
+study entry does not activate a watchlist ticker or unlock normal research. The study is labeled
+historical and unverified; its assumptions never override dated issuer filings, published results
+or the current valuation snapshot.
+
+Normal `/research SYMBOL ...` first uses the saved company and sector snapshot; it never needs
+publisher requests merely to summarize stored records. The existing scheduled ingestion updates
+public facts and preserves the original PDF. For an extra on-demand check, ask
+`/research SYMBOL refresh news`. Fresh links are used as query-time leads; they do not overwrite
+history or become management guidance just because a headline says so.

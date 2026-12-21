@@ -4,6 +4,7 @@
  * Scheme Entitlements, Payment Webhooks, and Multi-Scheme Isolation.
  */
 
+import { isPrivateBaselineOwner, parseBaselineRequest, readPrivateBaseline, renderPrivateBaseline } from "./private-baseline.js";
 import { findResearchCompany, renderResearchCard, renderResearchWatchlist, renderResearchSection, renderCompanyNews, getStockResearchKeyboard } from "./research.js";
 import { generateRequestId, safeLog } from "./utils.js";
 import { validateWebhookSecret } from "./auth.js";
@@ -244,6 +245,41 @@ export default {
         entitlements: [],
         activeScheme: "gobardhan",
       };
+    }
+
+    // Handle private document requests entirely inside the gateway. They must never
+    // reach the public snapshot payload, workflow dispatch, model or request store.
+    const baselineRequest = parseBaselineRequest(rawText);
+    const usePrivateBaseline = isPrivateBaselineOwner(env, auth, userId, chatId) && message.chat.type === "private";
+    if (baselineRequest && (!baselineRequest.ownerDefault || usePrivateBaseline)) {
+      let replyText = "Private research memory is not available for this chat.";
+      const requester = { auth, userId, chatId };
+      if (usePrivateBaseline) {
+        if (!baselineRequest.ticker) replyText = "Usage: /memory SYMBOL (for example, /memory DIVISLAB)";
+        else {
+          const row = await readPrivateBaseline(env, baselineRequest.ticker, requester);
+          if (row) {
+            let current = null, generatedAt = null;
+            if (!row.profile.archive_only) {
+              try {
+                const cached = (await getSnapshot(env))?.snapshot;
+                const company = findResearchCompany(cached?.research_companies, row.ticker);
+                if (company?.schemes?.some(s => s.id === "pharma_cdmo")) {
+                  current = scopeCompanyToScheme(company, "pharma_cdmo", cached);
+                  generatedAt = cached.generated_at;
+                }
+              } catch { /* Baseline stays usable if the public snapshot cannot be read. */ }
+            }
+            replyText = renderPrivateBaseline(row, current, generatedAt);
+          } else replyText = baselineRequest.ownerDefault ? "" : "No matching private baseline is available for that ticker.";
+        }
+      }
+      if (replyText) {
+        if (botToken) ctx.waitUntil(sendMessage(botToken, chatId, replyText, {
+          requestId, parseMode: null, protectContent: true,
+        }));
+        return new Response("OK", { status: 200 });
+      }
     }
 
     // Determine current active scheme
@@ -776,6 +812,9 @@ export default {
             }) : "Company research is not available in your authorized watchlist. Use /watchlist to see monitored companies.";
             const back = getBackAndSwitchKeyboard(activeScheme, auth.isAdmin);
             replyMarkup = comp ? getStockResearchKeyboard(comp.symbol, back) : back;
+            if (comp && currentScheme === "pharma_cdmo" && isPrivateBaselineOwner(env, auth, userId, chatId)) {
+              replyText += "\n\nYour private PDF baseline: /memory " + comp.symbol.split(".")[0];
+            }
             break;
           }
           case IntentType.STOCK_WHY_PROMPT:

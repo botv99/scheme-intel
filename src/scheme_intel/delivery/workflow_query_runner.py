@@ -181,7 +181,8 @@ def process_workflow_query(
         else:
             from ..ingestion.sector_news import search_sector_publishers
 
-            engine = ComplexQueryEngine(publisher_lookup=search_sector_publishers if modern else None)
+            engine = ComplexQueryEngine(publisher_lookup=search_sector_publishers if modern else None,
+                                        memory_first=snapshot.schema_version == "2.0")
         answer = engine.process_query(
             query=query,
             snapshot=snapshot,

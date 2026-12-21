@@ -37,6 +37,7 @@ export async function sendMessage(botToken, chatId, text, options = {}) {
   const payload = {
     chat_id: String(chatId),
     text: text.slice(0, 4000), // Telegram max message limit safe truncation
+    ...(options.protectContent ? { protect_content: true } : {}),
     ...(parseMode ? { parse_mode: parseMode } : {}),
     ...(options.replyMarkup ? { reply_markup: options.replyMarkup } : {}),
   };
@@ -71,6 +72,7 @@ export async function sendMessage(botToken, chatId, text, options = {}) {
       const fallbackPayload = {
         chat_id: String(chatId),
         text: text.slice(0, 4000),
+        ...(options.protectContent ? { protect_content: true } : {}),
         ...(options.replyMarkup ? { reply_markup: options.replyMarkup } : {}),
       };
 
@@ -90,7 +92,7 @@ export async function sendMessage(botToken, chatId, text, options = {}) {
       chatId: String(chatId),
       requestId: options.requestId,
       status: resp.status,
-      description,
+      description: options.protectContent ? "protected reply failed" : description,
     });
     return { success: false, status: resp.status, error: description };
   } catch (err) {

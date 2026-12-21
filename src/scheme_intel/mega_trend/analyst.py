@@ -414,12 +414,13 @@ _SWING_QUERY = re.compile(
 
 
 def answer_question(query, companies, *, provider, explicit=None, market_flows=None, fresh_lookup=fetch_fresh_news,
-                    now=None, scheme=None, publisher_lookup=None) -> str:
+                    now=None, scheme=None, publisher_lookup=None, allow_live_lookup=True) -> str:
     today = (now or datetime.now(timezone.utc)).astimezone(INDIA_TIME).date()
     selected = _pick_rows(companies, query, explicit)
     if not selected and explicit:
         return "That ticker is not available on your authorized watchlist."
-    scheme, publisher_candidates, publisher_coverage = _publisher_research(scheme, today, publisher_lookup)
+    scheme, publisher_candidates, publisher_coverage = _publisher_research(
+        scheme, today, publisher_lookup if allow_live_lookup else None)
     if not selected:
         contextual = _theme_facts(scheme, today)
         pulse = pulse_fact(companies, today)
@@ -428,6 +429,8 @@ def answer_question(query, companies, *, provider, explicit=None, market_flows=N
                      "Theme developments are not proof of a company-specific benefit.", pulse["text"]]
             if publisher_coverage:
                 lines.append(publisher_coverage)
+            elif not allow_live_lookup:
+                lines.append("Using saved sector research; no site refresh requested.")
             if not contextual:
                 lines.append("No source-linked sector or policy items were available.")
             contextual = [pulse, *contextual]
@@ -444,7 +447,7 @@ def answer_question(query, companies, *, provider, explicit=None, market_flows=N
     responses = []
     for company in selected:
         try:
-            fresh = [] if _scoped_fresh(publisher_candidates, company, today) else fresh_lookup(company)
+            fresh = [] if not allow_live_lookup or _scoped_fresh(publisher_candidates, company, today) else fresh_lookup(company)
         except Exception as exc:
             logger.warning("Fresh Mega Trend headlines unavailable (%s)", type(exc).__name__)
             fresh = None
@@ -461,6 +464,8 @@ def answer_question(query, companies, *, provider, explicit=None, market_flows=N
         lines = [f"*{_clean(company['name'])} ({_clean(company['symbol'])})*"]
         if publisher_coverage:
             lines.append(publisher_coverage)
+        elif not allow_live_lookup:
+            lines.append("Using saved company research; no site refresh requested.")
         if observed != "READY" or fresh is None:
             lines.append("Coverage: " + ("fresh lookup unavailable; " if fresh is None else "")
                          + f"stored intake {_clean(observed).lower()}. Missing items do not prove nothing happened.")
