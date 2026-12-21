@@ -168,3 +168,20 @@ publisher requests merely to summarize stored records. The existing scheduled in
 public facts and preserves the original PDF. For an extra on-demand check, ask
 `/research SYMBOL refresh news`. Fresh links are used as query-time leads; they do not overwrite
 history or become management guidance just because a headline says so.
+
+#### Verify the Telegram lookup after deployment
+
+`/memory DIVISLAB` → Telegram Gateway owner and Pharma CDMO check → Supabase ticker lookup
+→ Telegram reply. This does not dispatch GitHub Actions or scrape a site. GitHub contains the
+[lookup code](../cloudflare/telegram-gateway/src/private-baseline.js) and the schema, not the data.
+The Supabase project used by the Worker must already contain the imported rows: installing the
+schema in a new project does not copy them.
+
+1. Merge the reviewed code into `main`. In the Cloudflare Worker's runtime settings, verify
+   `SUPABASE_URL` points to the populated project, `SUPABASE_SERVICE_ROLE_KEY` is set as a
+   secret, and `SCHEME_INTEL_PRIVATE_OWNER_ID` is set to your Telegram user ID. Do not commit
+   secret values to GitHub.
+2. Run the manual **Deploy Cloudflare Worker** workflow on `main`.
+3. Open the bot's private chat as the configured owner and send `/memory DIVISLAB`.
+   A reply headed “Private PDF baseline” confirms the live lookup. The saved entry can still
+   render if the separate public market snapshot is unavailable.
