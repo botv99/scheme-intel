@@ -256,7 +256,7 @@ def build_intake(ingested: dict, as_of: datetime) -> dict:
             continue
         for scope in declared or [None]:
             item = {"source": source, **({"scheme_id": scope} if scope else {})}
-            target = checked if status in {"OK", "HEALTHY", "EMPTY", "NO_MATCH", "NO_MATCHES", "SUCCESS"} else issues
+            target = checked if status in {"OK", "HEALTHY", "EMPTY", "FILTERED_EMPTY", "NO_MATCH", "NO_MATCHES", "SUCCESS"} else issues
             if item not in target:
                 target.append(item)
     stale = age is None or age < -0.1 or age > 30

@@ -80,6 +80,8 @@ def test_outage_and_aging_are_distinct_from_successful_empty_feeds():
     intake = build_intake(current, NOW)
     assert intake["status"] == "PARTIAL" and intake["failed_sources"] == [{"source": "USFDA", "scheme_id": CDMO.id}]
     assert build_intake({"generated_at": NOW.isoformat()}, NOW)["status"] == "UNKNOWN"
+    assert build_intake({"generated_at": NOW.isoformat(), "source_health_records": [
+        {"source": "Results RSS", "status": "FILTERED_EMPTY"}]}, NOW)["status"] == "READY"
 
 
 def test_coverage_and_policy_survive_snapshot_serialization_and_old_unscoped_news_does_not():
