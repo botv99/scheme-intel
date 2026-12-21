@@ -8,11 +8,13 @@ from .fundamentals import fiscal_date, number
 
 logger = logging.getLogger(__name__)
 INCOME = {"revenue": ("TotalRevenue",), "ebitda": ("EBITDA",), "pat": ("NetIncome",),
-          "diluted_eps": ("DilutedEPS",), "ebit": ("EBIT",), "operating_income": ("OperatingIncome",)}
-CASH = {"cfo": ("OperatingCashFlow",), "free_cash_flow": ("FreeCashFlow",)}
+          "diluted_eps": ("DilutedEPS",), "ebit": ("EBIT",), "operating_income": ("OperatingIncome",), "gross_profit": ("GrossProfit",),
+          "interest_expense": ("InterestExpense",), "tax": ("TaxProvision",),
+          "depreciation": ("ReconciledDepreciation",)}
+CASH = {"cfo": ("OperatingCashFlow",), "free_cash_flow": ("FreeCashFlow",), "capex": ("CapitalExpenditure",)}
 BALANCE = {"assets": ("TotalAssets",), "current_liabilities": ("CurrentLiabilities",), "equity": ("StockholdersEquity",),
            "debt": ("TotalDebt",), "cash": ("CashCashEquivalentsAndShortTermInvestments", "CashAndCashEquivalents"),
-           "working_capital": ("WorkingCapital",), "receivables": ("Receivables", "AccountsReceivable")}
+           "current_assets": ("CurrentAssets",), "inventory": ("Inventory",), "working_capital": ("WorkingCapital",), "receivables": ("Receivables", "AccountsReceivable")}
 
 
 def statement_rows(frame, names):
@@ -61,7 +63,7 @@ class YahooResearchProvider:
         return {
             "sector": info.get("sector"), "industry": info.get("industry"),
             "business": str(info.get("longBusinessSummary") or "")[:700],
-            "quarterly": quarterly, "annual": annual, "cash": cash, "balance": balances[0] if balances else {},
+            "quarterly": quarterly, "annual": annual, "cash": cash, "balance": balances[0] if balances else {}, "balances": balances,
             "source": {"name": "Yahoo Finance (verify with issuer filings)",
                        "url": f"https://finance.yahoo.com/quote/{quote(symbol, safe='')}/financials/"},
             "failures": failures,

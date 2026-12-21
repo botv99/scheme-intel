@@ -307,3 +307,17 @@ test("ticker valuation and coverage use the selected watchlist projection", asyn
   assert.equal(gobar.news_status, "READY");
   assert.deepEqual(Object.keys(gobar.peer_views), ["gobardhan"]);
 });
+
+test("retained financials show date, and expired forecasts are only historical", () => {
+  const base = snapshot.research_companies.GAIL;
+  const text = renderResearchCard({ ...base,
+    fundamentals: { ...base.fundamentals, memory_status: "RETAINED_OR_IMPORTED",
+      annual: [{ period: "2026-03-31", yoy: { revenue: 10 }, source_url: "https://filings.example/annual" }] },
+    guidance: [{ title: "Older outlook", url: "https://filings.example/outlook", verification: "issuer_disclosure",
+      status: "IN_HORIZON", valid_through: "2026-10-01" }]
+  }, { now: new Date("2026-12-21T10:00:00Z") });
+  assert.match(text, /showing dated saved or imported results/i);
+  assert.match(text, /Annual YoY/);
+  assert.match(text, /Historical\/unverified outlook/);
+  assert.doesNotMatch(text, /Issuer guidance \(through/);
+});

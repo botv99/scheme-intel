@@ -53,6 +53,8 @@ export function renderResearchCard(company, { valuationOnly = false, stale = fal
     `Peer median P/E: ${amount(fin.peer_median_pe, "×")} | P/E change (30d): ${signed(fin.pe_change_30d_pct, "%")}`,
     `ROCE: ${amount(fin.roce, "%")} | ROE: ${amount(fin.roe, "%")}`,
   ];
+  if (fin.memory_status === "RETAINED_OR_IMPORTED") m.push("Financial refresh unavailable; showing dated saved or imported results.");
+  if (finite(fin.ttm_eps)) m.push(`TTM diluted EPS (${label(fin.ttm_period || "undated")}): ${rupees(fin.ttm_eps)}`);
   if (company.industry) m.push(`Industry: ${label(company.industry)}`);
   if (fin.ttm_eps != null && fin.ttm_eps <= 0) m.push("Trailing P/E is not meaningful when trailing earnings per share are zero or negative.");
   if (fin.peer_basis) m.push(`Peer group: ${label(fin.peer_basis)}`);
@@ -75,7 +77,14 @@ export function renderResearchCard(company, { valuationOnly = false, stale = fal
   if (finite(fin.observed_pe_median)) {
     m.push(`Observed median P/E: ${amount(fin.observed_pe_median, "×")} (${amount(fin.observed_pe_count)} observations)`);
   }
+  const annual = array(fin.annual)[0];
+  if (annual) {
+    m.push(`Annual YoY (${cite(annual.source_url, annual.period || "undated")}): revenue ${signed(annual.yoy?.revenue, "%")} · EBITDA ${signed(annual.yoy?.ebitda, "%")} · PAT ${signed(annual.yoy?.pat, "%")} · EPS ${signed(annual.yoy?.diluted_eps, "%")}`);
+  }
   const current = q[0];
+  if (current && [current.ebitda_margin_pct, current.pat_margin_pct, fin.debt_to_equity].some(finite)) {
+    m.push(`EBITDA margin: ${amount(current.ebitda_margin_pct, "%")} | PAT margin: ${amount(current.pat_margin_pct, "%")} | Debt/equity: ${amount(fin.debt_to_equity, "×")}`);
+  }
   if (current) m.push(`QoQ / YoY: revenue ${signed(current.qoq?.revenue, "%")} / ${signed(current.yoy?.revenue, "%")}; EBITDA ${signed(current.qoq?.ebitda, "%")} / ${signed(current.yoy?.ebitda, "%")}; PAT ${signed(current.qoq?.pat, "%")} / ${signed(current.yoy?.pat, "%")}`);
   const positions = array(company.shareholding)[0];
   if (positions) {
@@ -120,7 +129,21 @@ export function renderResearchCard(company, { valuationOnly = false, stale = fal
       const items = values.slice(0, 2).map((item) => typeof item === "string" ? item : item?.summary || item?.text || item?.title).filter(Boolean);
       if (items.length) m.push(`${name}: ${items.map((v) => label(v, 120)).join("; ")}`);
     };
-    notes(company.guidance, "Guidance");
+    const guidance = array(company.guidance);
+    const verified = guidance.find((r) => r.verification === "issuer_disclosure" && r.status === "IN_HORIZON" &&
+      typeof r.valid_through === "string" && r.valid_through >= indiaDate(now));
+    if (verified) m.push(`Issuer guidance (through ${label(verified.valid_through)}): ${cite(verified.url, verified.title || verified.summary)}`);
+    else {
+      const historic = guidance[0];
+      if (historic) m.push(`Historical/unverified outlook: ${cite(historic.url, historic.title || historic.summary)}`);
+      else if (!pharma?.historical_guidance_note) m.push("No verified current guidance in memory.");
+    }
+    const disclosure = array(company.guidance_disclosures)[0];
+    if (disclosure) m.push(`Disclosure to review, not a forecast: ${cite(disclosure.url, disclosure.title)}`);
+    const metric = array(company.sector_metrics)[0];
+    if (metric) m.push(`${metric.status === "reported" ? "Reported" : "Announced, not realized"}: ${label(metric.metric)} ${amount(metric.value)} ${label(metric.unit)} (${cite(metric.url, metric.date)})`);
+    const lens = array(company.sector_lenses)[0];
+    if (lens) m.push(`Sector research checklist: ${label(array(lens.topics).join("; "), 200)}`);
     notes(company.risks, "Risks");
     notes(company.policy, "Recent policy or trade development");
     notes(array(company.catalysts).filter((row) => row.status === "needs_review"), "Catalysts to verify");

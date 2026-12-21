@@ -75,3 +75,25 @@ restrictions. A dated sector headline is stored in theme context (existing snaps
 International reporting may provide context but not evidence of local impact. The 30-day India-calendar
 window uses the original feed publication date, not the run date. Public feeds do not guarantee access
 from every network or exhaustive coverage; for commercial redistribution, check publisher terms separately.
+
+### Per-stock financial memory
+
+Each enabled ticker now carries its own capped statement archive (up to 16 quarter-ends,
+8 annual periods, 8 cash-flow years and 8 balance sheets), up to 12 ownership dates and
+scope-filtered dates and disclosure links. Refreshes retain previous observations when the
+provider returns less history or goes down. Period-end, observed date, source URL and, when
+supplied, publication date are separate. Fiscal comparisons do not bridge missing quarters
+or incompatible sources/bases. With negative base earnings, percentage growth is not
+reported; the underlying result still shows.
+
+`/stock` shows dated results and `/research TICKER` can target e.g. Q2 FY27 or FY2026.
+The bot separates actual financials, historical growth, watchlist-relevant sector metrics,
+prior research notes and dated, sourced issuer guidance. Known guidance past its stated
+horizon is historical. A link to an earnings call does not imply a verified forecast.
+No background message is sent.
+
+Use `config/research_evidence.example.yaml` for a permitted historical backfill or
+company-specific guidance and operational KPIs, e.g. realised vs announced CBG capacity,
+deepwater project awards and milestones, and CDMO lines with revenue vs projects in development.
+The Pharma matrix supplies the desired fields; it is not copied into this public repository.
+Do not commit private files or market-data content you are not entitled to publish.

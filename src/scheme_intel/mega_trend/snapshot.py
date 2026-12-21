@@ -15,8 +15,9 @@ import yaml
 
 from ..schemes.registry import SchemeRegistry
 from .catalysts import company_catalysts
+from .company_memory import LENSES, disclosure_memory, holding_memory, lift_legacy_memory, sector_metric_memory, statement_memory
 from .evidence import (COMPANY_NEWS_DAYS, INDIA_TIME, POLICY_NEWS_DAYS, attribute, build_intake,
-                       carry_evidence, scheme_intake_status)
+                       carry_evidence, scheme_intake_status, source_kind)
 from .fundamentals import add_comparables, change, fiscal_date, normalize_financials, number, quality_view, ratio
 from .provider import YahooResearchProvider
 from .pharma import SCHEME_ID as PHARMA_ID, ownership_flags, profile_from_memory
@@ -115,7 +116,8 @@ def thesis_context(company: dict) -> dict:
         return {"state": "PRICE_DATA_UNAVAILABLE_OR_STALE", "summary": "The market observation is not current enough to assess the move."}
     if f.get("trailing_pe") is None:
         return {"state": "VALUATION_UNAVAILABLE", "summary": "There is not enough comparable earnings data to call the stock cheaper."}
-    if memory.get("new_financial_period") or company.get("guidance"):
+    if memory.get("new_financial_period") or any(r.get("status") == "IN_HORIZON" and
+                                                    r.get("verification") == "issuer_disclosure" for r in company.get("guidance", [])):
         return {"state": "REVIEW_DISCLOSURES", "summary": "Check results and dated guidance before interpreting the move; a lower multiple alone is not evidence of upside."}
     if company.get("news") or any(c.get("status") == "needs_review" for c in company.get("catalysts", [])):
         return {"state": "REVIEW_CATALYST", "summary": "Relevant headlines exist, but timing alone does not establish what caused the move or whether earnings changed."}
@@ -179,20 +181,48 @@ def build_snapshot(schemes, ingested, provider, *, as_of: datetime, previous=Non
             logger.warning("Company data unavailable: %s (%s)", symbol, type(exc).__name__)
             source = {"failures": ["financial provider unavailable"]}
         notes = curated.get(symbol) or {}
+        previous_company = previous.get("research_companies", {}).get(symbol, {})
+        if previous_company and str(previous_company.get("symbol") or "").upper() != symbol:
+            previous_company = {}
+        memberships = {s["id"] for s in c["schemes"]}
         m = market_metrics(prices.get(symbol, {}), benchmark, today)
-        f = normalize_financials(source.get("quarterly", []), price=m.get("price"), report_date=today,
-                                 cash=source.get("cash"), balance=source.get("balance"), annual_income=source.get("annual"))
-        fetched_holdings = provider.holdings(c.get("screener_id") or prices.get(symbol, {}).get("screener_id")) if hasattr(provider, "holdings") else []
-        holdings_by_date = {item.get("date"): item for item in [*fetched_holdings, *(notes.get("shareholding") or [])]}
-        holdings = dated_entries(list(holdings_by_date.values()), today, 3)
+        prior_financials = previous_company.get("financial_memory") or lift_legacy_memory(previous_company, previous.get("generated_at"))
+        financial_memory = statement_memory(symbol, source, prior_financials,
+                                            notes.get("financial_history") or {}, today)
+        f = normalize_financials(financial_memory["quarterly"], price=m.get("price"), report_date=today,
+                                 cash=financial_memory["cash"], annual_income=financial_memory["annual"],
+                                 balances=financial_memory["balances"],
+                                 balance=next(iter(financial_memory["balances"]), {}))
+        f["memory_status"] = financial_memory["status"]
+        try:
+            fetched_holdings = provider.holdings(c.get("screener_id") or prices.get(symbol, {}).get("screener_id")) if hasattr(provider, "holdings") else []
+        except Exception as exc:
+            logger.warning("Company holdings unavailable: %s (%s)", symbol, type(exc).__name__)
+            fetched_holdings = []
+            source.setdefault("failures", []).append("shareholding provider unavailable")
+        holdings = holding_memory(previous_company.get("shareholding"), fetched_holdings, notes.get("shareholding"), today)
         delivery = deliveries.get(symbol)
         delivery_rows = dated_entries(notes.get("delivery") or ([delivery] if delivery else []), today, 1)
-        if len(holdings) >= 2 and 75 <= (fiscal_date(holdings[0]["date"]) - fiscal_date(holdings[1]["date"])).days <= 108:
-            latest, last = holdings[:2]
-            holdings[0] = {**latest, "qoq_pp": {k: round(a - b, 2) for k in ("promoter_pct", "fii_pct", "dii_pct", "mutual_fund_pct", "pledge_pct")
-                                              if (a := number(latest.get(k))) is not None and (b := number(last.get(k))) is not None}}
-        previous_company = previous.get("research_companies", {}).get(symbol, {})
-        memberships = {s["id"] for s in c["schemes"]}
+        notes_by_key = {}
+        for row in dated_entries(notes.get("guidance"), today, 24):
+            if row.get("scheme_id") and row["scheme_id"] not in memberships:
+                continue
+            link = row["url"]
+            verified = row.get("verification") == "issuer_disclosure" and source_kind(link) in {"issuer", "filing"}
+            row["verification"] = "issuer_disclosure" if verified else "sourced_note_unverified"
+            row["valid_through"] = fiscal_date(row.get("valid_through"))
+            row["status"] = ("HISTORICAL" if row["valid_through"] and row["valid_through"] < today
+                             else "IN_HORIZON" if row["valid_through"] else "HORIZON_UNSPECIFIED")
+            row["valid_through"] = row["valid_through"].isoformat() if row["valid_through"] else None
+            notes_by_key[(row.get("scheme_id"), link, row["date"], str(row.get("title") or ""))] = row
+        for row in dated_entries(previous_company.get("guidance"), today, 24):
+            if row.get("scheme_id") and row["scheme_id"] not in memberships:
+                continue
+            horizon = fiscal_date(row.get("valid_through"))
+            if horizon and horizon < today:
+                row["status"] = "HISTORICAL"
+            notes_by_key.setdefault((row.get("scheme_id"), row["url"], row["date"], str(row.get("title") or "")), row)
+        guidance = sorted(notes_by_key.values(), key=lambda r: r["date"], reverse=True)[:12]
         # Cap each theme independently so a busy overlap can't evict the other theme's news.
         news_memory = [item for sid in sorted(memberships)
                        for item in carry_evidence(company_evidence.get(symbol), previous_company.get("news"), as_of=today,
@@ -203,10 +233,17 @@ def build_snapshot(schemes, ingested, provider, *, as_of: datetime, previous=Non
         prior_catalysts = [r for r in previous_company.get("catalysts", [])
                            if r.get("scheme_id") in memberships and r.get("relevance") == "issuer_named"]
         c.update({"sector": source.get("sector") or (c["sectors"][0] if c["sectors"] else None),
-                  "industry": source.get("industry"), "business": source.get("business"), "market": m,
-                  "fundamentals": f, "sources": [source["source"]] if source.get("source") else [],
+                  "industry": source.get("industry") or previous_company.get("industry"),
+                  "business": source.get("business") or previous_company.get("business"), "market": m,
+                  "fundamentals": f, "financial_memory": financial_memory,
+                  "sources": [source["source"]] if source.get("source") else previous_company.get("sources", []),
+                  "sector_lenses": [{"scheme_id": sid, "topics": list(LENSES[sid])} for sid in sorted(memberships) if sid in LENSES],
+                  "sector_metrics": sector_metric_memory(previous_company.get("sector_metrics"), notes.get("sector_metrics"),
+                                                        memberships, today),
+                  "guidance_disclosures": disclosure_memory(company_evidence.get(symbol), previous_company.get("guidance_disclosures"),
+                                                           memberships, today),
                   "coverage_notes": source.get("failures", []) + (["No quarterly financials available"] if not f["quarterly"] else []),
-                  "news": news_memory, "news_snapshot_at": intake["generated_at"], "news_status": card_status, "guidance": dated_entries(notes.get("guidance"), today),
+                  "news": news_memory, "news_snapshot_at": intake["generated_at"], "news_status": card_status, "guidance": guidance,
                   "risks": dated_entries(notes.get("risks"), today), "policy": dated_entries(notes.get("policy"), today),
                   "events": dated_entries(notes.get("events"), today), "shareholding": holdings,
                   "delivery": delivery_rows,

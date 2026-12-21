@@ -39,22 +39,72 @@ def consecutive_quarters(rows: list[dict]) -> bool:
     return bool(dates) and all(dates) and all(75 <= (a - b).days <= 108 for a, b in zip(dates, dates[1:]))
 
 
-def compare_periods(rows: list[dict], keys: tuple[str, ...]) -> list[dict]:
-    """Never call a comparison QoQ/YoY when a period was omitted."""
+COMPARISON_FIELDS = ("revenue", "ebitda", "pat", "diluted_eps", "ebit", "operating_income",
+                     "gross_profit", "interest_expense", "tax", "depreciation", "cfo", "free_cash_flow",
+                     "capex", "debt", "equity")
+MARGIN_FIELDS = ("ebitda_margin_pct", "pat_margin_pct", "operating_margin_pct", "gross_margin_pct",
+                 "roce_pct", "roe_pct")
+
+
+def _pct(n, d):
+    value = ratio(n, d)
+    return round(value * 100, 2) if value is not None else None
+
+
+def _with_margins(row):
+    sales = row.get("revenue")
+    return {**row, "ebitda_margin_pct": _pct(row.get("ebitda"), sales),
+            "pat_margin_pct": _pct(row.get("pat"), sales),
+            "operating_margin_pct": _pct(row.get("operating_income"), sales),
+            "gross_margin_pct": _pct(row.get("gross_profit"), sales)}
+
+
+def _comparable(a, b):
+    family = a.get("source_family")
+    return (a.get("basis") == b.get("basis") and
+            (family == b.get("source_family") if family else
+             not b.get("source_family") and a.get("source_url") == b.get("source_url")))
+
+
+def compare_periods(rows: list[dict], keys: tuple[str, ...], *, annual=False) -> list[dict]:
+    """Do not bridge missing periods or different accounting/source bases."""
     out = []
     for row in rows:
         current = fiscal_date(row["period"])
-        prior = [(current - fiscal_date(r["period"]), r) for r in rows if r["period"] < row["period"]]
+        prior = [(current - fiscal_date(r["period"]), r) for r in rows
+                 if r["period"] < row["period"] and _comparable(row, r)]
         qoq = next((r for diff, r in prior if 75 <= diff.days <= 108), {})
         yoy = next((r for diff, r in prior if 350 <= diff.days <= 380), {})
-        out.append({**row, "qoq": {k: change(row.get(k), qoq.get(k)) for k in keys},
-                    "yoy": {k: change(row.get(k), yoy.get(k)) for k in keys}})
+        def margin_delta(other):
+            return {k: round(n - p, 2) for k in MARGIN_FIELDS
+                    if (n := number(row.get(k))) is not None and (p := number(other.get(k))) is not None}
+        data = {**row, "yoy": {k: change(row.get(k), yoy.get(k)) for k in keys}, "yoy_pp": margin_delta(yoy)}
+        if not annual:
+            data.update(qoq={k: change(row.get(k), qoq.get(k)) for k in keys}, qoq_pp=margin_delta(qoq))
+        out.append(data)
     return out
+
+
+def _growth_history(annual):
+    if not annual:
+        return {}
+    latest = annual[0]
+    end = fiscal_date(latest["period"])
+    result = {}
+    for years in (3, 5):
+        base = next((r for r in annual[1:] if _comparable(latest, r) and
+                     abs((end - fiscal_date(r["period"])).days - 365.2425 * years) <= 14), {})
+        for key in ("revenue", "pat", "diluted_eps"):
+            a, b = number(latest.get(key)), number(base.get(key))
+            if a is not None and b is not None and a > 0 and b > 0:
+                result[f"{key}_{years}y_cagr_pct"] = round(((a / b) ** (1 / years) - 1) * 100, 2)
+    return result
 
 
 def normalize_financials(
     quarterly: list[dict], *, price: float | None, report_date: date, balance: dict | None = None,
     cash: list[dict] | None = None, annual_income: list[dict] | None = None,
+    balances: list[dict] | None = None,
 ) -> dict:
     def published(rows):
         result = {}
@@ -65,16 +115,28 @@ def normalize_financials(
                 result[end.isoformat()] = {**row, "period": end.isoformat()}
         return [result[k] for k in sorted(result, reverse=True)]
 
-    rows = published(quarterly)
-    ttm = rows[:4] if len(rows) >= 4 and consecutive_quarters(rows[:4]) else []
+    rows = [_with_margins(row) for row in published(quarterly)]
+    ttm = rows[:4] if (len(rows) >= 4 and consecutive_quarters(rows[:4]) and
+                       all(_comparable(rows[0], r) for r in rows[:4])) else []
     eps = [number(r.get("diluted_eps")) for r in ttm]
     eps_ttm = sum(eps) if len(eps) == 4 and None not in eps else None
     pe = ratio(price, eps_ttm)
-    annual = published(annual_income or [])
+    annual = [_with_margins(row) for row in published(annual_income or [])]
+    cash_rows = published(cash or [])
+    balance_rows = published(balances or ([balance] if balance else []))
+    for year in annual:
+        same_cash = next((r for r in cash_rows if r["period"] == year["period"] and _comparable(year, r)), {})
+        same_balance = next((r for r in balance_rows if r["period"] == year["period"] and _comparable(year, r)), {})
+        year.update({k: same_cash[k] for k in ("cfo", "free_cash_flow", "capex") if k in same_cash})
+        year.update({k: same_balance[k] for k in ("debt", "equity", "cash", "working_capital") if k in same_balance})
+        assets, liabilities = number(same_balance.get("assets")), number(same_balance.get("current_liabilities"))
+        year["cfo_pat"] = ratio(year.get("cfo"), year.get("pat"))
+        year["roce_pct"] = _pct(year.get("ebit"), assets - liabilities if assets is not None and liabilities is not None else None)
+        year["roe_pct"] = _pct(year.get("pat"), year.get("equity"))
     # Cash conversion uses identical fiscal periods, never annual cash / quarterly profit.
-    cash_row = published(cash or [])
+    cash_row = cash_rows
     cash_row = cash_row[0] if cash_row else {}
-    same_income = next((r for r in annual if r["period"] == cash_row.get("period")), {})
+    same_income = next((r for r in annual if r["period"] == cash_row.get("period") and _comparable(r, cash_row)), {})
     cfo, pat = number(cash_row.get("cfo")), number(same_income.get("pat"))
     balance = dict(balance or {})
     bdate = fiscal_date(balance.get("period"))
@@ -83,20 +145,26 @@ def normalize_financials(
     assets, liabilities = number(balance.get("assets")), number(balance.get("current_liabilities"))
     capital = assets - liabilities if assets is not None and liabilities is not None else None
     equity = number(balance.get("equity"))
-    balance_income = next((r for r in annual if r["period"] == balance.get("period")), {})
+    balance_income = next((r for r in annual if r["period"] == balance.get("period") and _comparable(r, balance)), {})
     ebit = number(balance_income.get("ebit"))
     profit = number(balance_income.get("pat"))
     roce, roe = ratio(ebit, capital), ratio(profit, equity)
     latest = rows[0] if rows else {}
     opm = ratio(latest.get("operating_income"), latest.get("revenue"))
     return {
-        "quarterly": compare_periods(rows[:8], ("revenue", "ebitda", "pat", "diluted_eps")),
+        "quarterly": compare_periods(rows, COMPARISON_FIELDS),
+        "annual": compare_periods(annual, COMPARISON_FIELDS, annual=True),
+        "long_term_growth": _growth_history(annual),
+        "cash_history": cash_rows, "balance_history": balance_rows,
         "currency": "INR", "quarterly_unit": "INR", "cash_flow_unit": "INR", "ttm_eps": number(eps_ttm), "ttm_period": ttm[0]["period"] if ttm else None,
         "trailing_pe": pe, "industry_pe": None, "peer_median_pe": None,
         "roce": round(roce * 100, 2) if roce is not None else None,
         "roe": round(roe * 100, 2) if roe is not None else None,
         "return_method": "Matched fiscal-year EBIT or PAT divided by closing capital employed or equity",
         "operating_margin": round(opm * 100, 2) if opm is not None else None,
+        "ebitda_margin": latest.get("ebitda_margin_pct"), "pat_margin": latest.get("pat_margin_pct"),
+        "debt_to_equity": ratio(balance.get("debt"), balance.get("equity")),
+        "interest_coverage": ratio(balance_income.get("ebit"), balance_income.get("interest_expense")),
         "cash_flow": {"period": cash_row.get("period"), "cfo": cfo, "pat": pat, "cfo_pat": ratio(cfo, pat),
                       "free_cash_flow": number(cash_row.get("free_cash_flow"))},
         "balance": balance,

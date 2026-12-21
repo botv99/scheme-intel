@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field, ValidationError
 
 from ..schemes.models import SchemeConfig, SchemeStock
 from .evidence import (COMPANY_NEWS_DAYS, INDIA_TIME, attribute, canonical_url as url, carry_evidence, contains, normal)
-from .fundamentals import add_comparables
+from .fundamentals import add_comparables, fiscal_date
 
 logger = logging.getLogger(__name__)
 
@@ -43,7 +43,7 @@ def scoped_companies(companies: dict, allowed, scheme_id: str | None = None) -> 
             profile = company.get("pharma_profile")
             if profile and profile.get("scheme_id") not in allow:
                 result[symbol].pop("pharma_profile", None)
-            for name in ("policy", "guidance", "events", "risks", "news", "sources", "shareholding", "delivery", "bulk_deals", "catalysts"):
+            for name in ("policy", "guidance", "events", "risks", "news", "sources", "shareholding", "delivery", "bulk_deals", "catalysts", "sector_lenses", "guidance_disclosures", "sector_metrics"):
                 result[symbol][name] = [r for r in company.get(name, []) if isinstance(r, dict)
                                        and (not r.get("scheme_id") or str(r["scheme_id"]).lower() in allow)]
     for company in result.values():
@@ -114,6 +114,61 @@ def _metric(value, suffix=""):
     return f"{value:,.2f}{suffix}" if isinstance(value, (float, int)) else "N/A"
 
 
+def _fiscal_filter(query: str) -> tuple[str | None, bool]:
+    quarter = re.search(r"\bq([1-4])\s*fy\s*(20\d{2}|\d{2})\b", query, re.I)
+    fy = re.search(r"\bfy\s*(20\d{2}|\d{2})\b", query, re.I)
+    if quarter:
+        year = int(quarter[2]) + (2000 if len(quarter[2]) == 2 else 0)
+        month = {"1": "06", "2": "09", "3": "12", "4": "03"}[quarter[1]]
+        return f"{year if quarter[1] == '4' else year-1}-{month}", False
+    if fy:
+        year = int(fy[1]) + (2000 if len(fy[1]) == 2 else 0)
+        return f"{year}-03", True
+    explicit = re.search(r"\b20\d{2}-\d{2}-\d{2}\b", query)
+    return (explicit[0], False) if explicit else (None, False)
+
+
+def _history_facts(c, query):
+    fund = c["fundamentals"]
+    period, annual_only = _fiscal_filter(query)
+    history = []
+    if period:
+        candidates = fund.get("annual" if annual_only else "quarterly") or []
+        selected = [row for row in candidates if str(row.get("period") or "").startswith(period)]
+        if not selected:
+            return [{"kind": "Historical coverage", "text": f"No comparable recorded {'annual' if annual_only else 'quarterly'} result for {period}."}]
+        blocks = [(annual_only, selected)]
+    elif re.search(r"\b(annual|yearly|fiscal|cagr)\b", query, re.I):
+        blocks = [(True, (fund.get("annual") or [])[:4])]
+    else:
+        blocks = [(False, (fund.get("quarterly") or [])[:2]), (True, (fund.get("annual") or [])[:2])]
+    for annual, records in blocks:
+        for row in records:
+            metrics = [f"{caption} {_metric(row[key], unit)}" for key, caption, unit in
+                       (("revenue", "Revenue", " INR"), ("ebitda", "EBITDA", " INR"), ("pat", "PAT", " INR"),
+                        ("diluted_eps", "Diluted EPS", " INR/share"), ("ebitda_margin_pct", "EBITDA margin", "%"),
+                        ("pat_margin_pct", "PAT margin", "%"), ("roce_pct", "ROCE", "%"), ("roe_pct", "ROE", "%"),
+                        ("cfo", "CFO", " INR"), ("free_cash_flow", "FCF", " INR"), ("debt", "Debt", " INR"))
+                       if row.get(key) is not None]
+            for label, change_field in (("QoQ", "qoq"), ("YoY", "yoy")):
+                change = row.get(change_field) or {}
+                deltas = [f"{k.upper()} {_metric(change[k], '%')}" for k in ("revenue", "ebitda", "pat", "diluted_eps")
+                          if change.get(k) is not None]
+                if deltas:
+                    metrics.append(f"{label}: " + ", ".join(deltas))
+            history.append({"kind": "Historical annual results" if annual else "Historical quarterly results",
+                            "date": row["period"], "url": url(row.get("source_url")),
+                            "text": f"{row['period']}: " + "; ".join(metrics) + "."})
+    growth = fund.get("long_term_growth") or {}
+    if growth and not period:
+        latest = next(iter(fund.get("annual") or []), {})
+        history.append({"kind": "Historical growth, not guidance", "date": latest.get("period"),
+                        "url": url(latest.get("source_url")), "text": "; ".join(
+                            f"{key.replace('_pct', '').replace('_',' ')} {_metric(value, '%')}"
+                            for key, value in growth.items()) + "."})
+    return history
+
+
 def _facts(c: dict, fresh: list[dict], today, scheme: dict | None = None, query: str = "") -> list[dict]:
     market, fund = c["market"], c["fundamentals"]
     profile = c.get("pharma_profile") or {}
@@ -129,6 +184,16 @@ def _facts(c: dict, fresh: list[dict], today, scheme: dict | None = None, query:
         {"kind": "Sector and financial quality", "text": f"{profile.get('segment') or c.get('industry') or c.get('sector') or 'Sector not available'}; "
          f"business quality {_metric(quality.get('score'), '/10')} at {_metric(quality.get('coverage_pct'), '%')} data coverage."},
     ]
+    status = fund.get("memory_status")
+    if status in {"RETAINED_OR_IMPORTED", "UNAVAILABLE"}:
+        rows.append({"kind": "Historical coverage", "text": "Current financial refresh did not supply quarterly statements; use only dated retained or imported results."})
+    rows.extend(_history_facts(c, query))
+    for lens in c.get("sector_lenses", []):
+        rows.append({"kind": "Sector diligence checklist, not actual company metrics", "text": "; ".join(lens.get("topics", []))})
+    for observation in c.get("sector_metrics", [])[:4]:
+        state = "Reported sector metric" if observation["status"] == "reported" else "Announced sector metric; not realized"
+        rows.append({"kind": state, "date": observation["date"], "url": url(observation["url"]),
+                     "text": f"{observation['metric']}: {_metric(observation['value'])} {observation['unit']}."})
     latest = next(iter(fund.get("quarterly", [])), {})
     if latest:
         qoq, yoy = latest.get("qoq", {}), latest.get("yoy", {})
@@ -178,7 +243,7 @@ def _facts(c: dict, fresh: list[dict], today, scheme: dict | None = None, query:
                      "source": item.get("source"), "source_kind": item.get("source_kind"), "match_reason": item.get("match_reason"),
                      "summary": str(item.get("summary") or "")[:180]})
         seen.add(item["url"])
-    for label, items in (("Management guidance", c.get("guidance", [])), ("Policy context", c.get("policy", [])),
+    for label, items in (("Dated outlook", c.get("guidance", [])), ("Policy context", c.get("policy", [])),
                          ("Risk", c.get("risks", [])),
                          ("Classified catalyst; resolution not verified", [
                              r for r in c.get("catalysts", []) if r.get("status") == "needs_review"
@@ -188,8 +253,17 @@ def _facts(c: dict, fresh: list[dict], today, scheme: dict | None = None, query:
             title = item.get("title") or item.get("summary") or item.get("text")
             if not link or not title or link in seen:
                 continue
-            rows.append({"kind": label, "date": item.get("date"), "text": str(title)[:250], "url": link})
+            kind = label
+            if label == "Dated outlook":
+                kind = "Issuer guidance with recorded horizon" if (
+                    item.get("verification") == "issuer_disclosure" and item.get("status") == "IN_HORIZON"
+                    and (fiscal_date(item.get("valid_through")) or datetime.min.date()) >= today
+                ) else "Historical or unverified outlook note; not current guidance"
+            rows.append({"kind": kind, "date": item.get("date"), "text": str(title)[:250], "url": link})
             seen.add(link)
+    for item in c.get("guidance_disclosures", [])[:2]:
+        rows.append({"kind": "Issuer disclosure to review; not a verified forecast", "date": item.get("date"),
+                     "url": url(item.get("url")), "text": item["title"]})
     rows.extend(_theme_facts(scheme, today, excluded=seen)[:4])
     return rows
 
@@ -224,6 +298,8 @@ def _synthesize(provider, query: str, facts: list[dict]) -> Synthesis | None:
                 "each with evidence_ids. Use the recorded seven-day memory and today's evidence. "
                 "Distinguish today's coverage from older reports, news from causation, proposals from awards, reported results "
                 "from guidance, and market-wide flows from quarterly stock-specific holding changes. "
+                "Dated retained data is not newly refreshed. Never treat a checklist, document title, "
+                "historical growth or an unverified or expired note as current guidance. "
                 "A theme-wide policy item does not establish an issuer's eligibility, contract, or financial effect. "
                 "An aggregator headline is a lead, not a filing. Do not cite a missed topic as proof it did not happen. "
                 "Do not write bull/base/bear cases, scenarios, trade recommendations, price targets, entries or stop losses. "
@@ -271,6 +347,8 @@ def _memory_fallback(facts: list[dict], freshness: str) -> list[str]:
         "Recorded market context", "Reported financial context", "Sector and financial quality", "Quarterly trends",
     } or f["kind"].startswith("Quarterly ownership")]:
         lines.append(f"• {_clean(fact['text'])}")
+    for fact in [r for r in facts if r["kind"] in {"Historical quarterly results", "Historical annual results", "Historical coverage"}][:3]:
+        lines.append(f"• {_clean(fact['text'])}" + (f"\n{fact['url']}" if fact.get("url") else ""))
     for kind in ("Today's news", "Seven-day news memory"):
         lines.append(kind + ":")
         matches = [f for f in facts if f["kind"] == kind]
