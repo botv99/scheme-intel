@@ -37,3 +37,19 @@ node --test
 ```
 
 Once separately authorized for deployment, check `/schemes`, `/val <authorized ticker>`, `/news`, `/timeline`, and `/research why did <authorized ticker> fall?` in the bot's private chat. Verify unauthorized themes stay restricted, stale data is labeled, and a background run sends nothing.
+
+## Evidence contracts and sector isolation
+
+- **Intake:** The research universe is the enabled scheme registry. News feeds are gathered from the configured watchlists; one failed connection is not reported as an empty successful response. Normalized source records carry scope, publication time when supplied, and source/issuer identifiers when available. Raw media ticker hints are not treated as official identifiers.
+- **Attribution:** The same matching rules run over saved intake and on-demand headlines. Clear company names or an exact ticker in a company-event context are needed for media; a filing source on a verified exchange domain may provide an explicit issuer symbol. An ambiguous headline such as “oil prices rose” does not become an Oil India story. Undated stories and generic index pages do not become time-stamped filing evidence.
+- **Snapshot:** Each company has independent dated financial/market observations; memberships reference the existing watchlists. Company news is partitioned by company **and theme**. A distinct policy-news list in each theme holds relevant broad policy developments, never as evidence of an issuer award. Intake status and input timestamp describe the upstream refresh, not the time of rebuilding the output.
+- **Memory:** Carry forward dated, source-linked company evidence for the last seven days plus today, up to 24 observations per company per theme. Policy context lasts at most 30 days. Deduplication removes marketing URL parameters without removing article IDs. Old unscoped rows cannot carry forward; rebuilding does not reset their age. Valuation observations and persistent catalysts follow their own evidence windows.
+- **Replies:** Cloudflare gates command requests to authorized private chats. The Python research entry point uses the same selected scheme, supplies dated issuer or policy evidence with distinct labels, and does not answer a new Mega Trend command with legacy trade logic if the current snapshot is not available. A failed feed or AI provider is shown as incomplete coverage, not “nothing happened.” A broad theme item cannot prove a company impact on its own.
+- **Publication boundary:** The current GitHub snapshot path is public. Telegram's scheme checks limit what the bot returns; they do not make the raw GitHub file private. Keep customer, private, and paid-only data out of this artifact. Use a private data store or repository before relying on the gate for confidential research.
+
+The audit can be verified without hitting Telegram or external sites:
+
+```sh
+python -m pytest -q tests/test_research_intake.py tests/test_sector_research_architecture.py
+(cd cloudflare/telegram-gateway && node --test)
+```

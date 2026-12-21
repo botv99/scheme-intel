@@ -83,8 +83,9 @@ def normalize_financials(
     assets, liabilities = number(balance.get("assets")), number(balance.get("current_liabilities"))
     capital = assets - liabilities if assets is not None and liabilities is not None else None
     equity = number(balance.get("equity"))
-    ebit = number(same_income.get("ebit")) if same_income.get("period") == balance.get("period") else None
-    profit = pat if same_income.get("period") == balance.get("period") else None
+    balance_income = next((r for r in annual if r["period"] == balance.get("period")), {})
+    ebit = number(balance_income.get("ebit"))
+    profit = number(balance_income.get("pat"))
     roce, roe = ratio(ebit, capital), ratio(profit, equity)
     latest = rows[0] if rows else {}
     opm = ratio(latest.get("operating_income"), latest.get("revenue"))

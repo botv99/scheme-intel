@@ -1,3 +1,5 @@
+import { scopeCompanyToScheme } from "./authorization.js";
+
 const ticker = (value) => String(value || "").trim().toUpperCase().replace(/\.(NS|BO)$/, "");
 const label = (value, limit = 130) => String(value ?? "").replace(/[\r\n\t]+/g, " ").trim()
   .slice(0, limit).replace(/[\\_*\x60[\]]/g, "\\$&");
@@ -29,7 +31,7 @@ export function findResearchCompany(companies, ...candidates) {
       array(company.aliases).some((alias) => ticker(alias) === candidate)));
 }
 
-export function renderResearchCard(company, { valuationOnly = false, stale = false, now = new Date(), newsSnapshotAt } = {}) {
+export function renderResearchCard(company, { valuationOnly = false, stale = false, now = new Date(), newsSnapshotAt, intake, theme } = {}) {
   const market = company.market || {};
   const fin = company.fundamentals || {};
   const m = [
@@ -91,15 +93,17 @@ export function renderResearchCard(company, { valuationOnly = false, stale = fal
   if (delivery) m.push(`NSE delivery (${label(delivery.date)}): ${amount(delivery.delivery_pct, "%")} (not FII/DII activity)`);
   if (!valuationOnly) {
     const { today, recent } = newsWindow(company, now);
-    m.push("", "*Today's News (India time)*");
-    const newsAsOf = new Date(company.news_snapshot_at ?? newsSnapshotAt ?? NaN);
-    if (Number.isFinite(newsAsOf.getTime())) m.push(`News snapshot: ${indiaDate(newsAsOf)} (India date)`);
+    const coverage = describeCoverage({ intake, stale, status: company.news_status,
+      asOf: newsSnapshotAt || company.news_snapshot_at, now });
+    m.push("", "*Today's News (India time)*", ...coverage.lines);
     if (today.length) m.push(...today.slice(0, 2).map(newsLine));
-    else m.push("No verified source-linked items dated today in this snapshot.");
+    else m.push(coverage.ready ? "No source-linked items were recorded for today." :
+      "This snapshot has no current-day items; live coverage is not confirmed.");
     m.push("", "*Important company notes · previous 7 days*");
     const important = recent.filter(isImportantNews);
     if (important.length) m.push(...important.slice(0, 2).map(newsLine));
-    else m.push("No important company notes recorded in this window.");
+    else m.push(coverage.ready ? "No important company notes were recorded in this window." :
+      "No important notes are available from the current snapshot; coverage is not confirmed.");
     m.push(`Read the full window: /news ${label(ticker(company.symbol))}`);
     const pharma = company.pharma_profile;
     if (pharma) {
@@ -182,23 +186,48 @@ function isImportantNews(row) {
     /(?:result|filing|guidance|announc|ownership|company[_ -]?note|material|policy|regulatory)/.test(kind);
 }
 
-function newsLine(row) {
-  const kind = row.label || (row.official ? "Official filing" : null) || row.kind || row.type || row.category || row.source;
-  const title = row.title || row.summary || row.text || row.note;
-  const context = typeof kind === "string" && kind ? ` · ${label(kind.replace(/_/g, " "), 35)}` : "";
-  return `• ${label(row.date)}${context} · ${cite(row.url, title)}`;
+function describeCoverage({ intake, stale, status, asOf, now = new Date() } = {}) {
+  const effective = stale || intake?.stale ? "STALE" : String(status || intake?.status || "UNKNOWN").toUpperCase();
+  const date = new Date(asOf || intake?.generated_at || NaN);
+  const lines = [];
+  if (Number.isFinite(date.getTime())) lines.push(`News snapshot: ${indiaDate(date)} (India date)`);
+  if (effective === "STALE") lines.push("⚠️ Intake is stale. These records are not a live coverage check.");
+  else if (effective === "PARTIAL") lines.push("⚠️ Intake is partial or uses fallback sources; some reports may be missing.");
+  else if (effective !== "READY") lines.push("⚠️ Live source coverage is not confirmed for this snapshot.");
+  return { ready: effective === "READY", lines };
 }
 
-export function renderCompanyNews(company, page = 1, now = new Date()) {
+function newsLine(row) {
+  const kind = String(row.source_kind || row.kind || row.type || row.category || "");
+  const category = /fallback/i.test(kind) ? "Fallback report" :
+    row.official ? "Official filing" : /platform|exchange|regulator|official|releases?/i.test(kind) ?
+      kind.replace(/_/g, " ") : row.label || kind.replace(/_/g, " ");
+  const title = row.title || row.summary || row.text || row.note;
+  const context = [category, row.source].filter(Boolean).map((value) => label(value, 35)).join(" · ");
+  return `• ${label(row.date)}${context ? " · " + context : ""} · ${cite(row.url, title)}`;
+}
+
+function fitLines(lines, limit = 3850) {
+  let length = 0;
+  return lines.filter((line) => {
+    if (length + line.length + 1 > limit) return false;
+    length += line.length + 1;
+    return true;
+  }).join("\n");
+}
+
+export function renderCompanyNews(company, page = 1, now = new Date(), { intake, stale, theme } = {}) {
   const { today, recent } = newsWindow(company, now);
   const rows = [...today, ...recent];
   const pages = Math.max(1, Math.ceil(rows.length / NEWS_PAGE_SIZE));
   const current = Math.min(pages, Math.max(1, Number.parseInt(page, 10) || 1));
   const start = (current - 1) * NEWS_PAGE_SIZE;
   const visible = rows.slice(start, start + NEWS_PAGE_SIZE);
+  const coverage = describeCoverage({ intake, stale, status: company.news_status, asOf: company.news_snapshot_at, now });
   const lines = [`*${label(ticker(company.symbol))} · Company news and notes*`,
-    `Page ${current} of ${pages} · India time`];
-  if (!rows.length) lines.push("No source-linked items for today or the previous seven days.");
+    `Page ${current} of ${pages} · India time`, ...(theme ? [`Research theme: ${label(theme)}`] : []), ...coverage.lines];
+  if (!rows.length) lines.push(coverage.ready ? "No source-linked items were recorded for today or the previous seven days." :
+    "No items are available from this snapshot for today or the previous seven days; live coverage is not confirmed.");
   let heading;
   for (const row of visible) {
     const next = today.includes(row) ? "Today's News" : "Previous 7 days";
@@ -208,7 +237,7 @@ export function renderCompanyNews(company, page = 1, now = new Date()) {
     }
     lines.push(newsLine(row));
   }
-  return { text: lines.join("\n"), current, pages };
+  return { text: fitLines(lines), current, pages };
 }
 
 export function getStockResearchKeyboard(symbol, back, page = null) {
@@ -246,11 +275,33 @@ export function renderResearchWatchlist(snapshot, schemeId, stale) {
 
 
 
-export function renderResearchSection(snapshot, schemeId, section, stale) {
+export function renderResearchSection(snapshot, schemeId, section, stale, now = new Date()) {
   const companies = Object.values(snapshot.research_companies || {}).filter((company) =>
-    array(company?.schemes).some((s) => s.id === schemeId));
+    array(company?.schemes).some((s) => s.id === schemeId)).map((company) => scopeCompanyToScheme(company, schemeId, snapshot));
   const names = { rank: "Business quality comparison", news: "News links", timeline: "Events and policy timeline" };
   const lines = [`*${names[section]} · ${label(schemeId)}*`];
+  if (section === "news") {
+    const scheme = snapshot.schemes?.[schemeId];
+    const coverage = describeCoverage({ intake: snapshot.intake, stale, status: scheme?.intake_status, now });
+    const inScope = (row) => !row?.scheme_id || String(row.scheme_id).toLowerCase() === schemeId;
+    const policyRows = newsWindow({ news: array(scheme?.policy_news).filter(inScope) }, now);
+    const policy = [...policyRows.today, ...policyRows.recent];
+    const policyUrls = new Set(policy.map(({ url }) => url));
+    const mentions = companies.flatMap((company) => {
+      const { today, recent } = newsWindow(company, now);
+      return [...today, ...recent].filter((row) => inScope(row) && !policyUrls.has(row.url)).map((row) => ({
+        ...row, title: `${ticker(company.symbol)}: ${row.title || row.summary || row.text || row.note}`,
+      }));
+    }).sort((a, b) => b.date.localeCompare(a.date));
+    const empty = (group) => coverage.ready ? `No ${group} were recorded in the current seven-day view.` :
+      `No ${group} are available from this snapshot; live coverage is not confirmed.`;
+    lines.push(...coverage.lines, "", "*Scheme policy and official updates*",
+      ...(policy.length ? policy.slice(0, 2).map(newsLine) : [empty("policy updates")]),
+      "", "*Company mentions in this theme*",
+      ...(mentions.length ? mentions.slice(0, 2).map(newsLine) : [empty("company mentions")]),
+      "", "Use /news SYMBOL for a company's full recent window.");
+    return fitLines(lines);
+  }
   if (stale) lines.push("⚠️ Snapshot is stale.");
   if (section === "rank") {
     const sorted = (rows) => [...rows].sort((a, b) => (b.quality?.score ?? -1) - (a.quality?.score ?? -1));
@@ -269,11 +320,11 @@ export function renderResearchSection(snapshot, schemeId, section, stale) {
     }
     return lines.join("\n");
   }
-  const entries = companies.flatMap((c) => array(section === "news" ? c.news : [...array(c.events), ...array(c.policy)]).map((r) => ({
+  const entries = companies.flatMap((c) => [...array(c.events), ...array(c.policy)].map((r) => ({
     symbol: c.symbol, ...r,
   }))).filter((r) => r.title || r.summary || r.text).sort((a, b) =>
     String(b.event_date || b.date || "").localeCompare(String(a.event_date || a.date || "")));
   for (const row of entries.slice(0, 7)) lines.push(`• ${label(row.event_date || row.date || "Undated")} · ${label(ticker(row.symbol))}: ${cite(row.url, row.title || row.summary || row.text)}`);
   if (!entries.length) lines.push("No dated source-linked entries are available for this theme.");
-  return lines.join("\n").slice(0, 3900);
+  return fitLines(lines);
 }

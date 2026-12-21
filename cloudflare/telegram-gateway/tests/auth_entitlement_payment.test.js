@@ -128,7 +128,7 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
       message: {
         message_id: 501,
         from: { id: 888123, username: "new_trader", first_name: "John" },
-        chat: { id: 888123 },
+        chat: { id: 888123, type: "private" },
         text: "/start",
       },
     };
@@ -202,7 +202,7 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
         },
         body: JSON.stringify({
           update_id: 1002,
-          message: { from: { id: 777001 }, chat: { id: 777001 }, text: "/watchlist" },
+          message: { from: { id: 777001 }, chat: { id: 777001, type: "private" }, text: "/watchlist" },
         }),
       });
       await worker.fetch(reqWatchlist, env, executionCtx);
@@ -219,7 +219,7 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
         },
         body: JSON.stringify({
           update_id: 1003,
-          message: { from: { id: 777001 }, chat: { id: 777001 }, text: "/stock TRUALT" },
+          message: { from: { id: 777001 }, chat: { id: 777001, type: "private" }, text: "/stock TRUALT" },
         }),
       });
       await worker.fetch(reqStock, env, executionCtx);
@@ -389,7 +389,7 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
         },
         body: JSON.stringify({
           update_id: 2001,
-          message: { from: { id: "gob_user_1" }, chat: { id: "gob_user_1" }, text: "/stock ONGC" },
+          message: { from: { id: "gob_user_1" }, chat: { id: "gob_user_1", type: "private" }, text: "/stock ONGC" },
         }),
       });
 
@@ -436,7 +436,7 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
           callback_query: {
             id: "cb_bypass_1",
             from: { id: "gob_user_2" },
-            message: { chat: { id: "gob_user_2" }, message_id: 50 },
+            message: { chat: { id: "gob_user_2", type: "private" }, message_id: 50 },
             data: "scheme_select:samudra_manthan",
           },
         }),
@@ -941,7 +941,7 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
         headers: { "Content-Type": "application/json", "X-Telegram-Bot-Api-Secret-Token": env.TELEGRAM_WEBHOOK_SECRET },
         body: JSON.stringify({
           update_id: 5001,
-          message: { from: { id: "user_fast_cmds" }, chat: { id: "user_fast_cmds" }, text: "/setups" },
+          message: { from: { id: "user_fast_cmds" }, chat: { id: "user_fast_cmds", type: "private" }, text: "/setups" },
         }),
       });
       await worker.fetch(reqSetups, env, executionCtx);
@@ -956,7 +956,7 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
         headers: { "Content-Type": "application/json", "X-Telegram-Bot-Api-Secret-Token": env.TELEGRAM_WEBHOOK_SECRET },
         body: JSON.stringify({
           update_id: 5002,
-          message: { from: { id: "user_fast_cmds" }, chat: { id: "user_fast_cmds" }, text: "/watchlist" },
+          message: { from: { id: "user_fast_cmds" }, chat: { id: "user_fast_cmds", type: "private" }, text: "/watchlist" },
         }),
       });
       await worker.fetch(reqWatchlist, env, executionCtx);
@@ -971,7 +971,7 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
         headers: { "Content-Type": "application/json", "X-Telegram-Bot-Api-Secret-Token": env.TELEGRAM_WEBHOOK_SECRET },
         body: JSON.stringify({
           update_id: 5003,
-          message: { from: { id: "user_fast_cmds" }, chat: { id: "user_fast_cmds" }, text: "/stock" },
+          message: { from: { id: "user_fast_cmds" }, chat: { id: "user_fast_cmds", type: "private" }, text: "/stock" },
         }),
       });
       await worker.fetch(reqStockPrompt, env, executionCtx);
@@ -1018,7 +1018,7 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
           update_id: 6001,
           message: {
             from: { id: "user_research" },
-            chat: { id: "user_research" },
+            chat: { id: "user_research", type: "private" },
             text: "/research how is the Indian market nifty 50 on comparison with us markets",
           },
         }),
@@ -1061,7 +1061,7 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
         headers: { "Content-Type": "application/json", "X-Telegram-Bot-Api-Secret-Token": env.TELEGRAM_WEBHOOK_SECRET },
         body: JSON.stringify({
           update_id: 7001,
-          message: { from: { id: adminId }, chat: { id: adminId }, text: "/start" },
+          message: { from: { id: adminId }, chat: { id: adminId, type: "private" }, text: "/start" },
         }),
       });
       await worker.fetch(reqAdminStart, env, executionCtx);
@@ -1083,7 +1083,7 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
         headers: { "Content-Type": "application/json", "X-Telegram-Bot-Api-Secret-Token": env.TELEGRAM_WEBHOOK_SECRET },
         body: JSON.stringify({
           update_id: 7002,
-          message: { from: { id: regularId }, chat: { id: regularId }, text: "/start" },
+          message: { from: { id: regularId }, chat: { id: regularId, type: "private" }, text: "/start" },
         }),
       });
       await worker.fetch(reqUserStart, env, executionCtx);
@@ -1104,7 +1104,7 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
           callback_query: {
             id: "cb_1",
             from: { id: adminId },
-            message: { chat: { id: adminId }, message_id: 50 },
+            message: { chat: { id: adminId, type: "private" }, message_id: 50 },
             data: "admin:menu",
           },
         }),
@@ -1129,7 +1129,7 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
           callback_query: {
             id: "cb_2",
             from: { id: adminId },
-            message: { chat: { id: adminId }, message_id: 51 },
+            message: { chat: { id: adminId, type: "private" }, message_id: 51 },
             data: "admin:users",
           },
         }),
@@ -1161,7 +1161,7 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
           callback_query: {
             id: "cb_3",
             from: { id: adminId },
-            message: { chat: { id: adminId }, message_id: 52 },
+            message: { chat: { id: adminId, type: "private" }, message_id: 52 },
             data: "admin:subs",
           },
         }),
@@ -1183,7 +1183,7 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
           callback_query: {
             id: "cb_4",
             from: { id: regularId },
-            message: { chat: { id: regularId }, message_id: 53 },
+            message: { chat: { id: regularId, type: "private" }, message_id: 53 },
             data: "admin:users",
           },
         }),
@@ -1334,7 +1334,7 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
         headers: { "Content-Type": "application/json", "X-Telegram-Bot-Api-Secret-Token": env.TELEGRAM_WEBHOOK_SECRET },
         body: JSON.stringify({
           update_id: 7010,
-          message: { from: { id: "gob_only_cdmo_test" }, chat: { id: "gob_only_cdmo_test" }, text: "/blockers" },
+          message: { from: { id: "gob_only_cdmo_test" }, chat: { id: "gob_only_cdmo_test", type: "private" }, text: "/blockers" },
         }),
       });
       await worker.fetch(req, env, executionCtx);
@@ -1416,7 +1416,7 @@ describe("Scheme Intel — Payment, Authorization & Entitlement System", () => {
         headers: { "Content-Type": "application/json", "X-Telegram-Bot-Api-Secret-Token": env.TELEGRAM_WEBHOOK_SECRET },
         body: JSON.stringify({
           update_id: 7020,
-          message: { from: { id: "pharma_health_user" }, chat: { id: "pharma_health_user" }, text: "/health" },
+          message: { from: { id: "pharma_health_user" }, chat: { id: "pharma_health_user", type: "private" }, text: "/health" },
         }),
       });
       await worker.fetch(req, env, executionCtx);

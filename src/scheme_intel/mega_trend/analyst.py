@@ -11,7 +11,9 @@ import feedparser
 import requests
 from pydantic import BaseModel, Field, ValidationError
 
-from .snapshot import INDIA_TIME, collect_news, match_terms, merge_news_window, url
+from ..schemes.models import SchemeConfig, SchemeStock
+from .evidence import (COMPANY_NEWS_DAYS, INDIA_TIME, attribute, canonical_url as url, carry_evidence, contains, normal)
+from .fundamentals import add_comparables
 
 logger = logging.getLogger(__name__)
 
@@ -36,21 +38,35 @@ def scoped_companies(companies: dict, allowed, scheme_id: str | None = None) -> 
         schemes = [s for s in company.get("schemes", []) if str(s.get("id") or "").lower() in allow]
         if schemes:
             # Strip data that may come from a different licensed theme when consolidating a company.
-            result[symbol] = {**company, "schemes": schemes}
+            result[symbol] = {**company, "schemes": schemes,
+                              "peer_views": {k: v for k, v in (company.get("peer_views") or {}).items() if k in allow}}
             profile = company.get("pharma_profile")
             if profile and profile.get("scheme_id") not in allow:
                 result[symbol].pop("pharma_profile", None)
             for name in ("policy", "guidance", "events", "risks", "news", "sources", "shareholding", "delivery", "bulk_deals", "catalysts"):
-                result[symbol][name] = [r for r in company.get(name, []) if not r.get("scheme_id") or str(r["scheme_id"]).lower() in allow]
+                result[symbol][name] = [r for r in company.get(name, []) if isinstance(r, dict)
+                                       and (not r.get("scheme_id") or str(r["scheme_id"]).lower() in allow)]
     for company in result.values():
         fundamentals = company.get("fundamentals") or {}
-        company["fundamentals"] = {**fundamentals, "peers": [r for r in fundamentals.get("peers", []) if r.get("symbol") in result]}
+        company["fundamentals"] = {**fundamentals, "peers": [], "peer_median_pe": None,
+                                  "relative_valuation": None, "peer_premium_pct": None}
+        company["market"] = {**(company.get("market") or {}), "peer_relative_change_pp": None, "peer_benchmark_count": 0}
+    add_comparables(result)
     return result
 
 
 def _pick_rows(companies: dict, query: str, explicit: str | None) -> list[dict]:
-    matched = [c for sym, c in companies.items()
-               if match_terms(query, [sym.split(".")[0], c.get("name", ""), *c.get("aliases", [])])]
+    text = normal(query)
+    common = {"oil", "gas", "reliance", "ioc", "ant", "anthem", "market", "india"}
+    def selects(symbol, company):
+        code = symbol.split(".")[0]
+        names = [normal(v) for v in (company.get("name") or "", *company.get("aliases", []))]
+        if any(len(v) >= 5 and v not in common and contains(text, v) for v in names):
+            return True
+        if code.lower() in common or len(code) < 4:
+            return bool(re.match(r"^(?:/research(?:@\w+)?\s+|/why\s+)?" + re.escape(code) + r"(?=\s|$)", query))
+        return contains(text, normal(code))
+    matched = [c for sym, c in companies.items() if selects(sym, c)]
     if len(matched) > 1 and re.search(r"\b(?:compare|vs|versus)\b", query, re.I):
         return matched[:3]
     if explicit:
@@ -68,7 +84,7 @@ def fetch_fresh_news(company: dict, now=None) -> list[dict]:
                                 timeout=8)
         response.raise_for_status()
     except requests.RequestException:
-        return []
+        return None
     items = []
     for entry in feedparser.parse(response.content).entries[:12]:
         try:
@@ -78,7 +94,15 @@ def fetch_fresh_news(company: dict, now=None) -> list[dict]:
         source = entry.get("source") or {}
         items.append({"title": entry.get("title"), "url": entry.get("link"), "published_at": date,
                       "source": source.get("title", "Google News index")})
-    return collect_news(items, company, now.astimezone(INDIA_TIME).date())
+    return items
+
+
+def _scoped_fresh(fresh, company, today):
+    stock = SchemeStock(name=company["name"], symbol=company["symbol"], aliases=company.get("aliases") or [])
+    scopes = [SchemeConfig(id=theme["id"], name=theme.get("name") or theme["id"], watchlist=[stock])
+              for theme in company["schemes"]]
+    rows, _ = attribute(fresh or [], scopes, today)
+    return rows.get(company["symbol"].upper(), [])
 
 
 def _clean(text: str) -> str:
@@ -90,7 +114,7 @@ def _metric(value, suffix=""):
     return f"{value:,.2f}{suffix}" if isinstance(value, (float, int)) else "N/A"
 
 
-def _facts(c: dict, fresh: list[dict], today) -> list[dict]:
+def _facts(c: dict, fresh: list[dict], today, scheme: dict | None = None, query: str = "") -> list[dict]:
     market, fund = c["market"], c["fundamentals"]
     profile = c.get("pharma_profile") or {}
     quality = c.get("quality") or {}
@@ -134,12 +158,24 @@ def _facts(c: dict, fresh: list[dict], today) -> list[dict]:
             descriptors.append(f"{label} {holders} (QoQ {difference})")
         rows.append({"kind": "Quarterly ownership; market flows are not changes in a company's ownership",
                      "date": last.get("date"), "url": url(last.get("url")), "text": "; ".join(descriptors) + "."})
-    recent = merge_news_window(fresh, c.get("news", []), as_of=today)
+    allowed = {entry["id"] for entry in c["schemes"]}
+    recent = carry_evidence(_scoped_fresh(fresh, c, today), c.get("news"), as_of=today,
+                            max_age=COMPANY_NEWS_DAYS, allowed_schemes=allowed, limit=32)
+    terms = {word for word in normal(query).split() if len(word) > 4 and word not in {"research", "stock", "today", "about", "latest"}}
+    def evidence_order(row):
+        published_today = row["date"] == today.isoformat()
+        name = normal(row["title"])
+        matches = sum(contains(name, word) for word in terms)
+        return (published_today, matches, row["source_kind"] in {"filing", "issuer", "regulator", "government"})
+    recent = sorted(recent, key=evidence_order, reverse=True)
     seen = set()
     for item in recent:
+        if item["url"] in seen or len(seen) >= 12:
+            continue
         observed_today = item["date"] == today.isoformat()
         rows.append({"kind": "Today's news" if observed_today else "Seven-day news memory",
                      "date": item["date"], "url": item["url"], "text": item["title"],
+                     "source": item.get("source"), "source_kind": item.get("source_kind"), "match_reason": item.get("match_reason"),
                      "summary": str(item.get("summary") or "")[:180]})
         seen.add(item["url"])
     for label, items in (("Management guidance", c.get("guidance", [])), ("Policy context", c.get("policy", [])),
@@ -154,7 +190,19 @@ def _facts(c: dict, fresh: list[dict], today) -> list[dict]:
                 continue
             rows.append({"kind": label, "date": item.get("date"), "text": str(title)[:250], "url": link})
             seen.add(link)
+    rows.extend(_theme_facts(scheme, today, excluded=seen)[:4])
     return rows
+
+
+def _theme_facts(scheme: dict | None, today, excluded=None) -> list[dict]:
+    if not scheme:
+        return []
+    sid = scheme.get("scheme_id")
+    linked = carry_evidence(scheme.get("policy_news", []), as_of=today, max_age=30, allowed_schemes={sid}, limit=10)
+    return [{"kind": "Theme policy context only; not a company award", "date": row["date"],
+             "url": row["url"], "source": row.get("source"), "source_kind": row.get("source_kind"),
+             "text": row["title"], "summary": str(row.get("summary") or "")[:180]}
+            for row in linked if row["url"] not in (excluded or set())]
 
 
 _TRADE_DIRECTIVE = re.compile(r"\b(?:buy|sell|accumulate|short|trim|book profit|enter|exit)\b.{0,12}(?:at\b|now\b|above\b|below\b|shares?\b)|\b(?:stop[ -]?loss|price target|target price|guaranteed return)\b", re.I)
@@ -165,7 +213,7 @@ _SCENARIO_STYLE = re.compile(r"\b(?:bull(?:ish)?|bear(?:ish)?|base)[ -]+(?:case|
 
 def _synthesize(provider, query: str, facts: list[dict]) -> Synthesis | None:
     numbered = [{"id": i, **r} for i, r in enumerate(facts, 1)]
-    if len(facts) < 3 or not any(r.get("url") for r in facts):
+    if not any(r.get("url") for r in facts):
         return None
     try:
         response = provider.generate(
@@ -175,6 +223,8 @@ def _synthesize(provider, query: str, facts: list[dict]) -> Synthesis | None:
                 "each with evidence_ids. Use the recorded seven-day memory and today's evidence. "
                 "Distinguish today's coverage from older reports, news from causation, proposals from awards, reported results "
                 "from guidance, and market-wide flows from quarterly stock-specific holding changes. "
+                "A theme-wide policy item does not establish an issuer's eligibility, contract, or financial effect. "
+                "An aggregator headline is a lead, not a filing. Do not cite a missed topic as proof it did not happen. "
                 "Do not write bull/base/bear cases, scenarios, trade recommendations, price targets, entries or stop losses. "
                 "Do not insert URLs or unverifiable numbers. Say insufficient evidence when warranted."
             ),
@@ -196,53 +246,91 @@ def _synthesize(provider, query: str, facts: list[dict]) -> Synthesis | None:
         return None
 
 
-def answer_question(query, companies, *, provider, explicit=None, market_flows=None, fresh_lookup=fetch_fresh_news, now=None) -> str:
+def _render_cited(synthesis: Synthesis, facts: list[dict]) -> list[str]:
+    lines, referenced = [], set()
+    for label, proposed in (("Answer", synthesis.answer), ("Context", synthesis.supporting_context),
+                            ("Not confirmed", synthesis.uncertainty)):
+        if proposed is None:
+            continue
+        referenced.update(proposed.evidence_ids)
+        cites = ", ".join(str(i) for i in proposed.evidence_ids)
+        lines.append(f"{label}: {_clean(proposed.text)} ({cites})")
+    lines.append("Evidence:")
+    for i in sorted(referenced):
+        fact = facts[i - 1]
+        link = f"\n{fact['url']}" if fact.get("url") else ""
+        origin = " · ".join(_clean(str(fact[k])) for k in ("date", "source", "source_kind") if fact.get(k))
+        lines.append(f"{i}. {origin + ' · ' if origin else ''}{_clean(fact['text'])}{link}")
+    return lines
+
+
+def _memory_fallback(facts: list[dict], freshness: str) -> list[str]:
+    lines = ["Evidence summary only. A fresh AI assessment could not be verified."]
+    for fact in [f for f in facts if f["kind"] in {
+        "Recorded market context", "Reported financial context", "Sector and financial quality", "Quarterly trends",
+    } or f["kind"].startswith("Quarterly ownership")]:
+        lines.append(f"• {_clean(fact['text'])}")
+    for kind in ("Today's news", "Seven-day news memory"):
+        lines.append(kind + ":")
+        matches = [f for f in facts if f["kind"] == kind]
+        if not matches:
+            lines.append("No source-linked items in the evidence available for this window."
+                         if freshness == "READY" else "Coverage is incomplete or stale; this does not mean no news occurred.")
+        for fact in matches[:2]:
+            lines.append(f"• {fact['date']} · {_clean(fact['text'])}\n{fact['url']}")
+    for fact in [r for r in facts if r["kind"].startswith("Theme policy")][:2]:
+        lines.append(f"Theme context, not a company award: {_clean(fact['text'])}\n{fact['url']}")
+    return lines
+
+
+def answer_question(query, companies, *, provider, explicit=None, market_flows=None, fresh_lookup=fetch_fresh_news,
+                    now=None, scheme=None) -> str:
     today = (now or datetime.now(timezone.utc)).astimezone(INDIA_TIME).date()
     selected = _pick_rows(companies, query, explicit)
     if not selected:
-        return "Name a stock from the active watchlist, for example /val TICKER or /research why did TICKER fall?"
+        if explicit:
+            return "That ticker is not available on your authorized watchlist."
+        contextual = _theme_facts(scheme, today)
+        if contextual:
+            lines = [f"*{_clean(scheme.get('name') or scheme['scheme_id'])} · Policy research*",
+                     "Theme developments are not proof of a company-specific benefit."]
+            synthesis = _synthesize(provider, query, contextual)
+            if synthesis:
+                lines.extend(_render_cited(synthesis, contextual))
+            else:
+                lines.extend(f"• {r['date']} · {_clean(r['text'])}\n{r['url']}" for r in contextual[:4])
+            return "\n".join(lines)[:3500]
+        freshness = str((scheme or {}).get("intake_status") or "UNKNOWN")
+        return ("No source-linked policy evidence is available for the selected theme. "
+                + ("The intake coverage is incomplete or stale. " if freshness != "READY" else "")
+                + "Name an authorized ticker for a company question, for example /research TICKER what changed?")
     responses = []
     for company in selected:
         try:
             fresh = fresh_lookup(company)
         except Exception as exc:
             logger.warning("Fresh Mega Trend headlines unavailable (%s)", type(exc).__name__)
-            fresh = []
-        facts = _facts(company, fresh, today)
+            fresh = None
+        facts = _facts(company, fresh, today, scheme, query)
         if market_flows:
             flow = market_flows[0]
             if url(flow.get("url")):
                 facts.append({"kind": "Market-wide flows (not the stock)", "date": flow.get("date"),
-                              "url": flow["url"], "text": f"FII/FPI {_metric(flow.get('fii_net_crore'), ' cr')}, "
+                              "url": url(flow["url"]), "text": f"FII/FPI {_metric(flow.get('fii_net_crore'), ' cr')}, "
                               f"DII {_metric(flow.get('dii_net_crore'), ' cr')}."})
-        synthesis = _synthesize(provider, query, facts)
+        observed = str(company.get("news_status") or "UNKNOWN")
         lines = [f"*{_clean(company['name'])} ({_clean(company['symbol'])})*"]
-        if synthesis:
-            referenced = set()
-            for label, proposed in (("Answer", synthesis.answer), ("Context", synthesis.supporting_context),
-                                    ("Not confirmed", synthesis.uncertainty)):
-                if proposed is None:
-                    continue
-                referenced.update(proposed.evidence_ids)
-                cites = ", ".join(str(i) for i in proposed.evidence_ids)
-                lines.append(f"{label}: {_clean(proposed.text)} ({cites})")
-            lines.append("Evidence:")
-            for i in sorted(referenced):
-                fact = facts[i - 1]
-                link = f"\n{fact['url']}" if fact.get("url") else ""
-                lines.append(f"{i}. {_clean(fact['text'])}{link}")
-        else:
-            lines.append("Evidence summary only. A fresh AI assessment could not be verified.")
-            for fact in [f for f in facts if f["kind"] in {
-                "Recorded market context", "Reported financial context", "Quarterly trends",
-            } or f["kind"].startswith("Quarterly ownership")]:
-                lines.append(f"• {_clean(fact['text'])}")
-            for kind in ("Today's news", "Seven-day news memory"):
-                lines.append(kind + ":")
-                matches = [f for f in facts if f["kind"] == kind]
-                if not matches:
-                    lines.append("No source-linked items found for this window.")
-                for fact in matches[:3]:
-                    lines.append(f"• {fact['date']} · {_clean(fact['text'])}\n{fact['url']}")
+        if observed != "READY" or fresh is None:
+            lines.append("Coverage: " + ("fresh lookup unavailable; " if fresh is None else "")
+                         + f"stored intake {_clean(observed).lower()}. Missing items do not prove nothing happened.")
+        synthesis = _synthesize(provider, query, facts)
+        lines.extend(_render_cited(synthesis, facts) if synthesis else _memory_fallback(facts, observed))
         responses.append("\n".join(lines))
-    return "\n\n".join(responses)[:3500]
+    # Preserve complete lines (especially URLs) for the Telegram message limit.
+    lines, size = [], 0
+    for line in "\n\n".join(responses).splitlines():
+        if size + len(line) + 1 > 3500:
+            break
+        lines.append(line)
+        size += len(line) + 1
+    return "\n".join(lines)

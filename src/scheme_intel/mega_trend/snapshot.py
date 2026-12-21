@@ -10,12 +10,13 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from statistics import mean, median
 from urllib.parse import urlsplit
-from zoneinfo import ZoneInfo
 
 import yaml
 
 from ..schemes.registry import SchemeRegistry
 from .catalysts import company_catalysts
+from .evidence import (COMPANY_NEWS_DAYS, INDIA_TIME, POLICY_NEWS_DAYS, attribute, build_intake,
+                       carry_evidence, scheme_intake_status)
 from .fundamentals import add_comparables, change, fiscal_date, normalize_financials, number, quality_view, ratio
 from .provider import YahooResearchProvider
 from .pharma import SCHEME_ID as PHARMA_ID, ownership_flags, profile_from_memory
@@ -37,67 +38,6 @@ def url(value) -> str:
 def match_terms(text: str, terms: list[str]) -> bool:
     return any(re.search(r"(?<![\w])" + re.escape(t) + r"(?![\w])", text, flags=re.I)
                for t in terms if t and len(t) >= 3)
-
-
-INDIA_TIME = ZoneInfo("Asia/Kolkata")
-NEWS_MEMORY_CAP = 24
-
-
-def news_date(value) -> date | None:
-    if isinstance(value, str) and len(value) > 10:
-        try:
-            dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
-        except ValueError:
-            return None
-        return (dt.astimezone(INDIA_TIME) if dt.tzinfo else dt).date()
-    return fiscal_date(value)
-
-
-def merge_news_window(*feeds: list[dict], as_of: date, limit: int = NEWS_MEMORY_CAP) -> list[dict]:
-    """Retain dated, linked company observations across silent refreshes."""
-    kept: dict[str, dict] = {}
-    for items in feeds:
-        for item in items:
-            link = url(item.get("url"))
-            stamp = news_date(item.get("date"))
-            title = str(item.get("title") or "").strip()
-            if not link or not title or not stamp or not 0 <= (as_of - stamp).days <= 7:
-                continue
-            normalized = {**item, "title": title[:180], "url": link, "date": stamp.isoformat()}
-            old = kept.get(link)
-            if old is None:
-                kept[link] = normalized
-            elif old.get("scheme_id") != normalized.get("scheme_id"):
-                # The same link must not accidentally make a scoped item public.
-                if not old.get("scheme_id") and normalized.get("scheme_id"):
-                    kept[link] = normalized
-            else:
-                better = normalized if len(str(normalized.get("summary") or "")) > len(str(old.get("summary") or "")) else old
-                kept[link] = {**better, "date": min(old["date"], normalized["date"])}
-    ranked = sorted(kept.values(), key=lambda row: (row["date"], bool(row.get("official"))), reverse=True)
-    return ranked[:limit]
-
-
-def collect_news(items: list[dict], company: dict, as_of: date) -> list[dict]:
-    """Match original ingest records, never assigning a date to undated headlines."""
-    short = company["symbol"].split(".")[0]
-    terms = [short, company["name"], *company.get("aliases", [])]
-    found = []
-    for item in items:
-        source_url = url(item.get("url") or item.get("source_url"))
-        stamp = news_date(item.get("published_at") or item.get("date"))
-        if not source_url or not stamp or not 0 <= (as_of - stamp).days <= 7:
-            continue
-        direct = {str(v).upper().split(".")[0] for v in item.get("matched_stocks") or []}
-        direct.add(str(item.get("symbol") or "").upper().split(".")[0])
-        title = str(item.get("title") or "").strip()
-        if not title or (short not in direct and not match_terms(title, terms)):
-            continue
-        found.append({"title": title, "url": source_url, "date": stamp.isoformat(),
-                      "source": str(item.get("source") or item.get("exchange") or "Source")[:50],
-                      "scheme_id": item.get("scheme_id"), "official": bool(item.get("exchange")),
-                      "summary": str(item.get("summary") or "")[:320]})
-    return merge_news_window(found, as_of=as_of)
 
 
 def market_metrics(raw: dict, benchmark: dict[str, float], as_of: date) -> dict:
@@ -214,6 +154,14 @@ def build_snapshot(schemes, ingested, provider, *, as_of: datetime, previous=Non
         raise ValueError("No enabled research watchlist is configured")
     prices = {str(r.get("symbol") or "").upper(): r for r in ingested.get("prices", [])}
     news = [*ingested.get("news", []), *ingested.get("announcements", [])]
+    intake = build_intake(ingested, as_of)
+    company_evidence, policy_evidence = attribute(news, schemes, today)
+    prior_schemes = previous.get("schemes", {})
+    for sid, theme in themes.items():
+        theme["policy_news"] = carry_evidence(policy_evidence.get(sid), prior_schemes.get(sid, {}).get("policy_news"),
+                                                as_of=today, max_age=POLICY_NEWS_DAYS, allowed_schemes={sid}, limit=24)
+        theme["intake_status"] = scheme_intake_status(intake, sid)
+        theme["news_as_of"] = intake["generated_at"]
     try:
         benchmark = provider.benchmark()
     except Exception as exc:
@@ -244,19 +192,28 @@ def build_snapshot(schemes, ingested, provider, *, as_of: datetime, previous=Non
             holdings[0] = {**latest, "qoq_pp": {k: round(a - b, 2) for k in ("promoter_pct", "fii_pct", "dii_pct", "mutual_fund_pct", "pledge_pct")
                                               if (a := number(latest.get(k))) is not None and (b := number(last.get(k))) is not None}}
         previous_company = previous.get("research_companies", {}).get(symbol, {})
-        news_memory = merge_news_window(collect_news(news, c, today), previous_company.get("news", []), as_of=today)
+        memberships = {s["id"] for s in c["schemes"]}
+        # Cap each theme independently so a busy overlap can't evict the other theme's news.
+        news_memory = [item for sid in sorted(memberships)
+                       for item in carry_evidence(company_evidence.get(symbol), previous_company.get("news"), as_of=today,
+                                                  max_age=COMPANY_NEWS_DAYS, allowed_schemes={sid}, limit=24)]
+        news_memory.sort(key=lambda row: row["date"], reverse=True)
+        scoped_status = [scheme_intake_status(intake, sid) for sid in memberships]
+        card_status = next((state for state in ("UNKNOWN", "STALE", "PARTIAL", "READY") if state in scoped_status), "UNKNOWN")
+        prior_catalysts = [r for r in previous_company.get("catalysts", [])
+                           if r.get("scheme_id") in memberships and r.get("relevance") == "issuer_named"]
         c.update({"sector": source.get("sector") or (c["sectors"][0] if c["sectors"] else None),
                   "industry": source.get("industry"), "business": source.get("business"), "market": m,
                   "fundamentals": f, "sources": [source["source"]] if source.get("source") else [],
                   "coverage_notes": source.get("failures", []) + (["No quarterly financials available"] if not f["quarterly"] else []),
-                  "news": news_memory, "news_snapshot_at": as_of.isoformat(), "guidance": dated_entries(notes.get("guidance"), today),
+                  "news": news_memory, "news_snapshot_at": intake["generated_at"], "news_status": card_status, "guidance": dated_entries(notes.get("guidance"), today),
                   "risks": dated_entries(notes.get("risks"), today), "policy": dated_entries(notes.get("policy"), today),
                   "events": dated_entries(notes.get("events"), today), "shareholding": holdings,
                   "delivery": delivery_rows,
                   "bulk_deals": [r for r in ingested.get("bulk_deals", []) if str(r.get("symbol", "")).upper() == symbol.split(".")[0]
                                  and (d := fiscal_date(r.get("date"))) and 0 <= (today-d).days < 7 and url(r.get("source_url"))][:5]})
         c["memory"] = observation_memory(c, previous_company.get("memory", {}).get("observations", []), today)
-        c["catalysts"] = company_catalysts(c, c["news"], previous_company.get("catalysts", []), as_of)
+        c["catalysts"] = company_catalysts(c, c["news"], prior_catalysts, as_of)
         flagged = {r["url"] for r in c["catalysts"] if r.get("status") == "needs_review"}
         c["news"] = [{**r, "importance": "material"} if r["url"] in flagged else r for r in c["news"]]
         c["ownership_flags"] = ownership_flags(holdings)
@@ -266,7 +223,22 @@ def build_snapshot(schemes, ingested, provider, *, as_of: datetime, previous=Non
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         companies = dict(pool.map(get_company, universe.items()))
-    add_comparables(companies)
+    peer_keys = ("peers", "peer_basis", "peer_median_pe", "peer_premium_pct", "relative_valuation")
+    for sid in themes:
+        book = {}
+        for sym, row in companies.items():
+            if not any(s["id"] == sid for s in row["schemes"]):
+                continue
+            scoped = {**row, "fundamentals": dict(row["fundamentals"])}
+            if sid != PHARMA_ID:
+                scoped.pop("pharma_profile", None)
+            book[sym] = scoped
+        add_comparables(book)
+        for sym, row in book.items():
+            companies[sym].setdefault("peer_views", {})[sid] = {k: row["fundamentals"].get(k) for k in peer_keys}
+    for company in companies.values():
+        primary = company["schemes"][0]["id"]
+        company["fundamentals"].update(company["peer_views"][primary])
     flow_input = provider.market_flows() if hasattr(provider, "market_flows") else []
     flow_by_day = {row.get("date"): row for row in [*previous.get("market_flows", []), *flow_input, *(evidence.get("market_flows") or [])]}
     market_flows = dated_entries(list(flow_by_day.values()), today, 10)
@@ -279,7 +251,6 @@ def build_snapshot(schemes, ingested, provider, *, as_of: datetime, previous=Non
         if len(matches) >= 2 and number(market.get("change_pct")) is not None:
             market["peer_relative_change_pp"] = round(market["change_pct"] - median(matches), 2)
             market["peer_benchmark_count"] = len(matches)
-    prior_schemes = previous.get("schemes", {})
     # Keep only non-trade compatibility metadata for the existing CDMO moat/timeline cards.
     for sid, theme in themes.items():
         meta = prior_schemes.get(sid, {}).get("pharma_cdmo_meta")
@@ -292,12 +263,14 @@ def build_snapshot(schemes, ingested, provider, *, as_of: datetime, previous=Non
                            "scheme_id": primary["id"], "scheme_name": primary["name"], "price": c["market"].get("price"),
                            "change_pct": c["market"].get("change_pct"), "updated_at": c["market"].get("as_of") or "",
                            "mapping_rationale": primary["rationale"], "evidence": c["news"]}
-    errors = [str(row.get("source", "")) for row in ingested.get("source_errors", [])]
+    source_health = {str(k)[:120]: v for k, v in (ingested.get("source_health") or {}).items()
+                     if v in ("OK", "HEALTHY", "DEGRADED", "FAILED", "UNAVAILABLE", "DISABLED", "BLOCKED", "EMPTY")}
+    source_health.update({x["source"]: "DEGRADED" for x in intake["failed_sources"]})
     return {"snapshot_id": f"MEGA-{as_of:%Y%m%d-%H%M%S}", "schema_version": "2.0", "generated_at": as_of.isoformat(),
             "scheme_ids": list(themes), "schemes": themes, "companies": compatible, "research_companies": companies,
             "total_companies_monitored": len(companies), "market_flows": market_flows,
-            "source_health": {name: "DEGRADED" for name in errors if name},
-            "is_degraded": bool(errors or any(c["coverage_notes"] for c in companies.values()))}
+            "intake": intake, "source_health": source_health,
+            "is_degraded": intake["status"] != "READY" or any(c["coverage_notes"] for c in companies.values())}
 
 
 def main():

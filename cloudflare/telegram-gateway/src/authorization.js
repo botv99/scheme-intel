@@ -121,7 +121,7 @@ export function filterSnapshotForUser(snapshot, allowedSchemeIds, isAdmin = fals
     return JSON.parse(JSON.stringify(snapshot)); // Admins receive full snapshot
   }
 
-  const allowedSet = new Set((allowedSchemeIds || []).map((s) => s.trim().toLowerCase()));
+  const allowedSet = new Set((allowedSchemeIds || []).map(schemeKey));
 
   // Filter companies
   const filteredCompanies = {};
@@ -137,14 +137,21 @@ export function filterSnapshotForUser(snapshot, allowedSchemeIds, isAdmin = fals
   // Keep shared research only for authorized affiliations, and omit other evidence.
   const researchCompanies = Object.fromEntries(Object.entries(snapshot.research_companies || {}).flatMap(([key, comp]) => {
     if (!Array.isArray(comp?.schemes)) return [];
-    const schemes = comp.schemes.filter((scheme) =>
-      typeof scheme?.id === "string" && allowedSet.has(scheme.id.trim().toLowerCase()));
+    const memberships = new Set(comp.schemes.map((scheme) => schemeKey(scheme?.id)).filter(Boolean));
+    const schemes = comp.schemes.filter((scheme) => allowedSet.has(schemeKey(scheme?.id)));
     if (!schemes.length) return [];
     const visible = (entries) => Array.isArray(entries) ? entries.filter((item) =>
       !item?.scheme_id || (typeof item.scheme_id === "string" && allowedSet.has(item.scheme_id.trim().toLowerCase()))) : entries;
+    const news = Array.isArray(comp.news) ? comp.news.filter((row) => {
+      const sid = schemeKey(row?.scheme_id);
+      if (sid) return memberships.has(sid) && allowedSet.has(sid);
+      // Legacy unscoped headlines are only safe for a single-theme company.
+      return !snapshot.intake && memberships.size === 1;
+    }) : [];
     const { pharma_profile: profile, ...shared } = comp;
-    const pharmaProfile = profile && allowedSet.has(profile.scheme_id) ? { pharma_profile: profile } : {};
-    return [[key, { ...shared, ...pharmaProfile, schemes, news: visible(comp.news), sources: visible(comp.sources),
+    const pharmaProfile = profile && allowedSet.has(schemeKey(profile.scheme_id)) ? { pharma_profile: profile } : {};
+    const views = Object.fromEntries(Object.entries(comp.peer_views || {}).filter(([sid]) => memberships.has(sid) && allowedSet.has(sid)));
+    return [[key, { ...shared, ...pharmaProfile, schemes, news, peer_views: views, sources: visible(comp.sources),
       risks: visible(comp.risks), guidance: visible(comp.guidance),
       policy: visible(comp.policy), events: visible(comp.events), shareholding: visible(comp.shareholding),
       delivery: visible(comp.delivery), bulk_deals: visible(comp.bulk_deals), catalysts: visible(comp.catalysts) }]];
@@ -178,8 +185,11 @@ export function filterSnapshotForUser(snapshot, allowedSchemeIds, isAdmin = fals
   const filteredSchemes = {};
   if (snapshot.schemes) {
     for (const [sKey, sObj] of Object.entries(snapshot.schemes)) {
-      if (allowedSet.has(sKey.toLowerCase())) {
-        filteredSchemes[sKey] = { ...sObj };
+      const sid = schemeKey(sKey);
+      if (allowedSet.has(sid)) {
+        const policyNews = Array.isArray(sObj.policy_news) ? sObj.policy_news.filter((row) =>
+          !row?.scheme_id || schemeKey(row.scheme_id) === sid) : undefined;
+        filteredSchemes[sKey] = { ...sObj, ...(policyNews ? { policy_news: policyNews } : {}) };
       }
     }
   }
@@ -209,6 +219,11 @@ export function filterSnapshotForUser(snapshot, allowedSchemeIds, isAdmin = fals
 
   return {
     ...snapshot,
+    ...(snapshot.intake ? { intake: {
+      ...snapshot.intake,
+      failed_sources: Array.isArray(snapshot.intake.failed_sources) ? snapshot.intake.failed_sources.filter((row) =>
+        !row?.scheme_id || allowedSet.has(schemeKey(row.scheme_id))) : [],
+    } } : {}),
     companies: filteredCompanies,
     ...(snapshot.research_companies ? { research_companies: researchCompanies } : {}),
     qualified_setups: filteredQualified,
@@ -217,5 +232,46 @@ export function filterSnapshotForUser(snapshot, allowedSchemeIds, isAdmin = fals
     performance: filteredPerf,
     benchmark: filteredBench,
     total_companies_monitored: Object.keys(filteredCompanies).length,
+  };
+}
+
+
+function schemeKey(value) {
+  return typeof value === "string" ? value.trim().toLowerCase() : "";
+}
+
+export function selectCompanyScheme(company, auth, selectedScheme) {
+  const eligible = Array.isArray(company?.schemes) ? company.schemes.filter((entry) =>
+    schemeKey(entry?.id) && checkSchemeAccess(auth, schemeKey(entry.id))) : [];
+  return eligible.find(({ id }) => schemeKey(id) === schemeKey(selectedScheme)) || eligible[0] || null;
+}
+
+export function scopeCompanyToScheme(company, schemeId, snapshot = null) {
+  if (!company) return null;
+  const sid = schemeKey(schemeId);
+  const rows = (data) => Array.isArray(data) ? data.filter((row) =>
+    !row?.scheme_id || schemeKey(row.scheme_id) === sid) : data;
+  const { pharma_profile: profile, ...shared } = company;
+  const view = company.peer_views?.[sid];
+  const metrics = { ...(company.fundamentals || {}) };
+  if (view) {
+    for (const key of ["peers", "peer_basis", "peer_median_pe", "peer_premium_pct", "relative_valuation"]) {
+      metrics[key] = view[key];
+    }
+  } else if (snapshot?.intake) {
+    Object.assign(metrics, { peers: [], peer_basis: null, peer_median_pe: null, peer_premium_pct: null, relative_valuation: null });
+  }
+  return {
+    ...shared,
+    fundamentals: metrics,
+    peer_views: view ? { [sid]: view } : {},
+    news_status: snapshot?.schemes?.[sid]?.intake_status || company.news_status,
+    ...(profile && schemeKey(profile.scheme_id) === sid ? { pharma_profile: profile } : {}),
+    schemes: Array.isArray(company.schemes) ? company.schemes.filter((entry) => schemeKey(entry?.id) === sid) : [],
+    news: rows(company.news), sources: rows(company.sources), risks: rows(company.risks),
+    guidance: rows(company.guidance), policy: rows(company.policy), events: rows(company.events),
+    shareholding: rows(company.shareholding), delivery: rows(company.delivery),
+    bulk_deals: rows(company.bulk_deals), catalysts: rows(company.catalysts),
+    ownership_flags: rows(company.ownership_flags),
   };
 }

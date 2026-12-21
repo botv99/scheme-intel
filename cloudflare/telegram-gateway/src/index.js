@@ -6,7 +6,7 @@
 
 import { findResearchCompany, renderResearchCard, renderResearchWatchlist, renderResearchSection, renderCompanyNews, getStockResearchKeyboard } from "./research.js";
 import { generateRequestId, safeLog } from "./utils.js";
-import { validateWebhookSecret, isAuthorized } from "./auth.js";
+import { validateWebhookSecret } from "./auth.js";
 import { resolveIntent, resolveStock, ExecutionPath, IntentType } from "./resolver.js";
 import {
   getSnapshot,
@@ -47,6 +47,8 @@ import {
   checkSchemeAccess,
   getStockScheme,
   filterSnapshotForUser,
+  selectCompanyScheme,
+  scopeCompanyToScheme,
   isPlatformAdmin,
 } from "./authorization.js";
 import { setUserSelectedScheme, recordAuditEvent } from "./users.js";
@@ -73,8 +75,9 @@ export default {
     }
 
     // 2. Health check endpoints
-    if (url.pathname === "/health") {
-      const resolvedGithubToken = getGithubToken(env);
+    if (url.pathname === "/health" && method === "GET") {
+      const diagnosticsAllowed = validateWebhookSecret(request, env.TELEGRAM_WEBHOOK_SECRET);
+      const resolvedGithubToken = diagnosticsAllowed ? getGithubToken(env) : "";
       const isGithubConfigured = resolvedGithubToken.length > 0;
       return new Response(
         JSON.stringify(
@@ -83,7 +86,7 @@ export default {
             service: "scheme-intel-telegram-gateway",
             version: VERSION,
             timestamp: new Date().toISOString(),
-            diagnostics: {
+            ...(diagnosticsAllowed ? { diagnostics: {
               github_token_configured: isGithubConfigured,
               telegram_bot_token_configured: Boolean(env?.TELEGRAM_BOT_TOKEN),
               telegram_webhook_secret_configured: Boolean(env?.TELEGRAM_WEBHOOK_SECRET),
@@ -91,7 +94,7 @@ export default {
               razorpay_configured: Boolean(env?.RAZORPAY_KEY_ID && env?.RAZORPAY_KEY_SECRET),
               razorpay_webhook_secret_configured: Boolean(env?.RAZORPAY_WEBHOOK_SECRET),
               admin_ids_configured: Boolean(env?.ADMIN_USER_IDS || env?.PLATFORM_ADMIN_IDS),
-            },
+            } } : {}),
           },
           null,
           2
@@ -155,8 +158,6 @@ export default {
             status: "RUNNING",
             version: VERSION,
             runtime: "Cloudflare Workers",
-            target_repo: `${env.GITHUB_OWNER || "botv99"}/${env.GITHUB_REPO || "scheme-intel"}`,
-            auth_model: "Supabase Commercial Entitlements",
           },
           null,
           2
@@ -172,6 +173,8 @@ export default {
     if (method !== "POST") {
       return new Response("Method Not Allowed", { status: 405 });
     }
+
+    if (url.pathname !== "/" && url.pathname !== "/telegram") return new Response("Not found", { status: 404 });
 
     // 4. Validate Telegram Webhook Secret Token
     const expectedSecret = env.TELEGRAM_WEBHOOK_SECRET;
@@ -189,39 +192,29 @@ export default {
       return new Response("Bad Request: Invalid JSON", { status: 400 });
     }
 
+    if (!update || typeof update !== "object" || Array.isArray(update)) {
+      return new Response("Bad Request: Invalid update", { status: 400 });
+    }
     const botToken = env.TELEGRAM_BOT_TOKEN;
-    let rawText = "";
-    let chatId = null;
-    let userId = null;
-    let username = null;
-    let firstName = null;
-    let messageId = null;
-
-    if (update.callback_query) {
-      const cb = update.callback_query;
-      if (cb.id && botToken) {
-        ctx.waitUntil(answerCallbackQuery(botToken, cb.id));
-      }
-      rawText = (cb.data || "").trim();
-      userId = cb.from?.id ? String(cb.from.id) : null;
-      username = cb.from?.username || null;
-      firstName = cb.from?.first_name || null;
-      chatId = cb.message?.chat?.id ? String(cb.message.chat.id) : null;
-      messageId = cb.message?.message_id || null;
-    } else if (update.message || update.edited_message) {
-      const msg = update.message || update.edited_message;
-      rawText = (msg.text || "").trim();
-      userId = msg.from?.id ? String(msg.from.id) : null;
-      username = msg.from?.username || null;
-      firstName = msg.from?.first_name || null;
-      chatId = msg.chat?.id ? String(msg.chat.id) : null;
-      messageId = msg.message_id || null;
-    } else {
+    // A Telegram group is a different audience from the user whose
+    // entitlement was checked. Do not deliver paid or administrative output
+    // there, and do not update a paid user's stored notification destination.
+    const cb = update.callback_query;
+    const message = cb ? cb.message : (update.message || update.edited_message);
+    const actor = cb ? cb.from : message?.from;
+    const raw = cb ? cb.data : message?.text;
+    const chatId = message?.chat?.id == null ? null : String(message.chat.id);
+    const userId = actor?.id == null ? null : String(actor.id);
+    if (message?.chat?.type !== "private" || !chatId || chatId !== userId || typeof raw !== "string" || !raw.trim()) {
       return new Response("OK", { status: 200 });
     }
 
-    if (!rawText || !chatId) {
-      return new Response("OK", { status: 200 });
+    const rawText = raw.trim();
+    const username = actor.username || null;
+    const firstName = actor.first_name || null;
+    const messageId = message.message_id || null;
+    if (cb?.id && botToken) {
+      ctx.waitUntil(answerCallbackQuery(botToken, cb.id));
     }
 
     const requestId = generateRequestId();
@@ -593,20 +586,18 @@ export default {
       const sym = (resolved.symbol || resolved.shortSymbol || rawText.replace(/^\/stock\s*/i, "")).trim().toUpperCase();
       stockSnapshot ||= await getSnapshot(env);
       const research = findResearchCompany(stockSnapshot.snapshot?.research_companies, resolved.symbol, resolved.shortSymbol);
-      const researchSchemes = Array.isArray(research?.schemes) ? research.schemes.filter((scheme) => typeof scheme?.id === "string") : [];
-      const stockScheme = researchSchemes[0]?.id || getStockScheme(sym);
-      // Legacy aliases know only one scheme; a research record can serve multiple.
-      const denied = research
-        ? (!auth.isAdmin && !researchSchemes.some(({ id }) => checkSchemeAccess(auth, id)))
-        : (stockScheme && !checkSchemeAccess(auth, stockScheme));
-      if (research && !denied && [IntentType.STOCK_WHY, IntentType.STOCK_RESEARCH].includes(resolved.intentType)) {
-        const eligible = researchSchemes.filter(({ id }) => checkSchemeAccess(auth, id));
-        const scheme = eligible.find(({ id }) => id === activeScheme) || eligible[0];
-        if (scheme) {
-          const lookingUpResearch = resolved.intentType === IntentType.STOCK_RESEARCH;
-          resolved = { ...resolved, executionPath: lookingUpResearch ? ExecutionPath.RESEARCH : ExecutionPath.WORKFLOW,
-            schemeId: scheme.id, symbol: research.symbol,
-            question: resolved.question || (lookingUpResearch
+      const firstAffiliation = Array.isArray(research?.schemes) ? research.schemes.find((scheme) => typeof scheme?.id === "string") : null;
+      const stockScheme = firstAffiliation?.id || getStockScheme(sym);
+      const selected = selectCompanyScheme(research, auth, activeScheme);
+      // Legacy aliases know only one scheme; choose an authorized research
+      // affiliation, preferring the active theme only when it is eligible.
+      const denied = research ? !selected : (stockScheme && !checkSchemeAccess(auth, stockScheme));
+      if (research && selected) {
+        resolved = { ...resolved, schemeId: selected.id, symbol: research.symbol };
+        if ([IntentType.STOCK_WHY, IntentType.STOCK_RESEARCH].includes(resolved.intentType)) {
+          const explicitResearch = resolved.intentType === IntentType.STOCK_RESEARCH;
+          resolved = { ...resolved, executionPath: explicitResearch ? ExecutionPath.RESEARCH : ExecutionPath.WORKFLOW,
+            question: resolved.question || (explicitResearch
               ? `${research.symbol}: summarize sourced company facts, current filings and important updates from the preceding seven days, historical financial and ownership changes. Distinguish verified facts from missing evidence.` : null),
           };
         }
@@ -760,8 +751,11 @@ export default {
             replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
           case IntentType.STOCK_NEWS: {
-            const comp = findResearchCompany(snapshot.research_companies, resolved.symbol, resolved.shortSymbol);
-            const news = comp ? renderCompanyNews(comp, resolved.newsPage) : null;
+            const comp = scopeCompanyToScheme(findResearchCompany(snapshot.research_companies, resolved.symbol, resolved.shortSymbol), currentScheme, snapshot);
+            const news = comp ? renderCompanyNews(comp, resolved.newsPage, new Date(), {
+              intake: snapshot.intake, stale: isStale,
+              theme: comp.schemes[0]?.name || currentScheme,
+            }) : null;
             replyText = news ? news.text : "Company news is not available in your authorized watchlist.";
             const back = getBackAndSwitchKeyboard(activeScheme, auth.isAdmin);
             replyMarkup = comp ? getStockResearchKeyboard(comp.symbol, back, news) : back;
@@ -772,11 +766,13 @@ export default {
           case IntentType.STOCK_WHY:
           case IntentType.STOCK_WHAT:
           case IntentType.STOCK_WHEN: {
-            const comp = findResearchCompany(snapshot.research_companies, resolved.symbol, resolved.shortSymbol);
+            const comp = scopeCompanyToScheme(findResearchCompany(snapshot.research_companies, resolved.symbol, resolved.shortSymbol), currentScheme, snapshot);
             replyText = comp ? renderResearchCard(comp, {
               valuationOnly: resolved.intentType === IntentType.VALUATION_LOOKUP,
               stale: isStale,
-              newsSnapshotAt: snapshot.news_snapshot_at,
+              newsSnapshotAt: comp.news_snapshot_at || snapshot.news_snapshot_at,
+              intake: snapshot.intake,
+              theme: comp.schemes[0]?.name || currentScheme,
             }) : "Company research is not available in your authorized watchlist. Use /watchlist to see monitored companies.";
             const back = getBackAndSwitchKeyboard(activeScheme, auth.isAdmin);
             replyMarkup = comp ? getStockResearchKeyboard(comp.symbol, back) : back;
@@ -848,12 +844,13 @@ export default {
       const repo = env.GITHUB_REPO || "scheme-intel";
       const clientPayload = {
         request_id: requestId,
+        research_engine: "mega_trend",
         user_id: userId,
         chat_id: chatId,
         query: rawText,
         intent: resolved.intentType,
         scheme_id: currentScheme,
-        authorized_schemes: auth.allowedSchemes,
+        authorized_schemes: stockQueryIntents.includes(resolved.intentType) ? [currentScheme] : auth.allowedSchemes,
         symbol: resolved.symbol || null,
       };
 
@@ -890,12 +887,13 @@ export default {
       const repo = env.GITHUB_REPO || "scheme-intel";
       const clientPayload = {
         request_id: requestId,
+        research_engine: "mega_trend",
         user_id: userId,
         chat_id: chatId,
         query: question || rawText,
         intent: "RESEARCH_REQUEST",
         scheme_id: currentScheme,
-        authorized_schemes: auth.allowedSchemes,
+        authorized_schemes: stockQueryIntents.includes(resolved.intentType) ? [currentScheme] : auth.allowedSchemes,
         symbol: resolved.symbol || null,
       };
 

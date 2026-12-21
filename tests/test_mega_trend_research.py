@@ -64,7 +64,8 @@ def test_snapshot_multischeme_with_no_trade_prices():
     assert list(snap["research_companies"]) == [STOCK.symbol]
     company = snap["research_companies"][STOCK.symbol]
     assert {s["id"] for s in company["schemes"]} == {"one", "two"}
-    assert len(company["news"]) == 1
+    assert {row["scheme_id"] for row in company["news"]} == {"one", "two"}
+    assert len({row["evidence_id"] for row in company["news"]}) == 1
     assert company["fundamentals"]["trailing_pe"] == 10
     assert not {"target", "stop_loss", "trigger_price"} & set(snap["companies"][STOCK.symbol])
     assert snap["schema_version"] == "2.0"

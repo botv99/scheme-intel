@@ -67,8 +67,12 @@ class ComplexQueryEngine:
         if snapshot.schema_version == "2.0" or snapshot.research_companies:
             from ..mega_trend.analyst import answer_question, scoped_companies
 
+            if effective_scheme not in {str(s).lower() for s in snapshot.scheme_ids}:
+                return "That theme is not available on your authorized watchlist."
             rows = scoped_companies(snapshot.research_companies, snapshot.scheme_ids, effective_scheme)
-            return answer_question(query, rows, provider=self.provider_manager, explicit=target_symbol, market_flows=snapshot.market_flows)
+            theme = snapshot.schemes.get(effective_scheme)
+            return answer_question(query, rows, provider=self.provider_manager, explicit=target_symbol,
+                                   market_flows=snapshot.market_flows, scheme=theme.model_dump() if theme else None)
 
         # 1. Genuine Research Query: Fan out to Research Orchestrator
         if intent == "RESEARCH_REQUEST" or classification in (QueryType.RESEARCH_QUERY, QueryType.DEEP_RESEARCH):
