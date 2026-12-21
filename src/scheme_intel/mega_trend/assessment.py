@@ -7,6 +7,7 @@ from statistics import median
 
 from .evidence import canonical_url, clean, source_kind
 from .fundamentals import change, fiscal_date, number
+from .swing import current_issuer_outlooks, swing_facts
 
 LABELS = {"1d": "1 session", "1m": "21 sessions", "3m": "63 sessions"}
 NIFTY = "https://www.niftyindices.com/indices/equity/broad-based-indices/NIFTY-50"
@@ -55,6 +56,8 @@ def valuation_context(company, today, companies=None):
     pe, eps = number(fund.get("trailing_pe")), number(fund.get("ttm_eps"))
     ttm = fiscal_date(fund.get("ttm_period"))
     base = {"as_of": market.get("as_of"), "ttm_period": fund.get("ttm_period")}
+    if fund.get("comparability_warning") and not pe:
+        return {**base, "reason": str(fund["comparability_warning"])}
     if eps is not None and eps <= 0:
         return {**base, "reason": "TTM earnings are zero or negative; P/E is not a meaningful yardstick."}
     if not market_is_current(market, today) or not ttm or not 0 <= (today-ttm).days <= 185 or not pe or pe <= 0:
@@ -206,4 +209,13 @@ def assessment_facts(company, companies, today, scheme_id=None):
         result.append({"kind": "Review trigger, not a trade signal", "text":
                        "No officially scheduled checkpoint in the next 90 days was verified. Reassess after the next dated earnings, guidance or material filing."})
     result.extend(checks)
+    for row in current_issuer_outlooks(company, today, scheme_id):
+        if row.get("metric") not in {"milestone", "policy_milestone"}:
+            continue
+        title = clean(row.get("title") or row.get("summary"), 145)
+        window = clean(row.get("window"), 40)
+        if title and window:
+            result.append({"kind": "Issuer milestone window, not a fixed date", "date": row["date"],
+                           "url": canonical_url(row["url"]), "text": f"{window}: {title}"})
+    result.extend(swing_facts(company, today, view, scheme_id))
     return result

@@ -30,7 +30,9 @@ _OFFICIAL_HOSTS = {
     "regulator": ("fda.gov", "federalregister.gov", "ema.europa.eu", "cdsco.gov.in", "dgtr.gov.in", "dghindia.gov.in"),
     "government": ("pib.gov.in", "pmindia.gov.in", "eprocure.gov.in", "mnre.gov.in", "jalshakti-ddws.gov.in",
                    "gobardhan.co.in", "sbm.gov.in", "pharmaceuticals.gov.in", "commerce.gov.in", "mopng.gov.in"),
-    "issuer": ("ongcindia.com", "oil-india.com", "ril.com", "vedantalimited.com"),
+    "issuer": ("ongcindia.com", "oil-india.com", "ril.com", "vedantalimited.com", "trualtbioenergy.com",
+               "gailonline.com", "iocl.com", "praj.net", "ionexchangeglobal.com", "wabag.com",
+               "senorespharma.com", "neulandlabs.com", "akums.in", "glandpharma.com", "windlas.com"),
 }
 _THEME_TERMS = {
     "gobardhan": ("gobardhan", "compressed biogas", "bio cng", "satat", "biogas blending", "fermented organic manure",

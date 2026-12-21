@@ -233,6 +233,39 @@ def build_snapshot(schemes, ingested, provider, *, as_of: datetime, previous=Non
                 row["status"] = "HISTORICAL"
             notes_by_key.setdefault((row.get("scheme_id"), row["url"], row["date"], str(row.get("title") or "")), row)
         guidance = sorted(notes_by_key.values(), key=lambda r: r["date"], reverse=True)[:12]
+        revisions = set()
+        for row in guidance:
+            metric = row.get("metric")
+            if row.get("verification") != "issuer_disclosure" or not metric or not row.get("track_key"):
+                continue
+            key = (row.get("scheme_id"), row["track_key"], row.get("valid_through"))
+            if key in revisions:
+                row["status"] = "SUPERSEDED"
+            revisions.add(key)
+        for update in dated_entries(notes.get("theme_updates"), today):
+            if source_kind(update["url"]) not in {"filing", "issuer"} or not isinstance(update.get("title"), str):
+                continue
+            for affiliation in c["schemes"]:
+                if affiliation["id"] == update.get("scheme_id") and not affiliation.get("exposure_updated"):
+                    affiliation.update(rationale=update["title"], evidence_url=update["url"],
+                                       evidence_date=update["date"], exposure_updated=True)
+                    break_day = fiscal_date(update.get("comparability_break"))
+                    if break_day and break_day <= today:
+                        f["comparability_break"] = break_day.isoformat()
+                        f["comparability_warning"] = "Corporate restructuring: earnings across the break are not comparable without verified restatements."
+                        # Preserve reported history; do not use mixed-basis EPS to rate the surviving business.
+                        q = f["quarterly"]
+                        first = fiscal_date(q[3]["period"]) if len(q) >= 4 else None
+                        if not first or (first-break_day).days < 90:
+                            f.update(trailing_pe=None, ttm_eps=None, ttm_period=None)
+                        for record in [*q, *f["annual"]]:
+                            stamp = fiscal_date(record.get("period"))
+                            if stamp and 0 <= (stamp-break_day).days < 460:
+                                record["yoy"] = {}
+                                record["yoy_pp"] = {}
+                                if (stamp-break_day).days < 190:
+                                    record["qoq"] = {}
+                                    record["qoq_pp"] = {}
         # Cap each theme independently so a busy overlap can't evict the other theme's news.
         news_memory = [item for sid in sorted(memberships)
                        for item in carry_evidence(company_evidence.get(symbol), previous_company.get("news"), as_of=today,

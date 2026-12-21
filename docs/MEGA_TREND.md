@@ -126,3 +126,21 @@ declare a best entry, target, stop or holding period. If no dated catalyst is co
 Archived company facts, planned metrics, sector developments, and date-stamped issuer news
 go into optional model synthesis with numbered source references. A deterministic readout remains
 available when fresh lookup, model validation, or the model itself fails.
+
+### Test a premium against operating follow-through
+
+The swing readout considers YoY revenue and PAT, operating/EBITDA margin changes in percentage
+points, year-end FCF and comparable FCF improvement. A positive premium or discount is a
+comparison, not a veto or a green light. A premium can have operating support when at least
+two different results improve (PAT, margin or cash). The bot also surfaces contrary evidence
+and what is missing. A capex plan or an undated favorable headline is not a growth upgrade.
+Negative cash flow prompts a review of cash conversion and disclosed capex without guessing the cause.
+The verdict is a research checkpoint, not a position size, trade instruction or holding period.
+
+The coverage seed in `config/research_evidence.yaml` uses dated public issuer material across
+all three watchlists. Company, segment and project metrics are described separately. A milestone
+window is shown as management expectation, not a fixed calendar event. Records with no declared
+horizon are not made artificially current. Within a metric/horizon, a newer attributable item
+with the same tracking key supersedes older entries. Some tickers have project disclosure, capex
+or an exposure correction rather than a quantified earnings outlook. VEDL stays on the configured
+watchlist, but its current card notes that the demerged oil-and-gas business is VOGL.

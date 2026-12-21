@@ -55,6 +55,7 @@ export function renderResearchCard(company, { valuationOnly = false, stale = fal
   ];
   if (fin.memory_status === "RETAINED_OR_IMPORTED") m.push("Financial refresh unavailable; showing dated saved or imported results.");
   if (finite(fin.ttm_eps)) m.push(`TTM diluted EPS (${label(fin.ttm_period || "undated")}): ${rupees(fin.ttm_eps)}`);
+  if (fin.comparability_warning) m.push(label(fin.comparability_warning, 170));
   if (company.industry) m.push(`Industry: ${label(company.industry)}`);
   if (fin.ttm_eps != null && fin.ttm_eps <= 0) m.push("Trailing P/E is not meaningful when trailing earnings per share are zero or negative.");
   if (fin.peer_basis) m.push(`Peer group: ${label(fin.peer_basis)}`);
@@ -132,7 +133,7 @@ export function renderResearchCard(company, { valuationOnly = false, stale = fal
     const guidance = array(company.guidance);
     const verified = guidance.find((r) => r.verification === "issuer_disclosure" && r.status === "IN_HORIZON" &&
       typeof r.valid_through === "string" && r.valid_through >= indiaDate(now));
-    if (verified) m.push(`Issuer guidance (through ${label(verified.valid_through)}): ${cite(verified.url, verified.title || verified.summary)}`);
+    if (verified) m.push(`Issuer outlook (through ${label(verified.valid_through)}): ${cite(verified.url, verified.title || verified.summary)}`);
     else {
       const historic = guidance[0];
       if (historic) m.push(`Historical/unverified outlook: ${cite(historic.url, historic.title || historic.summary)}`);

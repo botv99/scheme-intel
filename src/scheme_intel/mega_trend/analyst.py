@@ -256,10 +256,15 @@ def _facts(c: dict, fresh: list[dict], today, scheme: dict | None = None, query:
                 continue
             kind = label
             if label == "Dated outlook":
-                kind = "Issuer guidance with recorded horizon" if (
-                    item.get("verification") == "issuer_disclosure" and item.get("status") == "IN_HORIZON"
-                    and (fiscal_date(item.get("valid_through")) or datetime.min.date()) >= today
-                ) else "Historical or unverified outlook note; not current guidance"
+                kind = "Historical or unverified outlook note; not current guidance"
+                if item.get("verification") == "issuer_disclosure":
+                    if (item.get("status") == "IN_HORIZON"
+                            and (fiscal_date(item.get("valid_through")) or datetime.min.date()) >= today):
+                        kind = "Issuer guidance with recorded horizon"
+                    elif item.get("status") == "HORIZON_UNSPECIFIED":
+                        kind = "Issuer outlook without a confirmed horizon; not current guidance"
+                    elif item.get("status") == "SUPERSEDED":
+                        kind = "Superseded issuer outlook; do not use as current guidance"
             rows.append({"kind": kind, "date": item.get("date"), "text": str(title)[:250], "url": link})
             seen.add(link)
     for item in c.get("guidance_disclosures", [])[:2]:
@@ -311,7 +316,10 @@ def _synthesize(provider, query: str, facts: list[dict]) -> Synthesis | None:
                 "historical growth or an unverified or expired note as current guidance. "
                 "A relative P/E gap is not a discount to intrinsic value or forecast return. "
                 "For timing use only review triggers, not entries. For dated catalysts explicitly distinguish "
-                "official schedule (subject to revision) from unconfirmed leads. A watchlist sample is not a sector index. "
+                "official schedule (subject to revision) from unconfirmed leads. A milestone window is not a fixed date. "
+                "For a swing question weigh reported profit, margins and cash together with guidance and valuation. "
+                "A valuation premium does not veto improving operations, and optimism does not establish a return. "
+                "A watchlist sample is not a sector index. "
                 "A theme-wide policy item does not establish an issuer's eligibility, contract, or financial effect. "
                 "An aggregator headline is a lead, not a filing. Do not cite a missed topic as proof it did not happen. "
                 "Do not write bull/base/bear cases, scenarios, trade recommendations, price targets, entries or stop losses. "
@@ -399,6 +407,12 @@ def _publisher_research(scheme, today, lookup):
         return scheme, [], "Fresh publisher check was unavailable."
 
 
+_SWING_QUERY = re.compile(
+    r"\b(?:valu\w*|overvalu\w*|undervalu\w*|cheap|discount|expensive|premium|swing|opportunit\w*|"
+    r"position|timing|catalyst\w*|when|sector|research|growth|margin\w*|guidance|cash flow)\b", re.I
+)
+
+
 def answer_question(query, companies, *, provider, explicit=None, market_flows=None, fresh_lookup=fetch_fresh_news,
                     now=None, scheme=None, publisher_lookup=None) -> str:
     today = (now or datetime.now(timezone.utc)).astimezone(INDIA_TIME).date()
@@ -450,15 +464,22 @@ def answer_question(query, companies, *, provider, explicit=None, market_flows=N
         if observed != "READY" or fresh is None:
             lines.append("Coverage: " + ("fresh lookup unavailable; " if fresh is None else "")
                          + f"stored intake {_clean(observed).lower()}. Missing items do not prove nothing happened.")
-        if re.search(r"\b(valu\w*|cheap|discount|expensive|position|timing|catalyst\w*|when|sector|research)\b", query, re.I):
+        if _SWING_QUERY.search(query):
+            swing = next((r for r in assessment if r["kind"] == "Two-sided swing research"), None)
+            if swing:
+                lines.append(f"• {_clean(swing['text'])}")
+            if re.search(r"\b(swing|opportunit\w*|guidance|position|premium|research)\b", query, re.I):
+                for fact in [r for r in assessment if r["kind"] == "Management outlook, not realized"][:2]:
+                    lines.append(f"• Issuer outlook · {fact['date']}: {_clean(fact['text'])}\n{fact['url']}")
             lines.extend(f"• {fact['kind']}: {_clean(fact['text'])}" + (f"\n{fact['url']}" if fact.get("url") and fact["kind"].startswith("Review trigger") else "")
                          for fact in assessment[:5] if fact["kind"] in
                          {"Valuation assessment", "Watchlist performance", "Review trigger, not a trade signal"})
-        if re.search(r"\b(catalyst\w*|upcoming|when|timing|position|timeline)\b", query, re.I):
-            for fact in [r for r in assessment if r["kind"] in {"Officially scheduled checkpoint", "Unconfirmed catalyst date"}][:3]:
+        if re.search(r"\b(catalyst\w*|upcoming|when|timing|position|timeline|swing|research)\b", query, re.I):
+            for fact in [r for r in assessment if r["kind"] in {"Officially scheduled checkpoint", "Unconfirmed catalyst date",
+                                                                    "Issuer milestone window, not a fixed date"}][:3]:
                 lines.append(f"• {fact['kind']} · {fact['date']}: {_clean(fact['text'])}\n{fact['url']}")
         synthesis = _synthesize(provider, query, facts)
-        if not synthesis and not re.search(r"\b(valu\w*|cheap|discount|expensive|position|timing|catalyst\w*|when|sector|research)\b", query, re.I):
+        if not synthesis and not _SWING_QUERY.search(query):
             lines.extend("• " + _clean(r["text"]) for r in assessment[:2])
         lines.extend(_render_cited(synthesis, facts) if synthesis else _memory_fallback(facts, observed))
         responses.append("\n".join(lines))
