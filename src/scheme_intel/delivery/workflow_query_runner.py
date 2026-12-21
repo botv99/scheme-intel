@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from typing import Any, Dict, Optional
 
@@ -37,12 +38,12 @@ def process_workflow_query(
     symbol = payload.get("symbol")
     intent = payload.get("intent")
     raw_query = payload.get("raw_query")
+    modern = payload.get("research_engine") == "mega_trend"
     workflow_run_id = os.getenv("GITHUB_RUN_ID", "local")
 
     logger.info(
-        "[WORKFLOW RUNNER] Starting query processing: request_id=%s, chat_id=%s, intent=%s, run_id=%s",
+        "[WORKFLOW RUNNER] Starting query processing: request_id=%s, intent=%s, run_id=%s",
         request_id,
-        chat_id,
         intent,
         workflow_run_id,
     )
@@ -53,6 +54,9 @@ def process_workflow_query(
         return False
 
     raw_chat = str(chat_id).strip() if chat_id is not None else ""
+    if modern and not re.fullmatch(r"[1-9]\d{0,19}", raw_chat):
+        logger.warning("[WORKFLOW RUNNER] Mega Trend requires an explicit private origin.")
+        return False
     if not raw_chat or raw_chat.lower() == "default":
         fallback_chat = os.getenv("TELEGRAM_CHAT_ID", "").strip()
         if fallback_chat and fallback_chat.lower() != "default":
@@ -122,12 +126,12 @@ def process_workflow_query(
 
         # 3b. Server-Side Entitlement & Scheme Isolation Filter
         authorized_schemes = payload.get("authorized_schemes")
-        if snapshot.schema_version == "2.0" and (
-            not raw_chat or raw_chat.lower() == "default"
+        if (modern or snapshot.schema_version == "2.0") and (
+            not re.fullmatch(r"[1-9]\d{0,19}", raw_chat)
             or not isinstance(authorized_schemes, list) or not authorized_schemes
-            or any(not isinstance(s, str) for s in authorized_schemes)
+            or any(not isinstance(s, str) or not re.fullmatch(r"[a-zA-Z0-9_-]{1,45}", s.strip()) for s in authorized_schemes)
         ):
-            store.mark_failed(request_id=request_id, error_msg="Missing originating chat or authorized scheme",
+            store.mark_failed(request_id=request_id, error_msg="Missing private originating chat or authorized scheme",
                               workflow_run_id=workflow_run_id)
             return False
         if authorized_schemes and isinstance(authorized_schemes, list):
@@ -165,8 +169,20 @@ def process_workflow_query(
                 }
             )
 
+        if modern and snapshot.schema_version != "2.0":
+            notice = "The Mega Trend research snapshot has not been published yet. No legacy trade analysis was run."
+            send_telegram(notice, chat_ids=[target_chat_id], parse_mode=None, request_id=request_id)
+            store.mark_completed(request_id=request_id, response_text=notice, workflow_run_id=workflow_run_id)
+            return True
+
         # 4. Synthesize Answer
-        engine = query_engine or ComplexQueryEngine()
+        if query_engine:
+            engine = query_engine
+        else:
+            from ..ingestion.sector_news import search_sector_publishers
+
+            engine = ComplexQueryEngine(publisher_lookup=search_sector_publishers if modern else None,
+                                        memory_first=snapshot.schema_version == "2.0")
         answer = engine.process_query(
             query=query,
             snapshot=snapshot,
@@ -186,10 +202,7 @@ def process_workflow_query(
         )
 
         # 6. Deliver Answer STRICTLY to Original chat_id
-        logger.info(
-            "[WORKFLOW RUNNER] Dispatching personalized response ONLY to chat_id=%s (never broadcast).",
-            target_chat_id,
-        )
+        logger.info("[WORKFLOW RUNNER] Dispatching personalized response only to the originating chat.")
         try:
             success = send_telegram(
                 response_card,

@@ -35,6 +35,21 @@ def get_companies_for_scheme(snapshot: IntelligenceSnapshot, scheme_id: Optional
     return comps
 
 
+_EXPLICIT_WEB_REFRESH = re.compile(
+    r"\b(?:refresh(?:\s+(?:news|sources|filings|data|headlines))?|recheck(?:\s+(?:news|sources|filings))?|"
+    r"check (?:the )?(?:live|web)|live (?:news|filings|web|lookup)|search (?:the )?web|"
+    r"verify (?:against (?:the )?web|(?:the )?(?:latest|new) filings))\b", re.I,
+)
+
+
+def wants_live_research(query: str) -> bool:
+    """'Latest' alone means the latest saved information, not another publisher call."""
+    query = query or ""
+    if re.search(r"\b(?:don['’]?t|do not|no need to|without)\s+(?:browse|refresh|recheck|search|check the web)\b", query, re.I):
+        return False
+    return bool(_EXPLICIT_WEB_REFRESH.search(query))
+
+
 class ComplexQueryEngine:
     """Evaluates complex conversational questions with query classification and multi-provider research."""
 
@@ -42,7 +57,11 @@ class ComplexQueryEngine:
         self,
         provider_manager: Optional[LLMProviderManager] = None,
         orchestrator: Optional[ResearchOrchestrator] = None,
+        publisher_lookup=None,
+        memory_first=False,
     ):
+        self.publisher_lookup = publisher_lookup
+        self.memory_first = memory_first
         self.provider_manager = provider_manager or LLMProviderManager()
         self.orchestrator = orchestrator or ResearchOrchestrator(provider_manager=self.provider_manager)
 
@@ -67,8 +86,14 @@ class ComplexQueryEngine:
         if snapshot.schema_version == "2.0" or snapshot.research_companies:
             from ..mega_trend.analyst import answer_question, scoped_companies
 
+            if effective_scheme not in {str(s).lower() for s in snapshot.scheme_ids}:
+                return "That theme is not available on your authorized watchlist."
             rows = scoped_companies(snapshot.research_companies, snapshot.scheme_ids, effective_scheme)
-            return answer_question(query, rows, provider=self.provider_manager, explicit=target_symbol, market_flows=snapshot.market_flows)
+            theme = snapshot.schemes.get(effective_scheme)
+            return answer_question(query, rows, provider=self.provider_manager, explicit=target_symbol,
+                                   market_flows=snapshot.market_flows, scheme=theme.model_dump() if theme else None,
+                                   **({"publisher_lookup": self.publisher_lookup} if self.publisher_lookup else {}),
+                                   **({"allow_live_lookup": wants_live_research(query)} if self.memory_first else {}))
 
         # 1. Genuine Research Query: Fan out to Research Orchestrator
         if intent == "RESEARCH_REQUEST" or classification in (QueryType.RESEARCH_QUERY, QueryType.DEEP_RESEARCH):

@@ -4,6 +4,8 @@ Validates scheme modularity, configuration isolation, and GOBARdhan default conf
 """
 from __future__ import annotations
 
+from copy import deepcopy
+
 import pytest
 from scheme_intel.schemes.models import SchemeConfig, SchemeStock, SchemeSource
 from scheme_intel.schemes.registry import SchemeRegistry
@@ -11,6 +13,14 @@ from scheme_intel.schemes.gobardhan.config import GOBARDHAN_CONFIG
 from scheme_intel.schemes.gobardhan.watchlist import WATCHLIST
 from scheme_intel.schemes.gobardhan.sources import SOURCES
 from scheme_intel.schemes.gobardhan.mapping import COMPANY_KEYWORDS
+
+
+@pytest.fixture
+def isolated_registry(monkeypatch):
+    """Do not leak test-only schemes into other modules' watchlists."""
+    monkeypatch.setattr(SchemeRegistry, "_schemes", deepcopy(SchemeRegistry._schemes))
+    monkeypatch.setattr(SchemeRegistry, "_loaded_config_dirs", SchemeRegistry._loaded_config_dirs.copy())
+    return SchemeRegistry()
 
 
 def test_gobardhan_config_structure():
@@ -37,8 +47,8 @@ def test_scheme_registry_default():
     assert cfg.is_active is True
 
 
-def test_scheme_registry_custom_registration():
-    registry = SchemeRegistry()
+def test_scheme_registry_custom_registration(isolated_registry):
+    registry = isolated_registry
     custom_scheme = SchemeConfig(
         id="custom_scheme_test",
         name="Custom Test Scheme",
@@ -59,8 +69,8 @@ def test_scheme_registry_custom_registration():
     assert len(retrieved.watchlist) == 1
 
 
-def test_scheme_registry_active_filtering():
-    registry = SchemeRegistry()
+def test_scheme_registry_active_filtering(isolated_registry):
+    registry = isolated_registry
     inactive_scheme = SchemeConfig(
         id="inactive_test",
         name="Inactive Scheme",

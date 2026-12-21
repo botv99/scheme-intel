@@ -9,10 +9,11 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent
 
 
 def build_args(coverage: bool = True, parallel: bool = True,
@@ -42,6 +43,7 @@ def main() -> int:
     parser.add_argument("--tb-long", action="store_true", help="show full tracebacks")
     parser.add_argument("-m", "--marker", default=None, help="run only tests matching a marker")
     opts = parser.parse_args()
+    os.chdir(ROOT)
     import pytest
     return pytest.main(build_args(
         coverage=not opts.no_coverage,

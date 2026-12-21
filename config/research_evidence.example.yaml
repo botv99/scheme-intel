@@ -13,3 +13,18 @@ companies: {}
 market_flows: []
 # Market-wide reported trading values, INR crores, not a stock-level signal:
 #   - {date: YYYY-MM-DD, fii_net_crore: 0, dii_net_crore: 0, url: "https://..."}
+# Per ticker, optional durable financial_history imports from public issuer
+# filings or an authorized data supply. All monetary fields are in raw INR;
+# EPS is INR/share. Record only facts cleared for the destination.
+#   financial_history:
+#     quarterly: [{period: YYYY-MM-DD, published_at: YYYY-MM-DD, basis: consolidated,
+#                  source_family: issuer_consolidated, source_url: "https://.../filing.pdf",
+#                  revenue: 0, ebitda: 0, pat: 0, diluted_eps: 0}]
+#     annual: []
+#     cash: []
+#     balances: []
+#   guidance: [{date: YYYY-MM-DD, valid_through: YYYY-MM-DD, verification: issuer_disclosure,
+#               scheme_id: theme_id, title: "Exact issuer outlook with metric and horizon", url: "https://..."}]
+#   sector_metrics: [{date: YYYY-MM-DD, scheme_id: theme_id, metric: "Commissioned capacity",
+#                     value: 0, unit: "units", status: reported, url: "https://..."}]
+# Use announced_not_realized for a plan or commitment, not a current operating metric.

@@ -8,8 +8,8 @@
  */
 export function validateWebhookSecret(request, expectedSecret) {
   if (!expectedSecret || typeof expectedSecret !== "string" || !expectedSecret.trim()) {
-    // If no secret configured in Worker environment, pass validation (open mode)
-    return true;
+    // An unset secret is a deployment error, never an authentication bypass.
+    return false;
   }
 
   const incomingSecret = request.headers.get("X-Telegram-Bot-Api-Secret-Token") || "";

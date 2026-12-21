@@ -1,0 +1,438 @@
+# Public issuer disclosures only. Monetary values use raw INR; EPS is INR/share.
+# Seed for the two annual-statement gaps found in the first provider check.
+# PAT is profit attributable to equity holders of the parent, matching EPS.
+companies:
+  SENORES.NS:
+    guidance:
+    - date: '2026-10-29'
+      scheme_id: pharma_cdmo
+      verification: issuer_disclosure
+      metric: milestone
+      track_key: capacity-lines
+      title: Proposed capacity expansions at Havix, Apnar and Ratnatris were targeted for completion by end-March
+        2027.
+      url: https://senorespharma.com/wp-content/uploads/2026/10/Intimation-of-Capacity-Expansion-29.10.2026.pdf#page=1
+      valid_through: '2027-03-31'
+      window: End-March 2027 target
+    financial_history:
+      annual:
+        - {period: '2026-03-31', published_at: '2026-05-14', basis: consolidated, source_family: senores_issuer,
+           source_url: &senores 'https://senorespharma.com/wp-content/uploads/2026/05/Senores-Pharmaceuticals-Ltd-Audited-Consolidated-and-Standalone-Financial-Results-for-Q4-and-FY25-26.pdf',
+           revenue: 6326300000, pat: 1153800000, diluted_eps: 26.39, interest_expense: 250300000, depreciation: 312500000}
+        - {period: '2025-03-31', published_at: '2026-05-14', basis: consolidated, source_family: senores_issuer,
+           source_url: *senores, revenue: 3982500000, pat: 585700000, diluted_eps: 16.12,
+           interest_expense: 215500000, depreciation: 168400000}
+      cash:
+        - {period: '2026-03-31', published_at: '2026-05-14', basis: consolidated, source_family: senores_issuer,
+           source_url: *senores, cfo: 620500000, capex: -2647300000, free_cash_flow: -2026800000}
+        - {period: '2025-03-31', published_at: '2026-05-14', basis: consolidated, source_family: senores_issuer,
+           source_url: *senores, cfo: -459200000, capex: -1575200000, free_cash_flow: -2034400000}
+  WINDLAS.NS:
+    guidance:
+    - date: '2026-11-13'
+      scheme_id: pharma_cdmo
+      verification: issuer_disclosure
+      metric: capex
+      track_key: efficiency-study
+      title: Management discussed a preliminary ₹25–30 crore efficiency project; no firm timetable or formal
+        top-line forecast in the cited exchange.
+      url: https://nsearchives.nseindia.com/corporate/WINDLAS_13112026110331_Earnings_Call_Transcript_Up.pdf#page=9
+    financial_history:
+      annual:
+        - {period: '2026-03-31', published_at: '2026-05-21', basis: consolidated, source_family: windlas_issuer,
+           source_url: &windlas 'https://windlas.com/wp-content/uploads/2026/07/Consolidated_Financial_FY26_WBL.pdf',
+           revenue: 9040890000, pat: 664560000, diluted_eps: 31.15, interest_expense: 48260000, depreciation: 307430000}
+        - {period: '2025-03-31', published_at: '2026-05-21', basis: consolidated, source_family: windlas_issuer,
+           source_url: *windlas, revenue: 7598780000, pat: 609940000, diluted_eps: 28.87,
+           interest_expense: 43820000, depreciation: 279850000}
+      cash:
+        - {period: '2026-03-31', published_at: '2026-05-21', basis: consolidated, source_family: windlas_issuer,
+           source_url: *windlas, cfo: 1049340000, capex: -676640000, free_cash_flow: 372700000}
+        - {period: '2025-03-31', published_at: '2026-05-21', basis: consolidated, source_family: windlas_issuer,
+           source_url: *windlas, cfo: 681870000, capex: -521940000, free_cash_flow: 159930000}
+  ACUTAAS.NS:
+    guidance:
+    - date: '2026-11-02'
+      scheme_id: pharma_cdmo
+      verification: issuer_disclosure
+      metric: revenue_growth
+      track_key: company-growth
+      title: FY27 revenue growth outlook raised from 25% to about 30%
+      url: https://nsearchives.nseindia.com/corporate/AMIORG_02112026180307_TranscriptmergedSigned.pdf#page=5
+      valid_through: '2027-03-31'
+      direction: raised
+    - date: '2026-11-02'
+      scheme_id: pharma_cdmo
+      verification: issuer_disclosure
+      metric: ebitda_margin
+      track_key: company-margin
+      title: FY27 EBITDA margin outlook 38–40%
+      url: https://nsearchives.nseindia.com/corporate/AMIORG_02112026180307_TranscriptmergedSigned.pdf#page=5
+      valid_through: '2027-03-31'
+    - date: '2026-11-02'
+      scheme_id: pharma_cdmo
+      verification: issuer_disclosure
+      metric: capex
+      track_key: company-capex
+      title: FY27 capex expectation about ₹300 crore
+      url: https://nsearchives.nseindia.com/corporate/AMIORG_02112026180307_TranscriptmergedSigned.pdf#page=7
+      valid_through: '2027-03-31'
+  ANTHEM.NS:
+    guidance:
+    - date: '2026-11-06'
+      scheme_id: pharma_cdmo
+      verification: issuer_disclosure
+      metric: capex
+      track_key: company-capex
+      title: Management reaffirmed around ₹1,200 crore of FY27–FY28 capex, mainly for Unit 4
+      url: https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_06112026161829_Earnings_Call_Transcript_Signed.pdf#page=8
+      valid_through: '2028-03-31'
+    - date: '2026-11-06'
+      scheme_id: pharma_cdmo
+      verification: issuer_disclosure
+      metric: milestone
+      track_key: unit4
+      title: Unit 4 start targeted around March 2028
+      url: https://nsearchives.nseindia.com/corporate/COMPLIANCE_ABL1_06112026161829_Earnings_Call_Transcript_Signed.pdf#page=15
+      valid_through: '2028-03-31'
+      window: Around March 2028
+  SAILIFE.NS:
+    guidance:
+    - date: '2026-11-12'
+      scheme_id: pharma_cdmo
+      verification: issuer_disclosure
+      metric: milestone
+      track_key: 225kl-block2
+      title: Second 225 kL block moved from Q4 FY27 to Q3 FY28. First block ready per the call.
+      url: https://nsearchives.nseindia.com/corporate/SAILIFE_12112026111218_Stx_Intimation_ECT_06112026_Signed.pdf#page=16
+      valid_through: '2027-12-31'
+      window: Q3 FY28
+    - date: '2026-11-05'
+      scheme_id: pharma_cdmo
+      verification: issuer_disclosure
+      metric: outlook
+      track_key: h2-outlook
+      title: Management expected a stronger H2 FY27 than H1; no numeric forecast in the release.
+      url: https://nsearchives.nseindia.com/corporate/SAILIFE_06112026001244_Stx_Press_Release_05112026_Signed.pdf#page=2
+      valid_through: '2027-03-31'
+  LAURUSLABS.NS:
+    guidance:
+    - date: '2026-11-03'
+      scheme_id: pharma_cdmo
+      verification: issuer_disclosure
+      metric: ebitda_margin
+      track_key: company-margin
+      title: FY27 gross margin above 60% and EBITDA margin above 30% reaffirmed; no revenue target in that exchange.
+      url: https://nsearchives.nseindia.com/corporate/LAURUSLABS_03112026113343_Transcript03112026.pdf#page=12
+      valid_through: '2027-03-31'
+  NEULANDLAB.NS:
+    guidance:
+    - date: '2026-11-03'
+      scheme_id: pharma_cdmo
+      verification: issuer_disclosure
+      metric: capex
+      track_key: company-capex
+      title: Indicative total capex around ₹1,700–1,800 crore over roughly three years; subject to revision.
+      url: https://cms.neulandlabs.com/sites/default/files/investor-documents/Neuland-Laboratories-Q2FY27-H1FY27-Earnings-Call-Transcript.pdf
+    - date: '2026-11-03'
+      scheme_id: pharma_cdmo
+      verification: issuer_disclosure
+      metric: milestone
+      track_key: kakinada-config
+      title: Decision on the Kakinada configuration targeted 3–6 months after the call.
+      url: https://cms.neulandlabs.com/sites/default/files/investor-documents/Neuland-Laboratories-Q2FY27-H1FY27-Earnings-Call-Transcript.pdf
+      valid_through: '2027-05-03'
+      window: About February–May 2027
+  DIVISLAB.NS:
+    guidance:
+    - date: '2026-11-13'
+      scheme_id: pharma_cdmo
+      verification: issuer_disclosure
+      metric: capex
+      track_key: company-capex
+      title: Pipeline-linked annual capex roughly ₹2,000 crore ±20% for the next two to three years; not a sales
+        forecast.
+      url: https://nsearchives.nseindia.com/corporate/DIVISLAB_13112026113547_Transcript_Q2FY27_Earnings_Call_0711026.pdf#page=15
+  BLUEJET.NS:
+    guidance:
+    - date: '2026-11-12'
+      scheme_id: pharma_cdmo
+      verification: issuer_disclosure
+      metric: milestone
+      track_key: mahad
+      title: Management expected the Mahad facility to start during H2 FY27.
+      url: https://nsearchives.nseindia.com/corporate/BLUEJET_12112026103006_SEUpload_Transcipt.pdf#page=5
+      valid_through: '2027-03-31'
+      window: H2 FY27
+  INNOVACAP.NS:
+    guidance:
+    - date: '2026-11-23'
+      scheme_id: pharma_cdmo
+      verification: issuer_disclosure
+      metric: volume_growth
+      track_key: company-volume
+      title: Management reiterated a 20% volume-growth outlook for coming years; this is not revenue growth.
+      url: https://nsearchives.nseindia.com/corporate/INNOVACAPTAB_23112026175506_Intimation_of_Transcript_of_Earning_Call_Reg_30.pdf#page=11
+  SYNGENE.NS:
+    guidance:
+    - date: '2026-10-27'
+      scheme_id: pharma_cdmo
+      verification: issuer_disclosure
+      metric: milestone
+      track_key: bayview
+      title: First Bayview manufacturing agreement signed; management placed drug-substance manufacturing in
+        the following year without a month or quarter.
+      url: https://nsearchives.nseindia.com/corporate/SYNGENE2_27102026212955_SEDisclosureIPQ2FY27_Signed.pdf#page=6
+      window: Following year per October 2026 investor deck
+  NAVINFLUOR.NS:
+    guidance:
+    - date: '2026-11-06'
+      scheme_id: pharma_cdmo
+      verification: issuer_disclosure
+      metric: segment_revenue
+      track_key: cdmo-revenue
+      title: Management reaffirmed US$100 million FY27 CDMO revenue; this is segment outlook, not group guidance.
+      url: https://nsearchives.nseindia.com/corporate/NAVINFLUOR_06112026142511_NFILIntimationofTranscriptofEarningsCallQ2FY27.pdf#page=11
+      valid_through: '2027-03-31'
+  GLAND.NS:
+    guidance:
+    - date: '2026-11-12'
+      scheme_id: pharma_cdmo
+      verification: issuer_disclosure
+      metric: segment_revenue
+      track_key: cenexi-outlook
+      title: Management reaffirmed Cenexi FY27 outlook of roughly €200 million sales and a high-single-digit
+        margin; not group guidance.
+      url: https://nsearchives.nseindia.com/corporate/GLAND_12112026173907_Earningscall_TranscriptQ2FY27_Final.pdf#page=16
+      valid_through: '2027-03-31'
+  AKUMS.NS:
+    guidance:
+    - date: '2026-11-03'
+      scheme_id: pharma_cdmo
+      verification: issuer_disclosure
+      metric: milestone
+      track_key: baddi-capacity
+      title: Management expected Baddi Phase 1 (over 6 billion oral solid units of annual capacity) to be fully
+        operational in Q1 FY28.
+      url: https://www.akums.in/wp-content/uploads/2026/11/Earning-Call-Transcript-Q2FY27.pdf#page=3
+      valid_through: '2027-06-30'
+      window: Q1 FY28
+  PRAJIND.NS:
+    guidance:
+    - date: '2026-10-30'
+      scheme_id: gobardhan
+      verification: issuer_disclosure
+      metric: segment_revenue
+      track_key: genx
+      title: GenX facility management turnover expectation about ₹500–600 crore over the next 12 months; product
+        mix and orders matter.
+      url: https://www.praj.net/wp-content/uploads/2026/08/Q2-FY27_-Earnings-Call-Transcript.pdf#page=12
+      valid_through: '2027-10-30'
+    - date: '2026-10-30'
+      scheme_id: gobardhan
+      verification: issuer_disclosure
+      metric: milestone
+      track_key: bpcl-first-plant
+      title: First BPCL JV CBG plant targeted to start commercial production about 15 months after the call.
+      url: https://www.praj.net/wp-content/uploads/2026/08/Q2-FY27_-Earnings-Call-Transcript.pdf#page=14
+      valid_through: '2028-01-30'
+      window: Around January 2028
+    events:
+    - date: '2026-12-10'
+      scheme_id: gobardhan
+      title: JK India eAgriTech CBG JV memorandum targets 100 tonnes/day in phases; not commissioned and no date
+        disclosed.
+      url: https://www.praj.net/wp-content/uploads/2026/12/Praj-JK-MOU-signing.pdf
+  TRUALT.NS:
+    guidance:
+    - date: '2026-10-26'
+      scheme_id: gobardhan
+      verification: issuer_disclosure
+      metric: segment_revenue
+      track_key: cbg-ramp
+      title: CFO expected about ₹20 crore of H2 FY27 CBG segment revenue from the new 2–3 plants, not total company
+        sales.
+      url: https://www.trualtbioenergy.com/public/assets/fronted/governance-investor/TruAlt%20Bioenergy%20Limited-Q2-EARNING%20CONFERENCE%20CALL-TRANSCRIPT.pdf#page=8
+      valid_through: '2027-03-31'
+    - date: '2026-10-26'
+      scheme_id: gobardhan
+      verification: issuer_disclosure
+      metric: milestone
+      track_key: cbg-ramp-date
+      title: Management expected new CBG plants to begin contributing revenue in January 2027.
+      url: https://www.trualtbioenergy.com/public/assets/fronted/governance-investor/TruAlt%20Bioenergy%20Limited-Q2-EARNING%20CONFERENCE%20CALL-TRANSCRIPT.pdf#page=8
+      valid_through: '2027-01-31'
+      window: January 2027 expectation
+    - date: '2026-10-26'
+      scheme_id: gobardhan
+      verification: issuer_disclosure
+      metric: policy_milestone
+      track_key: capital-subsidy
+      title: Management expected approximately ₹25–30 crore of GOBARdhan capital subsidy in December 2026 or
+        January 2027; receipt not verified.
+      url: https://www.trualtbioenergy.com/public/assets/fronted/governance-investor/TruAlt%20Bioenergy%20Limited-Q2-EARNING%20CONFERENCE%20CALL-TRANSCRIPT.pdf#page=8
+      valid_through: '2027-01-31'
+      window: December 2026–January 2027
+  IONEXCHANG.NS:
+    guidance:
+    - date: '2026-11-12'
+      scheme_id: gobardhan
+      verification: issuer_disclosure
+      metric: segment_margin
+      track_key: treatment-margin
+      title: Management expected a high-single-digit Treatment Solutions segment margin for the remainder of
+        FY27.
+      url: https://ionexchangeglobal.com/app/uploads/2026/11/Earnings-Call-Transcripts-September-2026.pdf#page=10
+      valid_through: '2027-03-31'
+  WABAG.NS:
+    guidance:
+    - date: '2026-11-16'
+      scheme_id: gobardhan
+      verification: issuer_disclosure
+      metric: ebitda_margin
+      track_key: company-margin
+      title: Management indicated a multi-year annual EBITDA margin band of 13–15%, with no defined end year.
+      url: https://www.wabag.com/wp-content/uploads/2026/11/SI_Q2H1Transcript_sd.pdf#page=12
+    events:
+    - date: '2026-12-09'
+      scheme_id: gobardhan
+      title: The municipal-water platform aims for combined capacity of 800 million litres/day over five years;
+        portfolio ambition, not WABAG revenue or awarded orders.
+      url: https://www.wabag.com/news-event/wabag-100m-municipal-water-platform-india/
+  KIRLPNU.NS:
+    guidance:
+    - date: '2026-11-03'
+      scheme_id: gobardhan
+      verification: issuer_disclosure
+      metric: pat_growth
+      track_key: company-bottom-line
+      title: Management expected strong double-digit FY27 top-line growth and over 20% bottom-line growth. No
+        precise revenue growth rate was provided.
+      url: https://nsearchives.nseindia.com/corporate/revatideshpande_03112026112956_SETranscript.pdf#page=10
+      valid_through: '2027-03-31'
+    - date: '2026-11-03'
+      scheme_id: gobardhan
+      verification: issuer_disclosure
+      metric: milestone
+      track_key: engineering-order
+      title: Management expected most of a delayed Precision Engineering order to execute across Q3–Q4 FY27;
+        this is not a CBG order claim.
+      url: https://nsearchives.nseindia.com/corporate/revatideshpande_03112026112956_SETranscript.pdf#page=6
+      valid_through: '2027-03-31'
+      window: Q3–Q4 FY27
+  GAIL.NS:
+    guidance:
+    - date: '2026-10-30'
+      scheme_id: gobardhan
+      verification: issuer_disclosure
+      metric: capex
+      track_key: company-capex
+      title: FY27 group capex plan around ₹12,900 crore; not a CBG-specific allocation.
+      url: https://www.gailonline.com/PressRelease_30102026.html
+      valid_through: '2027-03-31'
+    events:
+    - date: '2026-11-11'
+      scheme_id: gobardhan
+      title: Proposed Bengaluru project has 300 tonnes/day design feedstock intake and 12.6 tonnes/day expected
+        CBG output; no commissioning date disclosed.
+      url: https://www.gailonline.com/PressRelease_111126.html
+  IOC.NS:
+    guidance:
+    - date: '2026-10-31'
+      scheme_id: gobardhan
+      verification: issuer_disclosure
+      metric: capex
+      track_key: company-capex
+      title: FY27 budgeted group capex ₹32,700 crore; this is not a GOBARdhan-specific investment figure.
+      url: https://www.iocl.com/admin/uploads/IOCL_Transcript_Q2_26-27.pdf#page=5
+      valid_through: '2027-03-31'
+    - date: '2026-10-31'
+      scheme_id: gobardhan
+      verification: issuer_disclosure
+      metric: milestone
+      track_key: refinery-expansions
+      title: Investor deck projected December completion for Panipat, Gujarat and Barauni refinery expansions.
+        Completion not verified; unrelated to the CBG scheme.
+      url: https://www.iocl.com/admin/uploads/IOCL_Investor_Presentation_FY26-27Q2.pdf#page=6
+      valid_through: '2026-12-31'
+      window: December 2026 target
+  ONGC.NS:
+    guidance:
+    - date: '2026-11-06'
+      scheme_id: samudra_manthan
+      verification: issuer_disclosure
+      metric: milestone
+      track_key: deepwater-rig
+      title: Management expected a second deepwater rig to mobilize by FY27 year-end.
+      url: https://ongcindia.com/documents/1746026/2665522/Transcription_Q2FY27_Call.pdf/42531415-6258-4380-a0a4-62e0223cb18f#page=7
+      valid_through: '2027-03-31'
+      window: By end-FY27
+    - date: '2026-11-06'
+      scheme_id: samudra_manthan
+      verification: issuer_disclosure
+      metric: project_volume
+      track_key: wells-fy27
+      title: Management planned four Samudra Manthan exploratory wells for FY27; not a discovery or production
+        target.
+      url: https://ongcindia.com/documents/1746026/2665522/Transcription_Q2FY27_Call.pdf/42531415-6258-4380-a0a4-62e0223cb18f#page=7
+      valid_through: '2027-03-31'
+    - date: '2026-11-06'
+      scheme_id: samudra_manthan
+      verification: issuer_disclosure
+      metric: project_volume
+      track_key: wells-fy28
+      title: Management discussed up to 13 exploratory wells for FY28, conditional on rig availability.
+      url: https://ongcindia.com/documents/1746026/2665522/Transcription_Q2FY27_Call.pdf/42531415-6258-4380-a0a4-62e0223cb18f#page=7
+      valid_through: '2028-03-31'
+  OIL.NS:
+    guidance:
+    - date: '2026-11-13'
+      scheme_id: samudra_manthan
+      verification: issuer_disclosure
+      metric: production
+      track_key: oil-output
+      title: Management expected around 4 million metric tonnes of crude output by FY27 year-end.
+      url: https://www.oil-india.com/files/investor_services_documents/Transcript_1.pdf#page=5
+      valid_through: '2027-03-31'
+    - date: '2026-11-13'
+      scheme_id: samudra_manthan
+      verification: issuer_disclosure
+      metric: milestone
+      track_key: nrl-expansion
+      title: NRL subsidiary refinery expansion targeted for March 2027; refinery milestone, not offshore discovery.
+      url: https://www.oil-india.com/files/investor_services_documents/Transcript_1.pdf#page=5
+      valid_through: '2027-03-31'
+      window: March 2027 target
+    - date: '2026-11-13'
+      scheme_id: samudra_manthan
+      verification: issuer_disclosure
+      metric: milestone
+      track_key: andaman-well-four
+      title: Management expected the fourth Andaman exploratory well to finish by FY27 year-end, subject to rig
+        availability. December start not verified.
+      url: https://www.oil-india.com/files/investor_services_documents/Transcript_1.pdf#page=16
+      valid_through: '2027-03-31'
+      window: By March 2027
+    events:
+    - date: '2026-12-05'
+      event_date: '2026-12-22'
+      scheme_id: samudra_manthan
+      verification: official_schedule
+      title: Scheduled close of Oil India offshore seismic tender CDG3407P27; not a contract award.
+      url: https://www.oil-india.com/tender-details/64?in_detail=NzBLL3VRPT0%3D
+  RELIANCE.NS:
+    events:
+    - date: '2026-11-01'
+      scheme_id: samudra_manthan
+      title: Issuer described KG-D6 workovers and additional development wells to sustain output; no quantified
+        forward production uplift or new commissioning date specified.
+      url: https://www.ril.com/sites/default/files/2026-11/SE_01112026.pdf
+  VEDL.NS:
+    theme_updates:
+    - date: '2026-06-15'
+      comparability_break: '2026-05-01'
+      historical_only: true
+      scheme_id: samudra_manthan
+      title: Cairn was demerged into Vedanta Oil & Gas, listed separately as VOGL. Do not attribute VOGL production,
+        capex or offshore milestones to VEDL.
+      url: https://nsearchives.nseindia.com/content/circulars/CML74704.pdf

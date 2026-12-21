@@ -86,6 +86,9 @@ class SchemeIntelligence(BaseModel):
     key_developments: List[str] = Field(default_factory=list)
     important_sources: List[str] = Field(default_factory=list)
     last_update: str = ""
+    intake_status: str = "UNKNOWN"
+    news_as_of: Optional[str] = None
+    policy_news: List[Dict[str, Any]] = Field(default_factory=list)
     source_health: Dict[str, str] = Field(default_factory=dict)
     source_health_records: List[Dict[str, Any]] = Field(default_factory=list)
     policy_developments: List[str] = Field(default_factory=list)
@@ -143,6 +146,7 @@ class IntelligenceSnapshot(BaseModel):
     schemes: Dict[str, SchemeIntelligence] = Field(default_factory=dict)
     companies: Dict[str, CompanyIntelligence] = Field(default_factory=dict)
     research_companies: Dict[str, Dict[str, Any]] = Field(default_factory=dict)
+    intake: Dict[str, Any] = Field(default_factory=dict)
     market_flows: List[Dict[str, Any]] = Field(default_factory=list)
     qualified_setups: List[str] = Field(default_factory=list)
     waiting_setups: List[str] = Field(default_factory=list)
