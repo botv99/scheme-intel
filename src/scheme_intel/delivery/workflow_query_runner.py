@@ -122,6 +122,14 @@ def process_workflow_query(
 
         # 3b. Server-Side Entitlement & Scheme Isolation Filter
         authorized_schemes = payload.get("authorized_schemes")
+        if snapshot.schema_version == "2.0" and (
+            not raw_chat or raw_chat.lower() == "default"
+            or not isinstance(authorized_schemes, list) or not authorized_schemes
+            or any(not isinstance(s, str) for s in authorized_schemes)
+        ):
+            store.mark_failed(request_id=request_id, error_msg="Missing originating chat or authorized scheme",
+                              workflow_run_id=workflow_run_id)
+            return False
         if authorized_schemes and isinstance(authorized_schemes, list):
             norm_authorized = {s.strip().lower() for s in authorized_schemes}
             if scheme_id and scheme_id.strip().lower() not in norm_authorized:

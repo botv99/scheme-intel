@@ -136,3 +136,13 @@ test("CDMO menu/all access grant CDMO and failed scheme saves do not issue usabl
   assert.doesNotMatch(failure.replyText, /NEW AUTHORIZATION KEY GENERATED/);
   assert.equal(store.tables.access_keys.length, before);
 });
+
+test("research commands resolve dynamically without trade calls", async () => {
+  const { resolveIntent, IntentType } = await import("../src/resolver.js");
+  const { renderResearchSection } = await import("../src/research.js");
+  assert.equal(resolveIntent("/rank example_theme").intentType, IntentType.RANK_LOOKUP);
+  assert.equal(resolveIntent("/news", "example_theme").schemeId, "example_theme");
+  assert.equal(resolveIntent("/switch example_theme").targetScheme, "example_theme");
+  const empty = renderResearchSection({ research_companies: {} }, "example_theme", "timeline", false);
+  assert.match(empty, /No dated source-linked entries/);
+});

@@ -540,15 +540,8 @@ export function resolveIntent(message, activeScheme = "gobardhan") {
           schemeId: effectiveScheme,
         };
       case "/switch": {
-        const target = remainder ? remainder.toLowerCase().replace(/[^a-z0-9_]/g, "") : "";
-        if (
-          target === "gobardhan" ||
-          target === "samudra_manthan" ||
-          target === "samudra" ||
-          target === "pharma_cdmo" ||
-          target === "pharma" ||
-          target === "cdmo"
-        ) {
+        const target = remainder.trim().toLowerCase();
+        if (/^[a-z0-9][a-z0-9_-]{0,44}$/.test(target)) {
           const canonical =
             target === "samudra"
               ? "samudra_manthan"

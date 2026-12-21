@@ -39,8 +39,11 @@ def scoped_companies(companies: dict, allowed, scheme_id: str | None = None) -> 
         if schemes:
             # Strip data that may come from a different licensed theme when consolidating a company.
             result[symbol] = {**company, "schemes": schemes}
-            for name in ("policy", "guidance", "events", "risks", "news"):
-                result[symbol][name] = [r for r in company.get(name, []) if not r.get("scheme_id") or r["scheme_id"] in allow]
+            for name in ("policy", "guidance", "events", "risks", "news", "sources", "shareholding", "delivery", "bulk_deals"):
+                result[symbol][name] = [r for r in company.get(name, []) if not r.get("scheme_id") or str(r["scheme_id"]).lower() in allow]
+    for company in result.values():
+        fundamentals = company.get("fundamentals") or {}
+        company["fundamentals"] = {**fundamentals, "peers": [r for r in fundamentals.get("peers", []) if r.get("symbol") in result]}
     return result
 
 

@@ -103,7 +103,14 @@ export default {
       );
     }
 
+    if (url.pathname === "/register-commands" || url.pathname === "/verify-commands") {
+      if (!env.TELEGRAM_WEBHOOK_SECRET?.trim() || !validateWebhookSecret(request, env.TELEGRAM_WEBHOOK_SECRET)) {
+        return new Response("Not found", { status: 404 });
+      }
+    }
+
     if (url.pathname === "/register-commands") {
+      if (method !== "POST") return new Response("Method not allowed", { status: 405 });
       const botToken = env.TELEGRAM_BOT_TOKEN;
       if (!botToken) {
         return new Response(JSON.stringify({ error: "Missing TELEGRAM_BOT_TOKEN" }), {
@@ -295,8 +302,9 @@ export default {
     // A3. /schemes or Available Schemes Catalog
     if (resolved.intentType === IntentType.SCHEMES || resolved.intentType === IntentType.AVAILABLE_SCHEMES) {
       const allSchemes = await getAllSchemes(env);
-      const replyText = renderAvailableSchemesMenu(allSchemes, auth.allowedSchemes);
-      const replyMarkup = getAvailableSchemesKeyboard(allSchemes, auth.allowedSchemes, auth.isAdmin);
+      const allowed = auth.isAdmin ? allSchemes.filter((s) => s.status === "ACTIVE").map((s) => s.scheme_id) : auth.allowedSchemes;
+      const replyText = renderAvailableSchemesMenu(allSchemes, allowed);
+      const replyMarkup = getAvailableSchemesKeyboard(allSchemes, allowed, auth.isAdmin);
       if (botToken) {
         ctx.waitUntil(sendMessage(botToken, chatId, replyText, { requestId, replyMarkup }));
       }
@@ -506,7 +514,10 @@ export default {
     // C2. Scheme Switching (e.g. scheme_select:samudra_manthan)
     if (resolved.intentType === IntentType.SWITCH_SCHEME) {
       const targetScheme = (resolved.targetScheme || resolved.schemeId || "gobardhan").toLowerCase();
-      const isAllowed = checkSchemeAccess(auth, targetScheme);
+      const builtIns = ["gobardhan", "samudra_manthan", "pharma_cdmo"];
+      const registered = builtIns.includes(targetScheme) || (await getAllSchemes(env))
+        .some((s) => s.scheme_id === targetScheme && s.status === "ACTIVE");
+      const isAllowed = registered && checkSchemeAccess(auth, targetScheme);
 
       if (!isAllowed) {
         safeLog("warn", "scheme_switch_unauthorized", { userId, targetScheme });

@@ -148,6 +148,12 @@ export function filterSnapshotForUser(snapshot, allowedSchemeIds, isAdmin = fals
       delivery: visible(comp.delivery), bulk_deals: visible(comp.bulk_deals) }]];
   }));
 
+  for (const comp of Object.values(researchCompanies)) {
+    const f = comp.fundamentals || {};
+    const peers = Array.isArray(f.peers) ? f.peers : [];
+    comp.fundamentals = { ...f, peers: peers.filter((row) => Object.hasOwn(researchCompanies, row.symbol)) };
+  }
+
   // Filter qualified setups (symbols must be in filteredCompanies)
   const filteredQualified = (snapshot.qualified_setups || []).filter((item) => {
     const sym = typeof item === "string" ? item : (item?.symbol || item?.short_symbol);

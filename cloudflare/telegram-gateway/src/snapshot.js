@@ -618,12 +618,14 @@ export function renderSchemeHeaderMenu(schemeId, switched = false) {
       "*Focus:* Offshore / Deepwater / Ultra-Deepwater E&P",
       "_Government umbrella initiative covering deepwater and ultra-deepwater oil and gas exploration, OALP block development, seismic surveys, and offshore drilling._"
     );
-  } else {
+  } else if (sid === "gobardhan") {
     lines.push(
       "🌱 *GOBARDHAN (GALVANIZING ORGANIC BIO-AGRO RESOURCES DHAN)*",
       "*Focus:* Bio-energy / CBG / SATAT",
       "_Government umbrella initiative covering CBG, Bio-CNG, SATAT, and organic bio-fertilizer commercialization._"
     );
+  } else {
+    lines.push(`📌 *${sid.replace(/_/g, " ").toUpperCase()}*`, "Watchlist, valuations, news, timeline and on-demand research.");
   }
   lines.push("", "Select an intelligence action below:");
   return lines.join("\n");
