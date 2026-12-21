@@ -240,6 +240,12 @@ def collect_news(config: dict) -> tuple[list[dict], list[dict]]:
                 "fetched_count": len(articles), "event_count": hits,
             })
 
-    result = sorted(matched.values(), key=lambda item: item["published_at"] or "", reverse=True)
+    from .sector_news import collect_sector_news
+
+    sector_news, sector_health = collect_sector_news(set(config.get("_sector_news_schemes") or ()))
+    if health is not None:
+        health.extend(sector_health)
+    errors.extend(row for row in sector_health if "error" in row)
+    result = sorted([*matched.values(), *sector_news], key=lambda item: item["published_at"] or "", reverse=True)
     logger.info("Media news: %d unique matching articles", len(result))
     return result, errors

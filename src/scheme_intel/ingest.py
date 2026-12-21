@@ -139,6 +139,7 @@ def _research_config(base: dict, schemes: list, errors: list) -> dict:
             "name": src.name, "rss": src.url, "scheme_ids": [scheme.id]
         } for src in scheme.sources if src.enabled and src.type.casefold() == "rss" and src.tier >= 2)
 
+    config["_sector_news_schemes"] = [scheme.id for scheme in schemes]
     config["stocks"] = list(by_symbol.values())
     if exchange_keywords:
         exchange_settings["announcement_keywords"] = list(dict.fromkeys(exchange_keywords))

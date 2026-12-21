@@ -27,7 +27,7 @@ _EVENT_CONTEXT = re.compile(r"\b(?:earnings?|results?|shares?|shareholding|filin
 _TAG = re.compile(r"<[^>]{1,100}>")
 _OFFICIAL_HOSTS = {
     "filing": ("nseindia.com", "nseindia.in", "bseindia.com", "sebi.gov.in"),
-    "regulator": ("fda.gov", "federalregister.gov", "cdsco.gov.in", "dgtr.gov.in", "dghindia.gov.in"),
+    "regulator": ("fda.gov", "federalregister.gov", "ema.europa.eu", "cdsco.gov.in", "dgtr.gov.in", "dghindia.gov.in"),
     "government": ("pib.gov.in", "pmindia.gov.in", "eprocure.gov.in", "mnre.gov.in", "jalshakti-ddws.gov.in",
                    "gobardhan.co.in", "sbm.gov.in", "pharmaceuticals.gov.in", "commerce.gov.in", "mopng.gov.in"),
     "issuer": ("ongcindia.com", "oil-india.com", "ril.com", "vedantalimited.com"),
@@ -40,6 +40,21 @@ _THEME_TERMS = {
     "pharma_cdmo": ("pharma cdmo", "pharmaceutical contract manufacturing", "biosecure", "bulk drug pli",
                     "bulk drug parks", "pharma section 232", "pharmaceutical tariffs", "drug intermediates",
                     "key starting materials", "pharma trade deal", "generic drug tariffs"),
+}
+# Dedicated headline vocabulary for sector reports, not a claim of policy impact.
+_SECTOR_NEWS_TERMS = {
+    "gobardhan": ("biogas", "biomethane", "bio cng", "renewable natural gas", "anaerobic digestion",
+                  "bio lng", "biolng", "cbg blending", "cbg plants", "cbg plant", "cbg capacity",
+                  "cbg projects", "cbg project", "cbg policy", "cbg production", "satat"),
+    "samudra_manthan": ("deepwater", "deep water", "ultradeepwater", "ultra deepwater", "offshore oil",
+                        "offshore gas", "offshore drilling", "offshore exploration", "offshore oilfield",
+                        "offshore gas field", "offshore oil field", "offshore licensing"),
+    "pharma_cdmo": ("cdmo", "crdmo", "contract development and manufacturing", "contract drug manufacturing",
+                    "drug manufacturing", "pharmaceutical manufacturing", "drug supply chain",
+                    "drug manufacturing facility", "active pharmaceutical ingredients", "api manufacturing", "api plant",
+                    "bulk drugs", "peptide manufacturing", "drug substance manufacturing",
+                    "sterile manufacturing", "manufacturing site inspection", "drug manufacturing inspection",
+                    "good manufacturing practice", "manufacturing licences", "manufacturing licenses"),
 }
 _TRUST = {"filing": 0, "issuer": 1, "regulator": 2, "government": 3, "editorial": 4, "aggregator": 5}
 _POLICY_CONFLICT = frozenset({"markets", "news", "company", "stock", "growth", "india", "policy", "scheme", "price"})
@@ -61,6 +76,12 @@ def normal(text: str) -> str:
 
 def contains(haystack: str, term: str) -> bool:
     return bool(term and f" {term} " in f" {haystack} ")
+
+
+def sector_news_cue(scheme_id: str, title: str) -> str | None:
+    headline = normal(title)
+    terms = (*_THEME_TERMS.get(scheme_id, ()), *_SECTOR_NEWS_TERMS.get(scheme_id, ()))
+    return next((term for term in terms if contains(headline, normal(term))), None)
 
 
 def canonical_url(value) -> str:
@@ -183,6 +204,14 @@ def attribute(items, schemes, today: date) -> tuple[dict[str, list[dict]], dict[
             if (scope and scope != scheme.id) or (advertised and scheme.id not in advertised):
                 continue
             cue = next((term for term in _policy_terms(scheme) if contains(headline, term)), None)
+            if scope == scheme.id and item.get("source_type") == "SECTOR_RSS" and item.get("event_type") == "SECTOR_NEWS":
+                cue = sector_news_cue(scheme.id, title)
+                if cue and kind in {"government", "regulator", "editorial"}:
+                    policies[scheme.id].append({**row, "scheme_id": scheme.id, "match_reason": f"sector headline: {cue}",
+                                                "relevance": "theme_context_only"})
+                # Keep whole-sector intake independent from the issuer evidence:
+                # watchlist filings and the existing company collector handle those.
+                continue
             for stock in scheme.watchlist:
                 reason = _issuer_match(item, stock, kind=kind, headline=headline, sector_context=bool(cue))
                 if reason and (today - stamp[0]).days <= COMPANY_NEWS_DAYS:

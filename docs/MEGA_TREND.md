@@ -53,3 +53,25 @@ The audit can be verified without hitting Telegram or external sites:
 python -m pytest -q tests/test_research_intake.py tests/test_sector_research_architecture.py
 (cd cloudflare/telegram-gateway && node --test)
 ```
+
+### Daily sector headlines
+
+The existing `python -m scheme_intel.ingest --research-universe` now checks the public RSS catalogue in
+`src/scheme_intel/ingestion/sector_news.py` for each enabled sector, independently of ticker mentions.
+It uses feed metadata (headline, dated publisher link and source), not paywalled article bodies.
+The existing watchlist and official filings collectors still run separately.
+
+| Sector | Public feeds |
+| --- | --- |
+| Pharma CDMO | [ETPharma industry and regulatory](https://pharma.economictimes.indiatimes.com/rss), [Express Pharma](https://www.expresspharma.in/feed/), [US FDA drug updates](https://www.fda.gov/drugs/news-events-human-drugs/whats-new-related-drugs), [EMA news](https://www.ema.europa.eu/en/news-events/rss-feeds) |
+| GOBARdhan | [BioEnergy Times Biogas & CBG](https://bioenergytimes.com/category/all-news/biogas-cbg/), [CGD India](https://cgdindia.net/feed/), [ET EnergyWorld Renewable](https://energy.economictimes.indiatimes.com/rss) |
+| Samudra Manthan | [ET Oil & Gas](https://economictimes.indiatimes.com/industry/energy/oil-gas/rssfeeds/13358368.cms), [Offshore Technology](https://www.offshore-technology.com/feed/) |
+
+Each feed records coverage independently. `FILTERED_EMPTY` means the feed returned articles but
+no dated headline from its own publisher matched that sector. `HTTP_403`, `HTTP_429`, other HTTP
+errors and parse/time-out failures are not successes; the other feeds continue without bypassing
+restrictions. A dated sector headline is stored in theme context (existing snapshot key
+`policy_news`), not attached to an issuer or treated as evidence of an Indian policy or company award.
+International reporting may provide context but not evidence of local impact. The 30-day India-calendar
+window uses the original feed publication date, not the run date. Public feeds do not guarantee access
+from every network or exhaustive coverage; for commercial redistribution, check publisher terms separately.

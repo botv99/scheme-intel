@@ -199,7 +199,8 @@ def _theme_facts(scheme: dict | None, today, excluded=None) -> list[dict]:
         return []
     sid = scheme.get("scheme_id")
     linked = carry_evidence(scheme.get("policy_news", []), as_of=today, max_age=30, allowed_schemes={sid}, limit=10)
-    return [{"kind": "Theme policy context only; not a company award", "date": row["date"],
+    return [{"kind": ("Sector reporting only; not a company award" if row.get("event_type") == "SECTOR_NEWS"
+                      else "Theme policy context only; not a company award"), "date": row["date"],
              "url": row["url"], "source": row.get("source"), "source_kind": row.get("source_kind"),
              "text": row["title"], "summary": str(row.get("summary") or "")[:180]}
             for row in linked if row["url"] not in (excluded or set())]
@@ -292,7 +293,7 @@ def answer_question(query, companies, *, provider, explicit=None, market_flows=N
             return "That ticker is not available on your authorized watchlist."
         contextual = _theme_facts(scheme, today)
         if contextual:
-            lines = [f"*{_clean(scheme.get('name') or scheme['scheme_id'])} · Policy research*",
+            lines = [f"*{_clean(scheme.get('name') or scheme['scheme_id'])} · Sector & policy research*",
                      "Theme developments are not proof of a company-specific benefit."]
             synthesis = _synthesize(provider, query, contextual)
             if synthesis:
@@ -301,7 +302,7 @@ def answer_question(query, companies, *, provider, explicit=None, market_flows=N
                 lines.extend(f"• {r['date']} · {_clean(r['text'])}\n{r['url']}" for r in contextual[:4])
             return "\n".join(lines)[:3500]
         freshness = str((scheme or {}).get("intake_status") or "UNKNOWN")
-        return ("No source-linked policy evidence is available for the selected theme. "
+        return ("No source-linked sector or policy evidence is available for the selected theme. "
                 + ("The intake coverage is incomplete or stale. " if freshness != "READY" else "")
                 + "Name an authorized ticker for a company question, for example /research TICKER what changed?")
     responses = []
