@@ -5,10 +5,10 @@ const finite = (value) => typeof value === "number" && Number.isFinite(value);
 const amount = (value, suffix = "") => finite(value) ? value.toLocaleString("en-IN", { maximumFractionDigits: 2 }) + suffix : "Not available";
 const rupees = (value) => finite(value) ? `₹${amount(value)}` : "Not available";
 const allowLink = (value) => {
-  if (typeof value !== "string" || value.length > 300 || /[\s()]/.test(value)) return null;
+  if (typeof value !== "string" || value.length > 900 || /\s/.test(value)) return null;
   try {
     const parsed = new URL(value);
-    return parsed.protocol === "https:" && !parsed.username && !parsed.password ? value : null;
+    return parsed.protocol === "https:" && !parsed.username && !parsed.password ? parsed.href.replace(/\(/g, "%28").replace(/\)/g, "%29") : null;
   } catch { return null; }
 };
 const cite = (value, text) => {
@@ -29,13 +29,14 @@ export function findResearchCompany(companies, ...candidates) {
       array(company.aliases).some((alias) => ticker(alias) === candidate)));
 }
 
-export function renderResearchCard(company, { valuationOnly = false, stale = false } = {}) {
+export function renderResearchCard(company, { valuationOnly = false, stale = false, now = new Date(), newsSnapshotAt } = {}) {
   const market = company.market || {};
   const fin = company.fundamentals || {};
   const m = [
     `*${label(ticker(company.symbol))} · ${valuationOnly ? "Valuation" : "Company Research"}*`,
     label(company.name || company.symbol),
-    company.sector ? `Sector: ${label(company.sector)}` : "",
+    `Sector: ${label(company.sector || "Not available")}`,
+    (company.pharma_profile?.segment || company.segment) ? `Segment: ${label(company.pharma_profile?.segment || company.segment)}` : "",
     stale ? "⚠️ Snapshot is stale. Check the dates below." : "",
     market.status === "STALE" ? "⚠️ Last market observation is stale." : "",
     "",
@@ -88,12 +89,18 @@ export function renderResearchCard(company, { valuationOnly = false, stale = fal
   }
   const delivery = array(company.delivery)[0];
   if (delivery) m.push(`NSE delivery (${label(delivery.date)}): ${amount(delivery.delivery_pct, "%")} (not FII/DII activity)`);
-  const scenarios = Object.entries(company.scenarios || {}).filter(([key, item]) => ["bear", "base", "bull"].includes(key) && finite(item?.pct_from_observed_price));
-  if (scenarios.length) {
-    m.push("", "*Conditional scenarios (not predictions)*");
-    for (const [key, row] of scenarios) m.push(`• ${key}: ${signed(row.pct_from_observed_price, "%")} (${amount(row.horizon_months)}m, EPS ${signed(row.eps_growth_pct, "%")}, P/E ${amount(row.assumed_pe, "×")})`);
-  }
   if (!valuationOnly) {
+    const { today, recent } = newsWindow(company, now);
+    m.push("", "*Today's News (India time)*");
+    const newsAsOf = new Date(company.news_snapshot_at ?? newsSnapshotAt ?? NaN);
+    if (Number.isFinite(newsAsOf.getTime())) m.push(`News snapshot: ${indiaDate(newsAsOf)} (India date)`);
+    if (today.length) m.push(...today.slice(0, 2).map(newsLine));
+    else m.push("No verified source-linked items dated today in this snapshot.");
+    m.push("", "*Important company notes · previous 7 days*");
+    const important = recent.filter(isImportantNews);
+    if (important.length) m.push(...important.slice(0, 2).map(newsLine));
+    else m.push("No important company notes recorded in this window.");
+    m.push(`Read the full window: /news ${label(ticker(company.symbol))}`);
     const pharma = company.pharma_profile;
     if (pharma) {
       m.push("", `*Pharma business model: ${label(pharma.segment)}*`);
@@ -104,9 +111,6 @@ export function renderResearchCard(company, { valuationOnly = false, stale = fal
       if (pharma.watch_condition) m.push(`What to verify next: ${label(pharma.watch_condition, 170)}`);
       m.push(cite(pharma.source, `Prior research notes · ${pharma.updated_on || "undated"}`));
     }
-    const thesis = company.thesis || {};
-    m.push("", "*Why it’s on the watchlist*",
-      `Thesis: ${label(thesis.state || "Not assessed")}${thesis.summary ? " · " + label(thesis.summary, 210) : ""}`);
     const notes = (field, name) => {
       const values = Array.isArray(field) ? field : field ? [field] : [];
       const items = values.slice(0, 2).map((item) => typeof item === "string" ? item : item?.summary || item?.text || item?.title).filter(Boolean);
@@ -125,11 +129,7 @@ export function renderResearchCard(company, { valuationOnly = false, stale = fal
       if (!scheme) continue;
       m.push(`• ${cite(scheme.evidence_url, scheme.name || scheme.id || "Scheme")}${scheme.rationale ? " · " + label(scheme.rationale, 120) : ""}`);
     }
-    const news = array(company.news).filter((row) => row?.title).slice(0, 2);
-    if (news.length) {
-      m.push("", "*Recent reported developments*");
-      for (const row of news) m.push(`• ${row.date ? label(row.date) + " · " : ""}${cite(row.url, row.title)}`);
-    }
+
   }
   const sources = array(company.sources).map((item) => typeof item === "string" ?
     { url: item, title: "Source" } : item).filter((row) => allowLink(row?.url)).slice(0, 2);
@@ -145,6 +145,87 @@ export function renderResearchCard(company, { valuationOnly = false, stale = fal
     }
   }
   return [...bounded, "", footer].join("\n");
+}
+
+const INDIA_DAY = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
+});
+const DAY_MS = 86_400_000;
+const NEWS_PAGE_SIZE = 3;
+
+export function indiaDate(now = new Date()) {
+  const parts = Object.fromEntries(INDIA_DAY.formatToParts(now).map(({type, value}) => [type, value]));
+  return `${parts.year}-${parts.month}-${parts.day}`;
+}
+
+export function newsWindow(company, now = new Date()) {
+  const day = indiaDate(now);
+  const midnight = Date.parse(`${day}T00:00:00Z`);
+  const seen = new Set();
+  const items = array(company.news).filter((row) => {
+    if (!row || !(row.title || row.summary || row.text || row.note) || !allowLink(row.url) ||
+        typeof row.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(row.date)) return false;
+    const stamp = Date.parse(`${row.date}T00:00:00Z`);
+    if (!Number.isFinite(stamp) || new Date(stamp).toISOString().slice(0, 10) !== row.date) return false;
+    const age = (midnight - stamp) / DAY_MS;
+    const identity = `${row.date}::${row.url}::${row.title || row.summary || row.text || row.note}`;
+    if (age < 0 || age > 7 || seen.has(identity)) return false;
+    seen.add(identity);
+    return true;
+  }).sort((a, b) => b.date.localeCompare(a.date) || Number(isImportantNews(b)) - Number(isImportantNews(a)));
+  return { today: items.filter((row) => row.date === day), recent: items.filter((row) => row.date !== day) };
+}
+
+function isImportantNews(row) {
+  const kind = String(row.kind || row.type || row.category || "").toLowerCase();
+  return row.important === true || row.material === true || row.official === true || ["material", "high", "critical"].includes(String(row.importance || row.priority || "").toLowerCase()) ||
+    /(?:result|filing|guidance|announc|ownership|company[_ -]?note|material|policy|regulatory)/.test(kind);
+}
+
+function newsLine(row) {
+  const kind = row.label || (row.official ? "Official filing" : null) || row.kind || row.type || row.category || row.source;
+  const title = row.title || row.summary || row.text || row.note;
+  const context = typeof kind === "string" && kind ? ` · ${label(kind.replace(/_/g, " "), 35)}` : "";
+  return `• ${label(row.date)}${context} · ${cite(row.url, title)}`;
+}
+
+export function renderCompanyNews(company, page = 1, now = new Date()) {
+  const { today, recent } = newsWindow(company, now);
+  const rows = [...today, ...recent];
+  const pages = Math.max(1, Math.ceil(rows.length / NEWS_PAGE_SIZE));
+  const current = Math.min(pages, Math.max(1, Number.parseInt(page, 10) || 1));
+  const start = (current - 1) * NEWS_PAGE_SIZE;
+  const visible = rows.slice(start, start + NEWS_PAGE_SIZE);
+  const lines = [`*${label(ticker(company.symbol))} · Company news and notes*`,
+    `Page ${current} of ${pages} · India time`];
+  if (!rows.length) lines.push("No source-linked items for today or the previous seven days.");
+  let heading;
+  for (const row of visible) {
+    const next = today.includes(row) ? "Today's News" : "Previous 7 days";
+    if (next !== heading) {
+      lines.push("", `*${next}*`);
+      heading = next;
+    }
+    lines.push(newsLine(row));
+  }
+  return { text: lines.join("\n"), current, pages };
+}
+
+export function getStockResearchKeyboard(symbol, back, page = null) {
+  const code = ticker(symbol);
+  if (!/^[A-Z0-9][A-Z0-9&.-]{0,22}$/.test(code)) return back;
+  const rows = [];
+  if (page) {
+    const controls = [];
+    if (page.current > 1) controls.push({ text: "‹ Previous", callback_data: `/news ${code} ${page.current - 1}` });
+    if (page.current < page.pages) controls.push({ text: "Next ›", callback_data: `/news ${code} ${page.current + 1}` });
+    if (controls.length) rows.push(controls);
+    rows.push([{ text: "Company facts", callback_data: `/stock ${code}` }]);
+  } else {
+    rows.push([{ text: "7-day news and notes", callback_data: `/news ${code}` }]);
+  }
+  rows.push([{ text: "Research this stock", callback_data: `/research_stock ${code}` }]);
+  return { inline_keyboard: [...rows, ...array(back?.inline_keyboard)] };
 }
 
 export function renderResearchWatchlist(snapshot, schemeId, stale) {

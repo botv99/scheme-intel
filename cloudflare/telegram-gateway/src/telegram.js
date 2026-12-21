@@ -13,7 +13,7 @@ export const BOT_COMMANDS = [
   { command: "stock", description: "Stock intelligence card (/stock <SYM>)" },
   { command: "val", description: "Valuation and fundamentals (/val SYMBOL)" },
   { command: "rank", description: "Compare company quality in an authorized theme" },
-  { command: "news", description: "Source-linked news for your theme" },
+  { command: "news", description: "News for your theme or company (/news SYMBOL)" },
   { command: "timeline", description: "Sourced events and policy milestones" },
   { command: "watchlist", description: "Monitored scheme watchlist" },
   { command: "research", description: "Deep policy research (/research <Q>)" },

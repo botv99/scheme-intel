@@ -8,7 +8,7 @@ from scheme_intel.delivery.query_engine import ComplexQueryEngine
 from scheme_intel.intelligence_memory.models import IntelligenceSnapshot
 from scheme_intel.mega_trend.analyst import answer_question, scoped_companies
 from scheme_intel.mega_trend.flows import parse_delivery, parse_shareholding
-from scheme_intel.mega_trend.fundamentals import normalize_financials, scenario_bands
+from scheme_intel.mega_trend.fundamentals import normalize_financials
 from scheme_intel.mega_trend.snapshot import build_snapshot, market_metrics
 from scheme_intel.schemes.models import SchemeConfig, SchemeStock
 
@@ -85,7 +85,7 @@ def test_bad_llm_provenance_falls_back_without_old_trade_calls():
     company = snapshot()["research_companies"]
     bogus = '{"assessment":{"text":"unsupported","evidence_ids":[300]}}'
     provider = SimpleNamespace(generate=lambda **kw: SimpleNamespace(content=bogus))
-    answer = answer_question("Why did DEMO fall?", company, provider=provider, fresh_lookup=lambda _: [])
+    answer = answer_question("Why did DEMO fall?", company, provider=provider, fresh_lookup=lambda _: [], now=NOW)
     assert "Evidence summary only" in answer and "10.00x" in answer
     assert "unsupported" not in answer and "stop loss" not in answer.lower()
 
@@ -103,11 +103,9 @@ def test_query_engine_v2_uses_analyst(monkeypatch):
     assert called["rows"][STOCK.symbol]["schemes"][0]["id"] == "two"
 
 
-def test_scenario_limits_base_rerating_and_has_no_price_target():
-    f = {"ttm_eps": 10, "trailing_pe": 10, "cash_flow": {"cfo_pat": 0.2}}
-    s = scenario_bands(100, f, {"score": 8}, {"horizon_months": 12, "base": {"eps_growth_pct": 10, "pe": 40}})
-    assert s["base"]["assumed_pe"] == 10 and s["base"]["pct_from_observed_price"] == 10
-    assert "target" not in s["base"]
+def test_snapshot_does_not_publish_scenario_lines():
+    row = snapshot()["research_companies"][STOCK.symbol]
+    assert "scenarios" not in row
 
 
 def test_exchange_observation_parsers():
@@ -185,3 +183,47 @@ def test_deploy_is_manual_and_fails_closed():
     assert set(workflow["on"]) == {"workflow_dispatch"}
     assert "refs/heads/main" in workflow["jobs"]["deploy"]["if"]
     assert "exit 1" in next(step["run"] for step in workflow["jobs"]["deploy"]["steps"] if "run" in step)
+
+
+def test_retains_rolling_seven_days_and_observes_indian_market_calendar():
+    scheme = SchemeConfig(id="one", name="First", watchlist=[STOCK])
+    # 20:15 UTC is 01:45 the following date in India.
+    first = {"news": [{"title": "Demo Manufacturing reports results", "url": "https://example.com/today",
+                       "published_at": "2026-12-20T20:15:00Z"}]}
+    before = build_snapshot([scheme], first, Provider(), as_of=NOW)
+    row = before["research_companies"][STOCK.symbol]
+    assert row["news"][0]["date"] == "2026-12-21"
+    after = build_snapshot([scheme], {}, Provider(), as_of=datetime(2026, 12, 26, tzinfo=timezone.utc), previous=before)
+    assert after["research_companies"][STOCK.symbol]["news"][0]["url"] == "https://example.com/today"
+    expired = build_snapshot([scheme], {}, Provider(), as_of=datetime(2026, 12, 29, tzinfo=timezone.utc), previous=after)
+    assert expired["research_companies"][STOCK.symbol]["news"] == []
+
+
+def test_research_assimilates_recent_memory_and_ownership_deltas_without_scenarios():
+    import json
+
+    companies = snapshot()["research_companies"]
+    row = companies[STOCK.symbol]
+    row["shareholding"] = [{"date": "2026-09-30", "fii_pct": 9.6, "dii_pct": 12.4,
+                            "qoq_pp": {"fii_pct": 1.1, "dii_pct": -0.2},
+                            "url": "https://example.com/ownership"}]
+    selected = {}
+    def generate(**args):
+        assert "Do not write bull/base/bear cases" in args["system_prompt"]
+        facts = json.loads(args["prompt"])["evidence"]
+        ownership = next(f for f in facts if f["kind"].startswith("Quarterly ownership"))
+        earlier = next(f for f in facts if f["kind"] == "Seven-day news memory")
+        today = next(f for f in facts if f["kind"] == "Today's news")
+        assert "1.10 pp" in ownership["text"] and "-0.20 pp" in ownership["text"]
+        selected.update(earlier=earlier, today=today)
+        return SimpleNamespace(content=json.dumps({"answer": {"text": "The ownership filing shows a mixed change.",
+                                                                "evidence_ids": [ownership["id"]]}}))
+
+    reply = answer_question("/research DEMO what changed?", companies, now=NOW,
+                            provider=SimpleNamespace(generate=generate),
+                            fresh_lookup=lambda _: [{"date": "2026-12-21", "title": "Demo Manufacturing posts new notice",
+                                                      "url": "https://example.com/today"}])
+    assert selected["earlier"]["date"] == "2026-12-19" and selected["today"]["date"] == "2026-12-21"
+    assert "Answer: The ownership filing shows a mixed change." in reply
+    assert "https://example.com/ownership" in reply
+    assert all(line not in reply for line in ("Bull:", "Base:", "Bear:"))

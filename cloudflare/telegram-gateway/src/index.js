@@ -4,10 +4,10 @@
  * Scheme Entitlements, Payment Webhooks, and Multi-Scheme Isolation.
  */
 
-import { findResearchCompany, renderResearchCard, renderResearchWatchlist, renderResearchSection } from "./research.js";
+import { findResearchCompany, renderResearchCard, renderResearchWatchlist, renderResearchSection, renderCompanyNews, getStockResearchKeyboard } from "./research.js";
 import { generateRequestId, safeLog } from "./utils.js";
 import { validateWebhookSecret, isAuthorized } from "./auth.js";
-import { resolveIntent, ExecutionPath, IntentType } from "./resolver.js";
+import { resolveIntent, resolveStock, ExecutionPath, IntentType } from "./resolver.js";
 import {
   getSnapshot,
   SnapshotStatus,
@@ -547,10 +547,43 @@ export default {
       return new Response("OK", { status: 200 });
     }
 
+    // Resolve /news arguments as authorized scheme selectors or company
+    // lookups without breaking the existing /news <scheme_id> syntax.
+    if (resolved.intentType === IntentType.NEWS_LOOKUP && resolved.newsTarget) {
+      const target = resolved.newsTarget.toLowerCase();
+      stockSnapshot ||= await getSnapshot(env);
+      const legacyThemes = ["gobardhan", "samudra_manthan", "pharma_cdmo"];
+      const themes = stockSnapshot.snapshot?.schemes || {};
+      if (Object.hasOwn(themes, target) || legacyThemes.includes(target) || auth.allowedSchemes.includes(target)) {
+        resolved = { ...resolved, schemeId: target };
+      } else {
+        const stock = resolveStock(resolved.newsTarget);
+        resolved = { ...resolved, intentType: IntentType.STOCK_NEWS,
+          symbol: stock?.symbol || resolved.newsTarget.toUpperCase(), shortSymbol: stock?.short };
+      }
+    }
+
+    // Resolve a leading ticker in explicit /research TICKER ... against the
+    // same affiliation gate as a stock card, independently of the active theme.
+    if (resolved.intentType === IntentType.RESEARCH_REQUEST) {
+      const first = resolved.question?.trim().split(/\s+/)[0] || "";
+      const known = resolveStock(first);
+      if (known || /^[A-Z][A-Z0-9&.-]{1,22}$/.test(first)) {
+        stockSnapshot ||= await getSnapshot(env);
+        const company = findResearchCompany(stockSnapshot.snapshot?.research_companies, known?.symbol, known?.short, first);
+        if (company || known) {
+          resolved = { ...resolved, intentType: IntentType.STOCK_RESEARCH, executionPath: ExecutionPath.FAST,
+            symbol: company?.symbol || known.symbol, shortSymbol: known?.short };
+        }
+      }
+    }
+
     // C3. Stock Isolation: Verify stock belongs to user's authorized scheme(s)
     const stockQueryIntents = [
       IntentType.STOCK_LOOKUP,
       IntentType.VALUATION_LOOKUP,
+      IntentType.STOCK_NEWS,
+      IntentType.STOCK_RESEARCH,
       IntentType.STOCK_WHY,
       IntentType.STOCK_WHAT,
       IntentType.STOCK_WHEN,
@@ -566,11 +599,16 @@ export default {
       const denied = research
         ? (!auth.isAdmin && !researchSchemes.some(({ id }) => checkSchemeAccess(auth, id)))
         : (stockScheme && !checkSchemeAccess(auth, stockScheme));
-      if (research && !denied && resolved.intentType === IntentType.STOCK_WHY) {
+      if (research && !denied && [IntentType.STOCK_WHY, IntentType.STOCK_RESEARCH].includes(resolved.intentType)) {
         const eligible = researchSchemes.filter(({ id }) => checkSchemeAccess(auth, id));
         const scheme = eligible.find(({ id }) => id === activeScheme) || eligible[0];
         if (scheme) {
-          resolved = { ...resolved, executionPath: ExecutionPath.WORKFLOW, schemeId: scheme.id, symbol: research.symbol };
+          const lookingUpResearch = resolved.intentType === IntentType.STOCK_RESEARCH;
+          resolved = { ...resolved, executionPath: lookingUpResearch ? ExecutionPath.RESEARCH : ExecutionPath.WORKFLOW,
+            schemeId: scheme.id, symbol: research.symbol,
+            question: resolved.question || (lookingUpResearch
+              ? `${research.symbol}: summarize sourced company facts, current filings and important updates from the preceding seven days, historical financial and ownership changes. Distinguish verified facts from missing evidence.` : null),
+          };
         }
       }
       if (denied) {
@@ -717,6 +755,18 @@ export default {
               : "Usage: /stock SYMBOL (for example, /stock GAIL)";
             replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
+          case IntentType.STOCK_RESEARCH:
+            replyText = "Company research is not available in your authorized watchlist. Use /watchlist to see monitored companies.";
+            replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
+            break;
+          case IntentType.STOCK_NEWS: {
+            const comp = findResearchCompany(snapshot.research_companies, resolved.symbol, resolved.shortSymbol);
+            const news = comp ? renderCompanyNews(comp, resolved.newsPage) : null;
+            replyText = news ? news.text : "Company news is not available in your authorized watchlist.";
+            const back = getBackAndSwitchKeyboard(activeScheme, auth.isAdmin);
+            replyMarkup = comp ? getStockResearchKeyboard(comp.symbol, back, news) : back;
+            break;
+          }
           case IntentType.STOCK_LOOKUP:
           case IntentType.VALUATION_LOOKUP:
           case IntentType.STOCK_WHY:
@@ -726,8 +776,10 @@ export default {
             replyText = comp ? renderResearchCard(comp, {
               valuationOnly: resolved.intentType === IntentType.VALUATION_LOOKUP,
               stale: isStale,
+              newsSnapshotAt: snapshot.news_snapshot_at,
             }) : "Company research is not available in your authorized watchlist. Use /watchlist to see monitored companies.";
-            replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
+            const back = getBackAndSwitchKeyboard(activeScheme, auth.isAdmin);
+            replyMarkup = comp ? getStockResearchKeyboard(comp.symbol, back) : back;
             break;
           }
           case IntentType.STOCK_WHY_PROMPT:

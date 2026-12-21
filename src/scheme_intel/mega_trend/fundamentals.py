@@ -158,28 +158,3 @@ def quality_view(symbol: str, fund: dict) -> dict:
     coverage = round(weight / total * 100, 1) if total else 0
     score = round(sum(item.weight * item.score for item in available) / weight, 1) if weight and coverage >= 60 else None
     return {"score": score, "coverage_pct": coverage, "period": latest.get("period"), "model": "fundamental quality (valuation excluded)"}
-
-
-def scenario_bands(price, fund: dict, quality: dict, assumptions: dict) -> dict:
-    """Conditional percentage sensitivity from explicit analyst assumptions; no model-made inputs."""
-    horizon = number(assumptions.get("horizon_months"))
-    pe = fund.get("trailing_pe")
-    eps = fund.get("ttm_eps")
-    if not price or price <= 0 or not pe or pe <= 0 or not eps or eps <= 0 or not horizon or horizon <= 0:
-        return {}
-    out = {}
-    for name in ("bear", "base", "bull"):
-        premise = assumptions.get(name, {})
-        growth, requested = number(premise.get("eps_growth_pct")), number(premise.get("pe"))
-        if growth is None or growth <= -100 or requested is None or requested <= 0:
-            continue
-        multiple = requested
-        if name == "base":
-            score = quality.get("score")
-            cash = fund.get("cash_flow", {}).get("cfo_pat")
-            allows_rerating = score is not None and score >= 4.5 and cash is not None and cash >= 0.5
-            multiple = min(requested, pe * (1.8 if allows_rerating else 1.0))
-        pct = change(eps * (1 + growth / 100) * multiple, price)
-        out[name] = {"pct_from_observed_price": pct, "eps_growth_pct": growth, "assumed_pe": round(multiple, 2),
-                     "horizon_months": horizon, "source": assumptions.get("url"), "as_of": assumptions.get("date")}
-    return out
