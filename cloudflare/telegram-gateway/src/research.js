@@ -55,6 +55,9 @@ export function renderResearchCard(company, { valuationOnly = false, stale = fal
   ];
   if (fin.memory_status === "RETAINED_OR_IMPORTED") m.push("Financial refresh unavailable; showing dated saved or imported results.");
   if (finite(fin.ttm_eps)) m.push(`TTM diluted EPS (${label(fin.ttm_period || "undated")}): ${rupees(fin.ttm_eps)}`);
+  for (const membership of array(company.schemes)) {
+    if (membership.historical_only) m.push(`Historical theme exposure: ${cite(membership.evidence_url, membership.rationale || membership.name || "See disclosure")}`);
+  }
   if (fin.comparability_warning) m.push(label(fin.comparability_warning, 170));
   if (company.industry) m.push(`Industry: ${label(company.industry)}`);
   if (fin.ttm_eps != null && fin.ttm_eps <= 0) m.push("Trailing P/E is not meaningful when trailing earnings per share are zero or negative.");
@@ -337,18 +340,39 @@ export function renderResearchSection(snapshot, schemeId, section, stale, now = 
       }
       if (companies.length) lines.push("Grouped by business model. Quality and valuation are separate; missing data is not a low score.");
     } else {
-      const ranked = sorted(companies.filter((c) => finite(c.quality?.score)));
+      const isHistorical = (c) => array(c.schemes).some((s) => s.historical_only === true);
+      const ranked = sorted(companies.filter((c) => !isHistorical(c) && finite(c.quality?.score)));
       for (const c of ranked.slice(0, 10)) lines.push(display(c));
       if (!ranked.length) lines.push("No companies meet the research coverage threshold.");
       else lines.push("Quality is based on available fundamentals, not expected price performance.");
+      for (const company of companies.filter(isHistorical)) {
+        lines.push(`${label(ticker(company.symbol))} stays on the watchlist for reference and is excluded from this theme ranking.`);
+      }
     }
     return lines.join("\n");
   }
-  const entries = companies.flatMap((c) => [...array(c.events), ...array(c.policy)].map((r) => ({
-    symbol: c.symbol, ...r,
-  }))).filter((r) => r.title || r.summary || r.text).sort((a, b) =>
-    String(b.event_date || b.date || "").localeCompare(String(a.event_date || a.date || "")));
-  for (const row of entries.slice(0, 7)) lines.push(`• ${label(row.event_date || row.date || "Undated")} · ${label(ticker(row.symbol))}: ${cite(row.url, row.title || row.summary || row.text)}`);
+  const policy = array(snapshot.schemes?.[schemeId]?.policy_news)
+    .filter((row) => row && (!row.scheme_id || String(row.scheme_id).toLowerCase() === schemeId))
+    .map((row) => ({ ...row, symbol: "Theme policy" }));
+  const companyEntries = companies.flatMap((c) => [...array(c.events), ...array(c.policy)]
+    .filter(Boolean).map((row) => ({ ...row, symbol: ticker(c.symbol) })));
+  const dateOf = (row) => row.event_date || row.date || "";
+  const titleOf = (row) => row.title || row.summary || row.text;
+  const validDate = (day) => {
+    if (typeof day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return false;
+    const stamp = Date.parse(`${day}T00:00:00Z`);
+    return Number.isFinite(stamp) && new Date(stamp).toISOString().slice(0, 10) === day;
+  };
+  const seen = new Set();
+  const entries = [...policy, ...companyEntries].filter((row) => titleOf(row) && allowLink(row.url) &&
+    validDate(dateOf(row))).sort((a, b) =>
+      dateOf(b).localeCompare(dateOf(a))).filter((row) => {
+    const key = JSON.stringify([dateOf(row), allowLink(row.url)]);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  for (const row of entries.slice(0, 7)) lines.push(`• ${label(dateOf(row))} · ${label(row.symbol)}: ${cite(row.url, titleOf(row))}`);
   if (!entries.length) lines.push("No dated source-linked entries are available for this theme.");
   return fitLines(lines);
 }

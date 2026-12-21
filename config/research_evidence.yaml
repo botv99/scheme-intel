@@ -431,6 +431,7 @@ companies:
     theme_updates:
     - date: '2026-06-15'
       comparability_break: '2026-05-01'
+      historical_only: true
       scheme_id: samudra_manthan
       title: Cairn was demerged into Vedanta Oil & Gas, listed separately as VOGL. Do not attribute VOGL production,
         capex or offshore milestones to VEDL.

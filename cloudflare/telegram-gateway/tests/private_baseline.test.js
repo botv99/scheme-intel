@@ -42,3 +42,52 @@ test("historical, current and archive-only states are kept separate", () => {
   const old = { ...row, profile: { ...row.profile, archive_only: true } };
   assert.doesNotMatch(renderPrivateBaseline(old, company), /Sourced current outlook/);
 });
+
+test("Telegram /memory reads one private ticker without scraping or workflow dispatch", async (t) => {
+  const { default: worker } = await import("../src/index.js");
+  const bindings = {
+    ...env,
+    TELEGRAM_WEBHOOK_SECRET: "webhook-fixture",
+    TELEGRAM_BOT_TOKEN: "telegram-fixture",
+    SNAPSHOT_URL: "https://public-snapshot.example.invalid/snapshot.json",
+  };
+  const archived = { ...row, profile: { ...row.profile, archive_only: true } };
+  const sent = [], rpc = [], unexpected = [];
+  t.mock.method(globalThis, "fetch", async (url, opts) => {
+    const path = new URL(url).pathname;
+    if (path === "/rest/v1/users") {
+      return Response.json([{ id: "user-fixture", status: "ACTIVE", last_selected_scheme: "pharma_cdmo" }]);
+    }
+    if (path === "/rest/v1/user_scheme_entitlements") {
+      return Response.json([{ scheme_id: "pharma_cdmo", status: "ACTIVE" }]);
+    }
+    if (path === "/rest/v1/rpc/scheme_intel_read_cdmo_baseline") {
+      rpc.push(JSON.parse(opts.body));
+      return Response.json([archived]);
+    }
+    if (path.endsWith("/sendMessage")) {
+      sent.push(JSON.parse(opts.body));
+      return Response.json({ ok: true, result: { message_id: 700 } });
+    }
+    unexpected.push(String(url));
+    throw new Error("Unexpected fetch");
+  });
+  async function command(id, chatId, type) {
+    const tasks = [];
+    const req = new Request("https://gateway.example/telegram", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Telegram-Bot-Api-Secret-Token": bindings.TELEGRAM_WEBHOOK_SECRET },
+      body: JSON.stringify({ message: { text: "/memory TEST", chat: { id: chatId, type }, from: { id } } }),
+    });
+    assert.equal((await worker.fetch(req, bindings, { waitUntil: (p) => tasks.push(p) })).status, 200);
+    await Promise.all(tasks);
+  }
+  await command(41113, 41113, "private");
+  await command(41114, 41114, "private"); // Has Pharma entitlement but isn't the owner.
+  await command(41113, -10041113, "supergroup");
+  assert.deepEqual(rpc, [{ p_ticker: "TEST" }]);
+  assert.match(sent[0].text, /Private fixture: old revenue outlook/);
+  assert.equal(sent[0].protect_content, true);
+  assert.ok(sent.slice(1).every((reply) => !reply.text.includes("Private fixture")));
+  assert.deepEqual(unexpected, []);
+});

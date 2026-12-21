@@ -25,3 +25,6 @@ htmlcov/
 
 # Aider files
 *.aider*
+
+# Local language environments
+.venv/

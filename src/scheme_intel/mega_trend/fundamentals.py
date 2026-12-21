@@ -171,6 +171,11 @@ def normalize_financials(
     }
 
 
+def has_current_exposure(company: dict) -> bool:
+    memberships = company.get("schemes") or []
+    return not memberships or any(s.get("historical_only") is not True for s in memberships)
+
+
 def add_comparables(companies: dict[str, dict], min_peers: int = 2) -> None:
     """Use Pharma business models where known; otherwise use reported industry."""
     for key, company in companies.items():
@@ -178,8 +183,10 @@ def add_comparables(companies: dict[str, dict], min_peers: int = 2) -> None:
         industry = company.get("industry")
         valid = []
         as_of = company["market"].get("as_of")
-        if (group or industry) and as_of:
+        if (group or industry) and as_of and has_current_exposure(company):
             for other_key, other in companies.items():
+                if not has_current_exposure(other):
+                    continue
                 pe = number(other["fundamentals"].get("trailing_pe"))
                 other_group = (other.get("pharma_profile") or {}).get("segment")
                 matches = group == other_group if group else industry == other.get("industry") and not other_group

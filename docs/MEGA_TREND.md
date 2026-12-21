@@ -6,7 +6,9 @@ Scheme Intel now treats a stock as one company with one or more theme membership
 01 Ingestion (all enabled watchlists) → prices, news, filings, bulk deals
 02 Research refresh / 03 manual refresh → financials + policy context → version 2 snapshot
 Telegram /stock, /val, /rank, /timeline, /news → filtered snapshot reply
-Telegram /research and price-move followups → fresh evidence + seven-day company memory → one answer
+Telegram /research and price-move followups → saved evidence + seven-day company memory
+Telegram /research with explicit refresh → fresh sources + saved memory
+Owner /memory → private company baseline in Supabase → private Telegram reply
 ```
 
 Workflows 01/02/03/05 do not send Telegram messages. The 02 and 03 paths share the same publisher and concurrency group. The legacy trade engine and older performance records are kept but do not drive the new snapshot. Existing Supabase scheme/payment access is separate from the research engine.
@@ -18,7 +20,7 @@ Workflows 01/02/03/05 do not send Telegram messages. The 02 and 03 paths share t
 - Finance-provider data should be checked against issuer filings. Same-industry **tracked peers**, not an industry-wide index, are used for the median, with at least two peers on the same date. Business quality excludes valuation. Valuation history starts when observations are stored, without backfilling with today's EPS.
 - NSE delivery and block/bulk records are separate from ownership. The public Screener shareholding table is best effort and can be missing. Public combined market FII/DII is best effort. If its table is unavailable, use the NSE CSV via `--institutional-csv` or provide it in the evidence file. Issuer-specific policy consequences, pledge, earnings guidance and future events that are not available as structured source data can be supplied in `config/research_evidence.yaml`; see the example file. A licensed/approved feed is needed if these fields must update automatically. Do not commit customer data, access keys, credentials or content without appropriate reuse rights to this public repository.
 - Catalyst memory reuses the existing taxonomy and persistence windows. A matched headline is a review item, not proof of a company-specific catalyst or of regulatory clearance.
-- The stored history is an as-observed **company** history, not a record of personal viewing. The latest source-linked news is shown separately from earlier seven-day memory, using Indian calendar dates. A silent refresh carries forward relevant observations rather than losing yesterday's news. The stock snapshot can lag intraday; /research fetches new coverage on demand, then answers from it and the authorized company memory. No bull/base/bear blocks or numerical price scenarios appear in these replies.
+- The stored history is an as-observed **company** history, not a record of personal viewing. The latest source-linked news is shown separately from earlier seven-day memory, using Indian calendar dates. A silent refresh carries forward relevant observations rather than losing yesterday's news. The stock snapshot can lag intraday; /research uses saved observations by default and checks publishers only when explicitly asked to refresh. No bull/base/bear blocks or numerical price scenarios appear in these replies.
 - The legacy Cloudflare Worker will not gain these commands until the reviewed branch is merged and deployed. Verify the existing Worker, correct Supabase bindings, and a successful deploy before running the documented smoke test. Do not run a production test or generate live activation keys in CI.
 
 ## Pharma research
@@ -143,7 +145,8 @@ window is shown as management expectation, not a fixed calendar event. Records w
 horizon are not made artificially current. Within a metric/horizon, a newer attributable item
 with the same tracking key supersedes older entries. Some tickers have project disclosure, capex
 or an exposure correction rather than a quantified earnings outlook. VEDL stays on the configured
-watchlist, but its current card notes that the demerged oil-and-gas business is VOGL.
+watchlist as historical exposure. Its card points to VOGL, and VEDL is excluded from live
+Samudra peer comparisons, rankings and watchlist pulse.
 
 ### Owner-only research baseline and memory-first queries
 

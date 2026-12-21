@@ -41,6 +41,9 @@ def test_watchlist_requires_same_dates_and_adequate_coverage():
              "O2": company("X2", daily=2), "O3": company("X3", daily=5)}
     pulse = watchlist_pulse(group, DAY, exclude="TEST.NS")["1d"]
     assert (pulse["median_pct"], pulse["relative_pp"], pulse["advancers"], pulse["member_count"]) == (2, 1, 2, 3)
+    group["old"] = company("OLD", daily=99)
+    group["old"]["schemes"][0]["historical_only"] = True
+    assert watchlist_pulse(group, DAY, exclude="TEST.NS")["1d"] == pulse
     group["O3"] = company("X3", start="2026-12-17")
     assert not watchlist_pulse(group, DAY, exclude="TEST.NS")
 

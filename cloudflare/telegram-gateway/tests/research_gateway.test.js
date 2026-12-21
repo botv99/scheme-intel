@@ -321,3 +321,26 @@ test("retained financials show date, and expired forecasts are only historical",
   assert.match(text, /Historical\/unverified outlook/);
   assert.doesNotMatch(text, /Issuer guidance \(through/);
 });
+
+test("theme timeline includes dated policy and keeps unrelated theme rows out", async () => {
+  const { renderResearchSection } = await import("../src/research.js");
+  const result = renderResearchSection(snapshot, "gobardhan", "timeline", false);
+  assert.match(result, /Theme policy: .*Published biogas policy/);
+  assert.match(result, /gov\.example\/biogas/);
+  assert.doesNotMatch(result, /offshore/i);
+});
+
+test("historical exposure remains on the stock card but is not ranked with active peers", async () => {
+  const { renderResearchSection } = await import("../src/research.js");
+  const old = {
+    symbol: "LEGACY.NS", name: "Historical issuer", quality: { score: 9 },
+    schemes: [{ id: "samudra_manthan", historical_only: true, rationale: "Business spun out",
+      evidence_url: "https://filings.example/demerger" }],
+  };
+  const current = { ...old, symbol: "ACTIVE.NS", quality: { score: 6 }, schemes: [{ id: "samudra_manthan" }] };
+  const ranked = renderResearchSection({ research_companies: { old, current } }, "samudra_manthan", "rank", false);
+  assert.match(ranked, /ACTIVE: 6\/10 quality/);
+  assert.match(ranked, /LEGACY stays on the watchlist for reference/);
+  assert.doesNotMatch(ranked, /LEGACY: 9\/10/);
+  assert.match(renderResearchCard(old, { valuationOnly: true }), /Historical theme exposure: .*Business spun out/);
+});

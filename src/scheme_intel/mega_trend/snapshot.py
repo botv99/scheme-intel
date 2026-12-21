@@ -248,7 +248,8 @@ def build_snapshot(schemes, ingested, provider, *, as_of: datetime, previous=Non
             for affiliation in c["schemes"]:
                 if affiliation["id"] == update.get("scheme_id") and not affiliation.get("exposure_updated"):
                     affiliation.update(rationale=update["title"], evidence_url=update["url"],
-                                       evidence_date=update["date"], exposure_updated=True)
+                                       evidence_date=update["date"], exposure_updated=True,
+                                       historical_only=update.get("historical_only") is True)
                     break_day = fiscal_date(update.get("comparability_break"))
                     if break_day and break_day <= today:
                         f["comparability_break"] = break_day.isoformat()
@@ -320,9 +321,10 @@ def build_snapshot(schemes, ingested, provider, *, as_of: datetime, previous=Non
     for sid in themes:
         book = {}
         for sym, row in companies.items():
-            if not any(s["id"] == sid for s in row["schemes"]):
+            membership = [s for s in row["schemes"] if s["id"] == sid]
+            if not membership:
                 continue
-            scoped = {**row, "fundamentals": dict(row["fundamentals"])}
+            scoped = {**row, "schemes": membership, "fundamentals": dict(row["fundamentals"])}
             if sid != PHARMA_ID:
                 scoped.pop("pharma_profile", None)
             book[sym] = scoped

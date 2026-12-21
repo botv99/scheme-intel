@@ -93,6 +93,7 @@ def test_filing_backfill_covers_every_registered_ticker_without_offshore_demerge
     companies = snap["research_companies"]
     vedl = scoped_companies(companies, ["samudra_manthan"])["VEDL.NS"]
     assert "VOGL" in vedl["schemes"][0]["rationale"]
+    assert vedl["schemes"][0]["historical_only"] is True
     assert not vedl.get("guidance")
     assert any(r["verification"] == "issuer_disclosure" for r in companies["TRUALT.NS"]["guidance"])
     assert any(r["verification"] == "issuer_disclosure" for r in companies["ACUTAAS.NS"]["guidance"])

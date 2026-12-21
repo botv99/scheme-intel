@@ -6,7 +6,7 @@ from datetime import date
 from statistics import median
 
 from .evidence import canonical_url, clean, source_kind
-from .fundamentals import change, fiscal_date, number
+from .fundamentals import change, fiscal_date, has_current_exposure, number
 from .swing import current_issuer_outlooks, swing_facts
 
 LABELS = {"1d": "1 session", "1m": "21 sessions", "3m": "63 sessions"}
@@ -20,7 +20,7 @@ def market_is_current(market, today):
 
 def watchlist_pulse(companies, today, exclude=None):
     """Compare only stocks with identical start/end trading sessions."""
-    rows = [c for c in companies.values() if c.get("symbol") != exclude]
+    rows = [c for c in companies.values() if c.get("symbol") != exclude and has_current_exposure(c)]
     markets = [c.get("market") or {} for c in rows]
     current = [m for m in markets if market_is_current(m, today)]
     if not current:
