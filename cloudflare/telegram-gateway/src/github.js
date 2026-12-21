@@ -95,14 +95,6 @@ export async function dispatchWorkflow(githubToken, repoOwner, repoName, eventTy
       return { success: true, status: 204 };
     }
 
-    let errorDetail = "";
-    try {
-      const errJson = await resp.json();
-      errorDetail = errJson.message || JSON.stringify(errJson);
-    } catch {
-      errorDetail = await resp.text();
-    }
-
     let userFriendlyError = "GitHub Actions dispatch failed";
     if (resp.status === 401) {
       userFriendlyError = "GitHub Token invalid or expired";
@@ -111,12 +103,11 @@ export async function dispatchWorkflow(githubToken, repoOwner, repoName, eventTy
     } else if (resp.status === 404) {
       userFriendlyError = `Repository ${repoOwner}/${repoName} not found or token has no access`;
     } else if (resp.status === 422) {
-      userFriendlyError = `Malformed dispatch payload: ${errorDetail}`;
+      userFriendlyError = "GitHub rejected the dispatch payload";
     }
 
     safeLog("error", "github_dispatch_failed", {
       status: resp.status,
-      error: errorDetail,
       requestId: clientPayload?.request_id,
       repo: `${repoOwner}/${repoName}`,
     });

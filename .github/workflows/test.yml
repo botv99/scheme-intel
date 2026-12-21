@@ -33,3 +33,17 @@ jobs:
         with:
           files: ./coverage.xml
           fail_ci_if_error: false
+
+
+  telegram-gateway:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cloudflare/telegram-gateway
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test Telegram gateway without real network requests
+        run: node --import 'data:text/javascript,globalThis.fetch=async()=>{throw%20new%20Error("Unmocked%20fetch%20disabled")}' --test

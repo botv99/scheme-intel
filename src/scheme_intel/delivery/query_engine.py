@@ -63,6 +63,13 @@ class ComplexQueryEngine:
         classification = QueryClassifier.classify(query, intent=intent, raw_query=raw_query)
         effective_scheme = (scheme_id or "gobardhan").strip().lower()
 
+        # Mega Trend projections contain observations, not trade setups.
+        if snapshot.schema_version == "2.0" or snapshot.research_companies:
+            from ..mega_trend.analyst import answer_question, scoped_companies
+
+            rows = scoped_companies(snapshot.research_companies, snapshot.scheme_ids, effective_scheme)
+            return answer_question(query, rows, provider=self.provider_manager, explicit=target_symbol, market_flows=snapshot.market_flows)
+
         # 1. Genuine Research Query: Fan out to Research Orchestrator
         if intent == "RESEARCH_REQUEST" or classification in (QueryType.RESEARCH_QUERY, QueryType.DEEP_RESEARCH):
             logger.info("[QUERY ENGINE] Classified as %s (intent=%s): Routing to Research Orchestrator", classification.value, intent)

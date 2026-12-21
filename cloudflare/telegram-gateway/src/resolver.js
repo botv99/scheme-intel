@@ -16,7 +16,10 @@ export const IntentType = {
   SCHEMES: "SCHEMES",
   SCHEME_LOOKUP: "SCHEME_LOOKUP",
   WATCHLIST: "WATCHLIST",
+  RANK_LOOKUP: "RANK_LOOKUP",
+  NEWS_LOOKUP: "NEWS_LOOKUP",
   STOCK_LOOKUP: "STOCK_LOOKUP",
+  VALUATION_LOOKUP: "VALUATION_LOOKUP",
   STOCK_WHY: "STOCK_WHY",
   STOCK_WHAT: "STOCK_WHAT",
   STOCK_WHEN: "STOCK_WHEN",
@@ -457,10 +460,14 @@ export function resolveIntent(message, activeScheme = "gobardhan") {
           normalizedQuery: normalized,
           schemeId: effectiveScheme,
         };
+      case "/val":
       case "/stock": {
+        const valuation = firstToken === "/val";
+        const intentType = valuation ? IntentType.VALUATION_LOOKUP : IntentType.STOCK_LOOKUP;
         if (!remainder) {
           return {
             intentType: IntentType.STOCK_PROMPT,
+            valuation,
             executionPath: ExecutionPath.FAST,
             rawQuery: raw,
             normalizedQuery: normalized,
@@ -470,7 +477,7 @@ export function resolveIntent(message, activeScheme = "gobardhan") {
         const stock = resolveStock(remainder);
         if (stock) {
           return {
-            intentType: IntentType.STOCK_LOOKUP,
+            intentType,
             executionPath: ExecutionPath.FAST,
             symbol: stock.symbol,
             shortSymbol: stock.short,
@@ -480,9 +487,9 @@ export function resolveIntent(message, activeScheme = "gobardhan") {
             normalizedQuery: normalized,
           };
         }
-        // Unknown stock - still FAST path!
+        // Research snapshots may know symbols that are not in the old alias list.
         return {
-          intentType: IntentType.STOCK_LOOKUP,
+          intentType,
           executionPath: ExecutionPath.FAST,
           symbol: remainder.trim().toUpperCase(),
           shortSymbol: remainder.trim().toUpperCase(),
@@ -533,15 +540,8 @@ export function resolveIntent(message, activeScheme = "gobardhan") {
           schemeId: effectiveScheme,
         };
       case "/switch": {
-        const target = remainder ? remainder.toLowerCase().replace(/[^a-z0-9_]/g, "") : "";
-        if (
-          target === "gobardhan" ||
-          target === "samudra_manthan" ||
-          target === "samudra" ||
-          target === "pharma_cdmo" ||
-          target === "pharma" ||
-          target === "cdmo"
-        ) {
+        const target = remainder.trim().toLowerCase();
+        if (/^[a-z0-9][a-z0-9_-]{0,44}$/.test(target)) {
           const canonical =
             target === "samudra"
               ? "samudra_manthan"
@@ -590,13 +590,16 @@ export function resolveIntent(message, activeScheme = "gobardhan") {
           schemeId: "pharma_cdmo",
         };
       }
+      case "/rank":
+      case "/news":
       case "/timeline":
         return {
-          intentType: IntentType.TIMELINE_LOOKUP,
+          intentType: firstToken === "/rank" ? IntentType.RANK_LOOKUP :
+            firstToken === "/news" ? IntentType.NEWS_LOOKUP : IntentType.TIMELINE_LOOKUP,
           executionPath: ExecutionPath.FAST,
           rawQuery: raw,
           normalizedQuery: normalized,
-          schemeId: "pharma_cdmo",
+          schemeId: /^[a-z0-9][a-z0-9_-]{0,44}$/i.test(remainder.trim()) ? remainder.trim().toLowerCase() : effectiveScheme,
         };
       case "/blockers":
         return {

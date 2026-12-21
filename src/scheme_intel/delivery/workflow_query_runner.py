@@ -122,6 +122,14 @@ def process_workflow_query(
 
         # 3b. Server-Side Entitlement & Scheme Isolation Filter
         authorized_schemes = payload.get("authorized_schemes")
+        if snapshot.schema_version == "2.0" and (
+            not raw_chat or raw_chat.lower() == "default"
+            or not isinstance(authorized_schemes, list) or not authorized_schemes
+            or any(not isinstance(s, str) for s in authorized_schemes)
+        ):
+            store.mark_failed(request_id=request_id, error_msg="Missing originating chat or authorized scheme",
+                              workflow_run_id=workflow_run_id)
+            return False
         if authorized_schemes and isinstance(authorized_schemes, list):
             norm_authorized = {s.strip().lower() for s in authorized_schemes}
             if scheme_id and scheme_id.strip().lower() not in norm_authorized:
@@ -143,12 +151,16 @@ def process_workflow_query(
             filtered_waiting = [sym for sym in snapshot.waiting_setups if sym in filtered_companies]
             filtered_schemes = {s_id: s_obj for s_id, s_obj in snapshot.schemes.items() if s_id.lower() in norm_authorized}
 
+            from ..mega_trend.analyst import scoped_companies
+
             snapshot = snapshot.model_copy(
                 update={
                     "companies": filtered_companies,
                     "qualified_setups": filtered_qualified,
                     "waiting_setups": filtered_waiting,
                     "schemes": filtered_schemes,
+                    "research_companies": scoped_companies(snapshot.research_companies, norm_authorized),
+                    "scheme_ids": list(filtered_schemes),
                     "total_companies_monitored": len(filtered_companies),
                 }
             )

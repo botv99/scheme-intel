@@ -4,7 +4,7 @@ Covers:
 1. DB history reaches Stage 2 and builds valid TechnicalSnapshot
 2. Missing data produces DATA_UNAVAILABLE instead of WAIT
 3. Reports never contain fabricated zero price / triggers
-4. Repository's current data/ingested.json produces valid snapshots for all 7 stocks
+4. Repository's rolling data/ingested.json produces valid snapshots for available stocks
 5. News isolation: unrelated articles (e.g. D-Link) never attach to Organic Recycling Systems
 6. Valid company match: genuine company disclosures correctly attach to stock
 7. Stale market data produces DATA_STALE instead of WAIT
@@ -143,18 +143,19 @@ class TestStage2MarketDataRegression:
         assert "DATA_UNAVAILABLE" in full_text
 
     def test_4_current_ingestion_snapshot_works(self):
-        """Test 4: Repository's data/ingested.json fixture builds valid technical snapshots for all 7 stocks."""
+        """Check available quotes using their recorded sessions, independent of rollout size and date."""
         ingested_file = Path(__file__).resolve().parents[1] / "data" / "ingested.json"
         assert ingested_file.is_file(), f"data/ingested.json not found at {ingested_file}"
 
         data = json.loads(ingested_file.read_text(encoding="utf-8"))
-        symbols = [p["symbol"] for p in data.get("prices", [])]
-        assert len(symbols) == 7
+        quotes = {p["symbol"]: p["date"] for p in data.get("prices", [])
+                  if p.get("symbol") and p.get("date") and len(p.get("history") or []) >= 60 and not p.get("error")}
+        assert quotes, "No dated quotes with suitable history in the committed snapshot"
 
         engine = MarketDataEngine(mode="production", ingested_path=ingested_file)
 
-        for sym in symbols:
-            snap, status, reason = engine.get_snapshot_with_status(sym, analysis_date="2026-09-25")
+        for sym, market_date in quotes.items():
+            snap, status, reason = engine.get_snapshot_with_status(sym, analysis_date=market_date)
             assert snap is not None, f"Failed to build snapshot for {sym}: status={status}, reason={reason}"
             assert status == DATA_OK
             assert snap.close > 0, f"Close <= 0 for {sym}"

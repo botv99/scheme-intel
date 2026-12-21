@@ -10,11 +10,15 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: mega-trend-snapshot-main
+  cancel-in-progress: false
+
 jobs:
   intelligence:
-    name: Run Core Strategy & Intelligence Engine
+    name: Refresh Mega Trend Research
     runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,43 +28,14 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Discover available LLM models
-        run: python scripts/list_gemini_models.py
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          GROQ_MODEL: ${{ secrets.GROQ_MODEL }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          OPENROUTER_MODEL: ${{ secrets.OPENROUTER_MODEL }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
-      - name: Run Stage 1 & Stage 2 Intelligence Engine
-        run: python -m scheme_intel.main --send --include-schemes pharma_cdmo
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          GROQ_MODEL: ${{ secrets.GROQ_MODEL }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          OPENROUTER_MODEL: ${{ secrets.OPENROUTER_MODEL }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
-          LLM_PROVIDER_ORDER: ${{ vars.LLM_PROVIDER_ORDER || secrets.LLM_PROVIDER_ORDER || '' }}
-          PYTHONPATH: src
-      - name: Build Fast Intelligence Snapshot with fresh Stage 2 DB
-        run: |
-          python -c "from scheme_intel.intelligence_memory.builder import IntelligenceSnapshotBuilder; b = IntelligenceSnapshotBuilder(); path = b.build_and_save(); print(f'Saved fresh Stage 2 intelligence snapshot: {path}')"
+      - name: Refresh Mega Trend research (no Telegram sends)
+        run: python -m scheme_intel.mega_trend.snapshot
         env:
           PYTHONPATH: src
-      - name: Store updated intelligence & performance snapshots
+      - name: Store research snapshot
         run: |
           git config user.name "scheme-intel[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/latest.json
           git add -f data/intelligence/latest.json
-          git add -f data/performance/latest.json data/performance/latest.md
           git checkout -- . || true
-          git diff --cached --quiet || (git commit -m "chore(intelligence): update trade setups and performance reports [skip ci]" && git push)
+          git diff --cached --quiet || (git commit -m "chore(intelligence): refresh Mega Trend research snapshot [skip ci]" && git push)

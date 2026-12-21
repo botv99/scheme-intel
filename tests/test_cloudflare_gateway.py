@@ -280,7 +280,8 @@ def test_cloudflare_health_diagnostics_contract():
     assert "github_token_configured" in index_js
     assert "telegram_bot_token_configured" in index_js
     assert "telegram_webhook_secret_configured" in index_js
-    assert "env_keys" in index_js
+    assert "env_keys" not in index_js
+    assert "Object.keys(env)" not in index_js
 
 
 def test_bot_commands_curated_menu():

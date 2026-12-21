@@ -4,22 +4,14 @@
  * Scheme Entitlements, Payment Webhooks, and Multi-Scheme Isolation.
  */
 
+import { findResearchCompany, renderResearchCard, renderResearchWatchlist, renderResearchSection } from "./research.js";
 import { generateRequestId, safeLog } from "./utils.js";
 import { validateWebhookSecret, isAuthorized } from "./auth.js";
 import { resolveIntent, ExecutionPath, IntentType } from "./resolver.js";
 import {
   getSnapshot,
   SnapshotStatus,
-  renderStockCard,
-  renderWhyCard,
-  renderWhatCard,
-  renderWhenCard,
-  renderSetupsCard,
-  renderWaitingCard,
-  renderWatchlistCard,
   renderSchemesCard,
-  renderPerformanceCard,
-  renderBenchmarkCard,
   renderStartMenu,
   renderHelpMenu,
   renderSchemesSelectMenu,
@@ -58,7 +50,7 @@ import {
   isPlatformAdmin,
 } from "./authorization.js";
 import { setUserSelectedScheme, recordAuditEvent } from "./users.js";
-import { activateAccessKey, hashAccessKey, generateAccessKey } from "./keys.js";
+import { activateAccessKey } from "./keys.js";
 import { getSupabaseClient } from "./supabase.js";
 import { getAllSchemes } from "./entitlements.js";
 import { getProducts, getProductByCode, createPaymentOrder, findOrder } from "./orders.js";
@@ -99,7 +91,6 @@ export default {
               razorpay_configured: Boolean(env?.RAZORPAY_KEY_ID && env?.RAZORPAY_KEY_SECRET),
               razorpay_webhook_secret_configured: Boolean(env?.RAZORPAY_WEBHOOK_SECRET),
               admin_ids_configured: Boolean(env?.ADMIN_USER_IDS || env?.PLATFORM_ADMIN_IDS),
-              env_keys: Object.keys(env || {}).sort(),
             },
           },
           null,
@@ -112,7 +103,14 @@ export default {
       );
     }
 
+    if (url.pathname === "/register-commands" || url.pathname === "/verify-commands") {
+      if (!env.TELEGRAM_WEBHOOK_SECRET?.trim() || !validateWebhookSecret(request, env.TELEGRAM_WEBHOOK_SECRET)) {
+        return new Response("Not found", { status: 404 });
+      }
+    }
+
     if (url.pathname === "/register-commands") {
+      if (method !== "POST") return new Response("Method not allowed", { status: 405 });
       const botToken = env.TELEGRAM_BOT_TOKEN;
       if (!botToken) {
         return new Response(JSON.stringify({ error: "Missing TELEGRAM_BOT_TOKEN" }), {
@@ -147,44 +145,7 @@ export default {
       });
     }
 
-    if (url.pathname === "/diagnose-auth" && method === "GET") {
-      const client = getSupabaseClient(env);
-      const testKey = url.searchParams.get("key");
-      const diag = {
-        supabase_url: env.SUPABASE_URL,
-        has_service_key: Boolean(env.SUPABASE_SERVICE_ROLE_KEY),
-      };
-
-      try {
-        const schemesRes = await client.from("schemes").select("*");
-        diag.schemes = schemesRes;
-
-        const usersRes = await client.from("users").select("*").limit(5);
-        diag.users = usersRes;
-
-        const keysRes = await client.from("access_keys").select("*").limit(5);
-        diag.access_keys = keysRes;
-
-        const auditsRes = await client.from("audit_events").select("*").order("created_at", { ascending: false }).limit(10);
-        diag.audit_events = auditsRes;
-
-        const keyEntsRes = await client.from("key_entitlements").select("*").limit(5);
-        diag.key_entitlements = keyEntsRes;
-
-        const userEntsRes = await client.from("user_scheme_entitlements").select("*").limit(5);
-        diag.user_scheme_entitlements = userEntsRes;
-
-        // Clean read-only diagnostics
-      } catch (err) {
-        diag.caught_error = err.message;
-        diag.caught_stack = err.stack;
-      }
-
-      return new Response(JSON.stringify(diag, null, 2), {
-        status: 200,
-        headers: { "Content-Type": "application/json" },
-      });
-    }
+    // Do not expose production database diagnostics on a public route.
 
     if (url.pathname === "/" && method === "GET") {
       return new Response(
@@ -270,7 +231,6 @@ export default {
       chatId,
       userId,
       username,
-      query: rawText.slice(0, 60),
     });
 
     try {
@@ -295,7 +255,15 @@ export default {
 
     // Determine current active scheme
     const activeScheme = auth.activeScheme || "gobardhan";
-    const resolved = resolveIntent(rawText, activeScheme);
+    let resolved = resolveIntent(rawText, activeScheme);
+    let stockSnapshot = null;
+    // Newly registered tickers may not have a hard-coded alias.
+    if (resolved.intentType === IntentType.COMPLEX_QUERY && !resolved.symbol && /^[A-Za-z][A-Za-z0-9&. -]{1,59}$/.test(rawText)) {
+      stockSnapshot = await getSnapshot(env);
+      if (findResearchCompany(stockSnapshot.snapshot?.research_companies, rawText)) {
+        resolved = { ...resolved, intentType: IntentType.STOCK_LOOKUP, executionPath: ExecutionPath.FAST, symbol: rawText };
+      }
+    }
 
     safeLog("info", "intent_resolved", {
       requestId,
@@ -305,7 +273,7 @@ export default {
       activeScheme,
       path: resolved.executionPath,
       intent: resolved.intentType,
-      symbol: resolved.symbol,
+      symbol: resolved.companyName ? resolved.symbol : undefined,
     });
 
     // =========================================================================
@@ -334,8 +302,9 @@ export default {
     // A3. /schemes or Available Schemes Catalog
     if (resolved.intentType === IntentType.SCHEMES || resolved.intentType === IntentType.AVAILABLE_SCHEMES) {
       const allSchemes = await getAllSchemes(env);
-      const replyText = renderAvailableSchemesMenu(allSchemes, auth.allowedSchemes);
-      const replyMarkup = getAvailableSchemesKeyboard(allSchemes, auth.allowedSchemes, auth.isAdmin);
+      const allowed = auth.isAdmin ? allSchemes.filter((s) => s.status === "ACTIVE").map((s) => s.scheme_id) : auth.allowedSchemes;
+      const replyText = renderAvailableSchemesMenu(allSchemes, allowed);
+      const replyMarkup = getAvailableSchemesKeyboard(allSchemes, allowed, auth.isAdmin);
       if (botToken) {
         ctx.waitUntil(sendMessage(botToken, chatId, replyText, { requestId, replyMarkup }));
       }
@@ -374,8 +343,8 @@ export default {
           firstName,
         });
       } catch (err) {
-        safeLog("error", "activate_key_exception", { error: err.message, stack: err.stack });
-        actRes = { success: false, message: `System error during activation: ${err.message}` };
+        safeLog("error", "activate_key_exception", { requestId });
+        actRes = { success: false, message: "Activation is temporarily unavailable." };
       }
 
       let replyText = "";
@@ -511,12 +480,12 @@ export default {
     // SECTION B: LOCKED USER GATE
     // =========================================================================
     if (auth.isLocked) {
-      safeLog("warn", "locked_user_access_blocked", { userId, chatId, query: rawText });
+      safeLog("warn", "locked_user_access_blocked", { userId, chatId, intent: resolved.intentType });
       await recordAuditEvent(env, {
         userId: auth.user?.id,
         telegramUserId: String(userId),
         eventType: "SCHEME_ACCESS_DENIED",
-        metadata: { query: rawText, reason: "ACCOUNT_LOCKED" },
+        metadata: { intent: resolved.intentType, reason: "ACCOUNT_LOCKED" },
       });
 
       // Show locked card
@@ -545,7 +514,10 @@ export default {
     // C2. Scheme Switching (e.g. scheme_select:samudra_manthan)
     if (resolved.intentType === IntentType.SWITCH_SCHEME) {
       const targetScheme = (resolved.targetScheme || resolved.schemeId || "gobardhan").toLowerCase();
-      const isAllowed = checkSchemeAccess(auth, targetScheme);
+      const builtIns = ["gobardhan", "samudra_manthan", "pharma_cdmo"];
+      const registered = builtIns.includes(targetScheme) || (await getAllSchemes(env))
+        .some((s) => s.scheme_id === targetScheme && s.status === "ACTIVE");
+      const isAllowed = registered && checkSchemeAccess(auth, targetScheme);
 
       if (!isAllowed) {
         safeLog("warn", "scheme_switch_unauthorized", { userId, targetScheme });
@@ -578,6 +550,7 @@ export default {
     // C3. Stock Isolation: Verify stock belongs to user's authorized scheme(s)
     const stockQueryIntents = [
       IntentType.STOCK_LOOKUP,
+      IntentType.VALUATION_LOOKUP,
       IntentType.STOCK_WHY,
       IntentType.STOCK_WHAT,
       IntentType.STOCK_WHEN,
@@ -585,15 +558,28 @@ export default {
 
     if (stockQueryIntents.includes(resolved.intentType)) {
       const sym = (resolved.symbol || resolved.shortSymbol || rawText.replace(/^\/stock\s*/i, "")).trim().toUpperCase();
-      const stockScheme = getStockScheme(sym);
-
-      if (stockScheme && !checkSchemeAccess(auth, stockScheme)) {
+      stockSnapshot ||= await getSnapshot(env);
+      const research = findResearchCompany(stockSnapshot.snapshot?.research_companies, resolved.symbol, resolved.shortSymbol);
+      const researchSchemes = Array.isArray(research?.schemes) ? research.schemes.filter((scheme) => typeof scheme?.id === "string") : [];
+      const stockScheme = researchSchemes[0]?.id || getStockScheme(sym);
+      // Legacy aliases know only one scheme; a research record can serve multiple.
+      const denied = research
+        ? (!auth.isAdmin && !researchSchemes.some(({ id }) => checkSchemeAccess(auth, id)))
+        : (stockScheme && !checkSchemeAccess(auth, stockScheme));
+      if (research && !denied && resolved.intentType === IntentType.STOCK_WHY) {
+        const eligible = researchSchemes.filter(({ id }) => checkSchemeAccess(auth, id));
+        const scheme = eligible.find(({ id }) => id === activeScheme) || eligible[0];
+        if (scheme) {
+          resolved = { ...resolved, executionPath: ExecutionPath.WORKFLOW, schemeId: scheme.id, symbol: research.symbol };
+        }
+      }
+      if (denied) {
         safeLog("warn", "stock_scheme_access_restricted", { userId, sym, stockScheme });
         await recordAuditEvent(env, {
           userId: auth.user.id,
           telegramUserId: String(userId),
           eventType: "SCHEME_ACCESS_DENIED",
-          schemeId: stockScheme,
+          schemeId: stockScheme || null,
           metadata: { symbol: sym },
         });
 
@@ -632,7 +618,7 @@ export default {
 
     // D1. FAST PATH (<100ms from Precomputed Intelligence Snapshot)
     if (resolved.executionPath === ExecutionPath.FAST) {
-      const snapResult = await getSnapshot(env);
+      const snapResult = stockSnapshot || await getSnapshot(env);
 
       let replyText = "";
       let replyMarkup = null;
@@ -655,16 +641,16 @@ export default {
             replyMarkup = getSchemeInlineKeyboard(currentScheme);
             break;
           case IntentType.WATCHLIST:
-            replyText = renderWatchlistCard(snapshot, currentScheme, isStale);
-            replyMarkup = getBackAndSwitchKeyboard(currentScheme);
+            replyText = renderResearchWatchlist(snapshot, currentScheme, isStale);
+            replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
+          // Preserve old commands without reviving trade-setup cards.
           case IntentType.SETUPS_LOOKUP:
-            replyText = renderSetupsCard(snapshot, isStale);
-            replyMarkup = getBackAndSwitchKeyboard(currentScheme);
-            break;
           case IntentType.WAITING_LOOKUP:
-            replyText = renderWaitingCard(snapshot, isStale);
-            replyMarkup = getBackAndSwitchKeyboard(currentScheme);
+          case IntentType.PERFORMANCE_LOOKUP:
+          case IntentType.BENCHMARK_LOOKUP:
+            replyText = "Company research has replaced trade setups. Use /watchlist to discover companies, /stock SYMBOL for research, or /val SYMBOL for valuation.";
+            replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
           case IntentType.RESEARCH_PROMPT: {
             const schemeName =
@@ -722,57 +708,25 @@ export default {
               `• Scheme: ${currentScheme === "pharma_cdmo" ? "💊 Pharma CDMO" : (currentScheme === "samudra_manthan" ? "🌊 Samudra Manthan" : "🌱 Gobardhan")}\n` +
               `• Snapshot ID: \`${snapshot.snapshot_id}\`\n` +
               `• Status: ${isStale ? "⚠️ STALE (>26h)" : "🟢 FRESH"}\n` +
-              `• Authorized Stocks: ${Object.keys(snapshot.companies || {}).length}\n` +
-              `• Qualified Setups: ${(snapshot.qualified_setups || []).length}`;
+              `• Authorized Companies: ${Object.keys(snapshot.research_companies || {}).length}`;
             replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
           case IntentType.STOCK_PROMPT:
-            replyText = "🏷️ *Query Help: /stock*\n\nPlease specify a stock symbol: e.g. `/stock GAIL` or `/stock ONGC`";
+            replyText = resolved.valuation
+              ? "Usage: /val SYMBOL (for example, /val GAIL)"
+              : "Usage: /stock SYMBOL (for example, /stock GAIL)";
             replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
-          case IntentType.STOCK_LOOKUP: {
-            const sym = (resolved.symbol || "").toUpperCase();
-            const shortSym = (resolved.shortSymbol || "").toUpperCase();
-            const rawTarget = (resolved.rawQuery || "").replace(/^\/stock\s*/i, "").trim().toUpperCase();
-
-            // Match only from authorized/filtered snapshot companies
-            const comp =
-              snapshot.companies[sym] ||
-              snapshot.companies[shortSym] ||
-              Object.values(snapshot.companies).find(
-                (c) =>
-                  c.symbol?.toUpperCase() === sym ||
-                  c.short_symbol?.toUpperCase() === shortSym ||
-                  c.name?.toUpperCase() === rawTarget ||
-                  (rawTarget.length >= 3 && c.name?.toUpperCase().includes(rawTarget))
-              );
-
-            if (comp) {
-              replyText = renderStockCard(comp, snapshot, isStale);
-            } else {
-              replyText =
-                `🏷️ *Stock Not Found*\n\n` +
-                `\`${resolved.shortSymbol || resolved.symbol || rawTarget || "Stock"}\` is not in your authorized Scheme-Intel watchlist.\n\n` +
-                `Use /watchlist to see monitored companies.`;
-            }
-            replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
-            break;
-          }
-          case IntentType.STOCK_WHY: {
-            const comp = snapshot.companies[resolved.symbol] || snapshot.companies[resolved.shortSymbol];
-            replyText = comp ? renderWhyCard(comp, isStale) : `Stock \`${resolved.shortSymbol || resolved.symbol}\` not found in authorized watchlist.`;
-            replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
-            break;
-          }
-          case IntentType.STOCK_WHAT: {
-            const comp = snapshot.companies[resolved.symbol] || snapshot.companies[resolved.shortSymbol];
-            replyText = comp ? renderWhatCard(comp, isStale) : `Stock \`${resolved.shortSymbol || resolved.symbol}\` not found in authorized watchlist.`;
-            replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
-            break;
-          }
+          case IntentType.STOCK_LOOKUP:
+          case IntentType.VALUATION_LOOKUP:
+          case IntentType.STOCK_WHY:
+          case IntentType.STOCK_WHAT:
           case IntentType.STOCK_WHEN: {
-            const comp = snapshot.companies[resolved.symbol] || snapshot.companies[resolved.shortSymbol];
-            replyText = comp ? renderWhenCard(comp, isStale) : `Stock \`${resolved.shortSymbol || resolved.symbol}\` not found in authorized watchlist.`;
+            const comp = findResearchCompany(snapshot.research_companies, resolved.symbol, resolved.shortSymbol);
+            replyText = comp ? renderResearchCard(comp, {
+              valuationOnly: resolved.intentType === IntentType.VALUATION_LOOKUP,
+              stale: isStale,
+            }) : "Company research is not available in your authorized watchlist. Use /watchlist to see monitored companies.";
             replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
           }
@@ -798,14 +752,15 @@ export default {
             }
             break;
           }
+          case IntentType.RANK_LOOKUP:
+          case IntentType.NEWS_LOOKUP:
           case IntentType.TIMELINE_LOOKUP: {
-            if (!checkSchemeAccess(auth, "pharma_cdmo")) {
-              replyText = renderSchemeLockedCard("pharma_cdmo");
-              replyMarkup = getSchemeLockedKeyboard("pharma_cdmo");
-            } else {
-              replyText = renderTimelineCard(snapshot);
-              replyMarkup = getBackAndSwitchKeyboard("pharma_cdmo", auth.isAdmin);
-            }
+            const section = resolved.intentType === IntentType.RANK_LOOKUP ? "rank" :
+              resolved.intentType === IntentType.NEWS_LOOKUP ? "news" : "timeline";
+            replyText = section === "timeline" && currentScheme === "pharma_cdmo" && !snapshot.research_companies
+              ? renderTimelineCard(snapshot)
+              : renderResearchSection(snapshot, currentScheme, section, isStale);
+            replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
           }
           case IntentType.BLOCKERS_LOOKUP: {
@@ -820,14 +775,6 @@ export default {
           }
           case IntentType.SCHEME_LOOKUP:
             replyText = renderSchemesCard(snapshot, isStale, currentScheme);
-            replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
-            break;
-          case IntentType.PERFORMANCE_LOOKUP:
-            replyText = renderPerformanceCard(snapshot, isStale);
-            replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
-            break;
-          case IntentType.BENCHMARK_LOOKUP:
-            replyText = renderBenchmarkCard(snapshot, isStale);
             replyMarkup = getBackAndSwitchKeyboard(currentScheme, auth.isAdmin);
             break;
           default:
@@ -845,18 +792,6 @@ export default {
 
     // D2. WORKFLOW PATH (Event-driven repository_dispatch → 04-telegram-query.yml)
     if (resolved.executionPath === ExecutionPath.WORKFLOW) {
-      // 1. Send immediate acknowledgement
-      const ackMessage =
-        `🔎 *Researching your question...*\n\n` +
-        `*Request ID:* \`${requestId}\`\n` +
-        `*Query:* _${rawText}_\n\n` +
-        `I'll send the synthesized analysis directly to this chat when processing completes.`;
-
-      if (botToken) {
-        ctx.waitUntil(sendMessage(botToken, chatId, ackMessage, { requestId }));
-      }
-
-      // 2. Dispatch repository_dispatch passing authorized schemes for AI context isolation
       const owner = env.GITHUB_OWNER || "botv99";
       const repo = env.GITHUB_REPO || "scheme-intel";
       const clientPayload = {
@@ -898,16 +833,6 @@ export default {
     // D3. RESEARCH PATH (/research <question>)
     if (resolved.executionPath === ExecutionPath.RESEARCH) {
       const question = resolved.question || rawText.replace(/^\/research\s*/i, "").trim();
-
-      const ackMessage =
-        `🔬 *DEEP RESEARCH STARTED*\n\n` +
-        `*Request ID:*\n\`${requestId}\`\n\n` +
-        `Your research is being analyzed by the Scheme-Intel intelligence engine.\n\n` +
-        `This may take a little time.`;
-
-      if (botToken) {
-        ctx.waitUntil(sendMessage(botToken, chatId, ackMessage, { requestId }));
-      }
 
       const owner = env.GITHUB_OWNER || "botv99";
       const repo = env.GITHUB_REPO || "scheme-intel";

@@ -5,6 +5,7 @@
 
 let cachedSnapshot = null;
 let lastFetchTime = 0;
+let cachedSnapshotUrl = null;
 const CACHE_TTL_MS = 300 * 1000; // 5 minutes cache
 
 export const SnapshotStatus = {
@@ -19,15 +20,15 @@ export const SnapshotStatus = {
  */
 export async function getSnapshot(env, forceRefresh = false) {
   const now = Date.now();
-  if (!forceRefresh && cachedSnapshot && now - lastFetchTime < CACHE_TTL_MS) {
-    return cachedSnapshot;
-  }
-
   const owner = env.GITHUB_OWNER || "botv99";
   const repo = env.GITHUB_REPO || "scheme-intel";
   const branch = env.GITHUB_BRANCH || "main";
   const path = env.SNAPSHOT_PATH || "data/intelligence/latest.json";
   const url = env.SNAPSHOT_URL || `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${path}`;
+
+  if (!forceRefresh && cachedSnapshot && cachedSnapshotUrl === url && now - lastFetchTime < CACHE_TTL_MS) {
+    return cachedSnapshot;
+  }
 
   try {
     const headers = { "User-Agent": "Scheme-Intel-Cloudflare-Gateway/1.0" };
@@ -46,7 +47,7 @@ export async function getSnapshot(env, forceRefresh = false) {
     const json = await resp.json();
 
     // Validate expected structure
-    if (!json || typeof json !== "object" || !json.snapshot_id || !json.companies) {
+    if (!json || typeof json !== "object" || !json.snapshot_id || !(json.companies || json.research_companies)) {
       return { status: SnapshotStatus.INVALID, snapshot: null, isStale: false, error: "Snapshot missing required schema fields" };
     }
 
@@ -63,6 +64,7 @@ export async function getSnapshot(env, forceRefresh = false) {
     };
 
     cachedSnapshot = result;
+    cachedSnapshotUrl = url;
     lastFetchTime = now;
     return result;
   } catch (err) {
@@ -616,12 +618,14 @@ export function renderSchemeHeaderMenu(schemeId, switched = false) {
       "*Focus:* Offshore / Deepwater / Ultra-Deepwater E&P",
       "_Government umbrella initiative covering deepwater and ultra-deepwater oil and gas exploration, OALP block development, seismic surveys, and offshore drilling._"
     );
-  } else {
+  } else if (sid === "gobardhan") {
     lines.push(
       "🌱 *GOBARDHAN (GALVANIZING ORGANIC BIO-AGRO RESOURCES DHAN)*",
       "*Focus:* Bio-energy / CBG / SATAT",
       "_Government umbrella initiative covering CBG, Bio-CNG, SATAT, and organic bio-fertilizer commercialization._"
     );
+  } else {
+    lines.push(`📌 *${sid.replace(/_/g, " ").toUpperCase()}*`, "Watchlist, valuations, news, timeline and on-demand research.");
   }
   lines.push("", "Select an intelligence action below:");
   return lines.join("\n");
@@ -632,7 +636,7 @@ export function getSchemeInlineKeyboard(schemeId, isAdmin = false) {
   const rows = [
     [
       { text: "📋 WATCHLIST", callback_data: `scheme_action:watchlist:${sid}` },
-      { text: "📈 TRADES", callback_data: `scheme_action:trades:${sid}` }
+      { text: "📊 VALUATION", callback_data: "/val" }
     ],
     [
       { text: "🧠 RESEARCH", callback_data: `scheme_action:research:${sid}` },
@@ -710,7 +714,7 @@ export function renderStartMenu(isAdmin = false) {
     `*Quick Commands:*\n` +
     `• /schemes — Select and switch intelligence scheme\n` +
     `• /stock <symbol> — Full stock intelligence card\n` +
-    `• /setups — Today's qualified setups\n` +
+    `• /val <symbol> — Valuation and fundamentals\n` +
     `• /watchlist — Monitored companies\n` +
     `• /help — Command guide\n\n` +
     `*Deep Research:*\n` +
@@ -736,7 +740,7 @@ export function getStartInlineKeyboard(activeScheme = "gobardhan", isAdmin = fal
     [{ text: "📊 SCHEMES", callback_data: "/schemes" }],
     [
       { text: "📋 WATCHLIST", callback_data: `scheme_action:watchlist:${sid}` },
-      { text: "📈 TRADES", callback_data: `scheme_action:trades:${sid}` }
+      { text: "📊 VALUATION", callback_data: "/val" }
     ],
     [
       { text: "🧠 RESEARCH", callback_data: `scheme_action:research:${sid}` },
@@ -761,7 +765,7 @@ export function renderHelpMenu(isAdmin = false) {
     `*Quick Commands:*\n` +
     `• \`/schemes\` — Select and switch intelligence scheme\n` +
     `• \`/stock <symbol>\` — Full stock intelligence card (e.g. \`/stock GAIL\`, \`/stock ONGC\`)\n` +
-    `• \`/setups\` — Today's qualified swing trade setups\n` +
+    `• \`/val <symbol>\` — Valuation and fundamentals\n` +
     `• \`/watchlist\` — Monitored scheme watchlist stocks\n` +
     `• \`/help\` — Command guide\n\n` +
     `*Authorization & Payments:*\n` +
