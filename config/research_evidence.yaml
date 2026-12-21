@@ -1,0 +1,32 @@
+# Public issuer disclosures only. Monetary values use raw INR; EPS is INR/share.
+# Seed for the two annual-statement gaps found in the first provider check.
+# PAT is profit attributable to equity holders of the parent, matching EPS.
+companies:
+  SENORES.NS:
+    financial_history:
+      annual:
+        - {period: '2026-03-31', published_at: '2026-05-14', basis: consolidated, source_family: senores_issuer,
+           source_url: &senores 'https://senorespharma.com/wp-content/uploads/2026/05/Senores-Pharmaceuticals-Ltd-Audited-Consolidated-and-Standalone-Financial-Results-for-Q4-and-FY25-26.pdf',
+           revenue: 6326300000, pat: 1153800000, diluted_eps: 26.39, interest_expense: 250300000, depreciation: 312500000}
+        - {period: '2025-03-31', published_at: '2026-05-14', basis: consolidated, source_family: senores_issuer,
+           source_url: *senores, revenue: 3982500000, pat: 585700000, diluted_eps: 16.12,
+           interest_expense: 215500000, depreciation: 168400000}
+      cash:
+        - {period: '2026-03-31', published_at: '2026-05-14', basis: consolidated, source_family: senores_issuer,
+           source_url: *senores, cfo: 620500000, capex: -2647300000, free_cash_flow: -2026800000}
+        - {period: '2025-03-31', published_at: '2026-05-14', basis: consolidated, source_family: senores_issuer,
+           source_url: *senores, cfo: -459200000, capex: -1575200000, free_cash_flow: -2034400000}
+  WINDLAS.NS:
+    financial_history:
+      annual:
+        - {period: '2026-03-31', published_at: '2026-05-21', basis: consolidated, source_family: windlas_issuer,
+           source_url: &windlas 'https://windlas.com/wp-content/uploads/2026/07/Consolidated_Financial_FY26_WBL.pdf',
+           revenue: 9040890000, pat: 664560000, diluted_eps: 31.15, interest_expense: 48260000, depreciation: 307430000}
+        - {period: '2025-03-31', published_at: '2026-05-21', basis: consolidated, source_family: windlas_issuer,
+           source_url: *windlas, revenue: 7598780000, pat: 609940000, diluted_eps: 28.87,
+           interest_expense: 43820000, depreciation: 279850000}
+      cash:
+        - {period: '2026-03-31', published_at: '2026-05-21', basis: consolidated, source_family: windlas_issuer,
+           source_url: *windlas, cfo: 1049340000, capex: -676640000, free_cash_flow: 372700000}
+        - {period: '2025-03-31', published_at: '2026-05-21', basis: consolidated, source_family: windlas_issuer,
+           source_url: *windlas, cfo: 681870000, capex: -521940000, free_cash_flow: 159930000}
