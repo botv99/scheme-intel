@@ -10,12 +10,13 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from statistics import mean, median
 from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
 
 import yaml
 
 from ..schemes.registry import SchemeRegistry
 from .catalysts import company_catalysts
-from .fundamentals import add_comparables, change, fiscal_date, normalize_financials, number, quality_view, ratio, scenario_bands
+from .fundamentals import add_comparables, change, fiscal_date, normalize_financials, number, quality_view, ratio
 from .provider import YahooResearchProvider
 from .pharma import SCHEME_ID as PHARMA_ID, ownership_flags, profile_from_memory
 
@@ -38,27 +39,65 @@ def match_terms(text: str, terms: list[str]) -> bool:
                for t in terms if t and len(t) >= 3)
 
 
+INDIA_TIME = ZoneInfo("Asia/Kolkata")
+NEWS_MEMORY_CAP = 24
+
+
+def news_date(value) -> date | None:
+    if isinstance(value, str) and len(value) > 10:
+        try:
+            dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except ValueError:
+            return None
+        return (dt.astimezone(INDIA_TIME) if dt.tzinfo else dt).date()
+    return fiscal_date(value)
+
+
+def merge_news_window(*feeds: list[dict], as_of: date, limit: int = NEWS_MEMORY_CAP) -> list[dict]:
+    """Retain dated, linked company observations across silent refreshes."""
+    kept: dict[str, dict] = {}
+    for items in feeds:
+        for item in items:
+            link = url(item.get("url"))
+            stamp = news_date(item.get("date"))
+            title = str(item.get("title") or "").strip()
+            if not link or not title or not stamp or not 0 <= (as_of - stamp).days <= 7:
+                continue
+            normalized = {**item, "title": title[:180], "url": link, "date": stamp.isoformat()}
+            old = kept.get(link)
+            if old is None:
+                kept[link] = normalized
+            elif old.get("scheme_id") != normalized.get("scheme_id"):
+                # The same link must not accidentally make a scoped item public.
+                if not old.get("scheme_id") and normalized.get("scheme_id"):
+                    kept[link] = normalized
+            else:
+                better = normalized if len(str(normalized.get("summary") or "")) > len(str(old.get("summary") or "")) else old
+                kept[link] = {**better, "date": min(old["date"], normalized["date"])}
+    ranked = sorted(kept.values(), key=lambda row: (row["date"], bool(row.get("official"))), reverse=True)
+    return ranked[:limit]
+
+
 def collect_news(items: list[dict], company: dict, as_of: date) -> list[dict]:
+    """Match original ingest records, never assigning a date to undated headlines."""
     short = company["symbol"].split(".")[0]
     terms = [short, company["name"], *company.get("aliases", [])]
-    seen = set()
     found = []
     for item in items:
         source_url = url(item.get("url") or item.get("source_url"))
-        stamp = fiscal_date(item.get("published_at") or item.get("date"))
-        if not source_url or not stamp or not 0 <= (as_of - stamp).days < 7 or source_url in seen:
+        stamp = news_date(item.get("published_at") or item.get("date"))
+        if not source_url or not stamp or not 0 <= (as_of - stamp).days <= 7:
             continue
         direct = {str(v).upper().split(".")[0] for v in item.get("matched_stocks") or []}
         direct.add(str(item.get("symbol") or "").upper().split(".")[0])
         title = str(item.get("title") or "").strip()
         if not title or (short not in direct and not match_terms(title, terms)):
             continue
-        seen.add(source_url)
-        found.append({"title": title[:180], "url": source_url, "date": stamp.isoformat(),
+        found.append({"title": title, "url": source_url, "date": stamp.isoformat(),
                       "source": str(item.get("source") or item.get("exchange") or "Source")[:50],
-                      "scheme_id": item.get("scheme_id"),
+                      "scheme_id": item.get("scheme_id"), "official": bool(item.get("exchange")),
                       "summary": str(item.get("summary") or "")[:320]})
-    return sorted(found, key=lambda item: item["date"], reverse=True)[:3]
+    return merge_news_window(found, as_of=as_of)
 
 
 def market_metrics(raw: dict, benchmark: dict[str, float], as_of: date) -> dict:
@@ -145,7 +184,7 @@ def thesis_context(company: dict) -> dict:
 
 def build_snapshot(schemes, ingested, provider, *, as_of: datetime, previous=None, evidence=None) -> dict:
     as_of = as_of.astimezone(timezone.utc)
-    today = as_of.date()
+    today = as_of.astimezone(INDIA_TIME).date()
     previous = previous or {}
     evidence = evidence or {}
     curated = evidence.get("companies") or {}
@@ -204,23 +243,24 @@ def build_snapshot(schemes, ingested, provider, *, as_of: datetime, previous=Non
             latest, last = holdings[:2]
             holdings[0] = {**latest, "qoq_pp": {k: round(a - b, 2) for k in ("promoter_pct", "fii_pct", "dii_pct", "mutual_fund_pct", "pledge_pct")
                                               if (a := number(latest.get(k))) is not None and (b := number(last.get(k))) is not None}}
+        previous_company = previous.get("research_companies", {}).get(symbol, {})
+        news_memory = merge_news_window(collect_news(news, c, today), previous_company.get("news", []), as_of=today)
         c.update({"sector": source.get("sector") or (c["sectors"][0] if c["sectors"] else None),
                   "industry": source.get("industry"), "business": source.get("business"), "market": m,
                   "fundamentals": f, "sources": [source["source"]] if source.get("source") else [],
                   "coverage_notes": source.get("failures", []) + (["No quarterly financials available"] if not f["quarterly"] else []),
-                  "news": collect_news(news, c, today), "guidance": dated_entries(notes.get("guidance"), today),
+                  "news": news_memory, "news_snapshot_at": as_of.isoformat(), "guidance": dated_entries(notes.get("guidance"), today),
                   "risks": dated_entries(notes.get("risks"), today), "policy": dated_entries(notes.get("policy"), today),
                   "events": dated_entries(notes.get("events"), today), "shareholding": holdings,
                   "delivery": delivery_rows,
                   "bulk_deals": [r for r in ingested.get("bulk_deals", []) if str(r.get("symbol", "")).upper() == symbol.split(".")[0]
                                  and (d := fiscal_date(r.get("date"))) and 0 <= (today-d).days < 7 and url(r.get("source_url"))][:5]})
-        previous_company = previous.get("research_companies", {}).get(symbol, {})
         c["memory"] = observation_memory(c, previous_company.get("memory", {}).get("observations", []), today)
         c["catalysts"] = company_catalysts(c, c["news"], previous_company.get("catalysts", []), as_of)
+        flagged = {r["url"] for r in c["catalysts"] if r.get("status") == "needs_review"}
+        c["news"] = [{**r, "importance": "material"} if r["url"] in flagged else r for r in c["news"]]
         c["ownership_flags"] = ownership_flags(holdings)
         c["quality"] = quality_view(symbol, f)
-        scenario = dated_entries([notes.get("scenarios")], today, 1)
-        c["scenarios"] = scenario_bands(m.get("price"), f, c["quality"], scenario[0]) if scenario and m["status"] == "AVAILABLE" else {}
         c["thesis"] = thesis_context(c)
         return symbol, c
 

@@ -18,6 +18,8 @@ export const IntentType = {
   WATCHLIST: "WATCHLIST",
   RANK_LOOKUP: "RANK_LOOKUP",
   NEWS_LOOKUP: "NEWS_LOOKUP",
+  STOCK_NEWS: "STOCK_NEWS",
+  STOCK_RESEARCH: "STOCK_RESEARCH",
   STOCK_LOOKUP: "STOCK_LOOKUP",
   VALUATION_LOOKUP: "VALUATION_LOOKUP",
   STOCK_WHY: "STOCK_WHY",
@@ -590,12 +592,27 @@ export function resolveIntent(message, activeScheme = "gobardhan") {
           schemeId: "pharma_cdmo",
         };
       }
+      case "/news": {
+        const target = remainder.replace(/\s+\d+$/, "").trim();
+        const page = /\s+(\d+)$/.exec(remainder)?.[1] || "1";
+        return {
+          intentType: IntentType.NEWS_LOOKUP, executionPath: ExecutionPath.FAST,
+          rawQuery: raw, normalizedQuery: normalized, schemeId: effectiveScheme,
+          newsTarget: target, newsPage: page,
+        };
+      }
+      case "/research_stock": {
+        const stock = resolveStock(remainder);
+        return {
+          intentType: IntentType.STOCK_RESEARCH, executionPath: ExecutionPath.FAST,
+          symbol: stock?.symbol || remainder.toUpperCase(), shortSymbol: stock?.short,
+          rawQuery: raw, normalizedQuery: normalized, schemeId: effectiveScheme,
+        };
+      }
       case "/rank":
-      case "/news":
       case "/timeline":
         return {
-          intentType: firstToken === "/rank" ? IntentType.RANK_LOOKUP :
-            firstToken === "/news" ? IntentType.NEWS_LOOKUP : IntentType.TIMELINE_LOOKUP,
+          intentType: firstToken === "/rank" ? IntentType.RANK_LOOKUP : IntentType.TIMELINE_LOOKUP,
           executionPath: ExecutionPath.FAST,
           rawQuery: raw,
           normalizedQuery: normalized,

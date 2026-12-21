@@ -6,7 +6,7 @@ Scheme Intel now treats a stock as one company with one or more theme membership
 01 Ingestion (all enabled watchlists) → prices, news, filings, bulk deals
 02 Research refresh / 03 manual refresh → financials + policy context → version 2 snapshot
 Telegram /stock, /val, /rank, /timeline, /news → filtered snapshot reply
-Telegram /research and price-move followups → fresh evidence + filtered snapshot → one reply
+Telegram /research and price-move followups → fresh evidence + seven-day company memory → one answer
 ```
 
 Workflows 01/02/03/05 do not send Telegram messages. The 02 and 03 paths share the same publisher and concurrency group. The legacy trade engine and older performance records are kept but do not drive the new snapshot. Existing Supabase scheme/payment access is separate from the research engine.
@@ -17,9 +17,8 @@ Workflows 01/02/03/05 do not send Telegram messages. The 02 and 03 paths share t
 - Trailing P/E uses observed price divided by four consecutive, positive-sum diluted EPS quarters. The market price is not represented as live. ROCE/ROE are proxies using matched fiscal-year EBIT/PAT and closing capital/equity. QoQ/YoY comparisons require the corresponding period. Cash conversion compares CFO and PAT for the same fiscal year. All missing values remain missing.
 - Finance-provider data should be checked against issuer filings. Same-industry **tracked peers**, not an industry-wide index, are used for the median, with at least two peers on the same date. Business quality excludes valuation. Valuation history starts when observations are stored, without backfilling with today's EPS.
 - NSE delivery and block/bulk records are separate from ownership. The public Screener shareholding table is best effort and can be missing. Public combined market FII/DII is best effort. If its table is unavailable, use the NSE CSV via `--institutional-csv` or provide it in the evidence file. Issuer-specific policy consequences, pledge, earnings guidance and future events that are not available as structured source data can be supplied in `config/research_evidence.yaml`; see the example file. A licensed/approved feed is needed if these fields must update automatically. Do not commit customer data, access keys, credentials or content without appropriate reuse rights to this public repository.
-- Optional numerical bear/base/bull sensitivities require explicit, dated EPS-growth and valuation assumptions; they are neither probability forecasts nor targets. Missing assumptions suppress the percentages. Base re-rating is capped and disabled when quality or cash-conversion evidence is weak or missing.
 - Catalyst memory reuses the existing taxonomy and persistence windows. A matched headline is a review item, not proof of a company-specific catalyst or of regulatory clearance.
-- The stored history is an as-observed **company** history, not a record of personal viewing. Fresh headlines are leads unless supported by a filing. AI-assisted answers distinguish causal hypotheses from verified facts and label deterministic fallback.
+- The stored history is an as-observed **company** history, not a record of personal viewing. The latest source-linked news is shown separately from earlier seven-day memory, using Indian calendar dates. A silent refresh carries forward relevant observations rather than losing yesterday's news. The stock snapshot can lag intraday; /research fetches new coverage on demand, then answers from it and the authorized company memory. No bull/base/bear blocks or numerical price scenarios appear in these replies.
 - The legacy Cloudflare Worker will not gain these commands until the reviewed branch is merged and deployed. Verify the existing Worker, correct Supabase bindings, and a successful deploy before running the documented smoke test. Do not run a production test or generate live activation keys in CI.
 
 ## Pharma research

@@ -10,13 +10,6 @@ companies: {}
 #     events: [{date: YYYY-MM-DD, event_date: YYYY-MM-DD, title: "Reported next milestone", url: "https://..."}]
 #     shareholding: [{date: YYYY-MM-DD, promoter_pct: 00.0, fii_pct: 00.0, dii_pct: 00.0, pledge_pct: 00.0, url: "https://..."}]
 #     delivery: [{date: YYYY-MM-DD, delivery_pct: 00.0, url: "https://..."}]
-#     scenarios:
-#       date: YYYY-MM-DD
-#       url: "https://..."
-#       horizon_months: 12
-#       bear: {eps_growth_pct: -10, pe: 12}
-#       base: {eps_growth_pct: 0, pe: 16}
-#       bull: {eps_growth_pct: 10, pe: 20}
 market_flows: []
 # Market-wide reported trading values, INR crores, not a stock-level signal:
 #   - {date: YYYY-MM-DD, fii_net_crore: 0, dii_net_crore: 0, url: "https://..."}
