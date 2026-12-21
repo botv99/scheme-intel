@@ -37,7 +37,7 @@ def parse_shareholding(html: str, source: str) -> list[dict]:
         except ValueError:
             dates.append(None)
     data = [{} for _ in dates]
-    labels = {"promoters": "promoter_pct", "fiis": "fii_pct", "fpis": "fii_pct", "diis": "dii_pct"}
+    labels = {"promoters": "promoter_pct", "fiis": "fii_pct", "fpis": "fii_pct", "diis": "dii_pct", "mutual funds": "mutual_fund_pct"}
     for tr in section.select("tbody tr"):
         cells = tr.find_all(["td", "th"], recursive=False)
         if not cells:

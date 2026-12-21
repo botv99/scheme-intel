@@ -39,6 +39,9 @@ def scoped_companies(companies: dict, allowed, scheme_id: str | None = None) -> 
         if schemes:
             # Strip data that may come from a different licensed theme when consolidating a company.
             result[symbol] = {**company, "schemes": schemes}
+            profile = company.get("pharma_profile")
+            if profile and profile.get("scheme_id") not in allow:
+                result[symbol].pop("pharma_profile", None)
             for name in ("policy", "guidance", "events", "risks", "news", "sources", "shareholding", "delivery", "bulk_deals", "catalysts"):
                 result[symbol][name] = [r for r in company.get(name, []) if not r.get("scheme_id") or str(r["scheme_id"]).lower() in allow]
     for company in result.values():
@@ -107,6 +110,21 @@ def _facts(c: dict, fresh: list[dict]) -> list[dict]:
         if s.get("rationale"):
             rows.append({"kind": "Tracked theme exposure (not proof of award)", "text": f"{s['name']}: {s['rationale']}",
                          "url": url(s.get("evidence_url"))})
+    health = c.get("pharma_profile") or {}
+    if health:
+        earning = ", ".join(health.get("earning_modalities", [])) or "not mapped"
+        building = ", ".join(health.get("building_modalities", [])) or "not mapped"
+        rows.append({"kind": "Unverified prior Pharma research note; not current management guidance",
+                     "date": health.get("updated_on"), "url": url(health.get("source")),
+                     "text": f"{health['segment']}; earning niches: {earning}; building niches: {building}; "
+                             f"watch condition: {health.get('watch_condition') or 'not recorded'}."})
+    ownership = c.get("shareholding") or []
+    if ownership:
+        last = ownership[0]
+        rows.append({"kind": "Quarterly ownership; mutual funds and DII are not interchangeable",
+                     "date": last.get("date"), "url": url(last.get("url")),
+                     "text": f"Promoter {_metric(last.get('promoter_pct'), '%')}, FII {_metric(last.get('fii_pct'), '%')}, "
+                             f"DII {_metric(last.get('dii_pct'), '%')}, mutual funds {_metric(last.get('mutual_fund_pct'), '%')}."})
     seen = set()
     for label, items in (("News / coverage", fresh + c.get("news", [])), ("Management guidance", c.get("guidance", [])),
                          ("Policy context", c.get("policy", [])), ("Risk", c.get("risks", [])),

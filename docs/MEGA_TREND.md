@@ -22,6 +22,12 @@ Workflows 01/02/03/05 do not send Telegram messages. The 02 and 03 paths share t
 - The stored history is an as-observed **company** history, not a record of personal viewing. Fresh headlines are leads unless supported by a filing. AI-assisted answers distinguish causal hypotheses from verified facts and label deterministic fallback.
 - The legacy Cloudflare Worker will not gain these commands until the reviewed branch is merged and deployed. Verify the existing Worker, correct Supabase bindings, and a successful deploy before running the documented smoke test. Do not run a production test or generate live activation keys in CI.
 
+## Pharma research
+
+The Pharma comparison groups current watchlist names into CRDMO, CDMO and CMO. It uses the existing watchlist and public research notes without importing any private attachments. Revenue-generating and still-building niches are distinct qualitative notes; they are not a forecast or independently verified commercial status. Earlier growth notes are dated and labeled unverified. Source-backed management guidance, if available, stays separate. P/E from nonpositive EPS is not meaningful. Promoter, foreign institutions, domestic institutions and mutual funds stay distinct; disclosed pledge and large holder changes are flagged without inferring their cause.
+
+Merging the code does not deploy the Telegram Worker. Cloudflare deployment is manual from main after review; missing deployment credentials fail the workflow rather than yielding a misleading green check.
+
 ## Local verification
 
 ```sh

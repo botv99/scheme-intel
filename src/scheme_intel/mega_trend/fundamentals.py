@@ -103,18 +103,22 @@ def normalize_financials(
 
 
 def add_comparables(companies: dict[str, dict], min_peers: int = 2) -> None:
-    """Compare same-industry tracked companies, not a synthetic industry-wide multiple."""
+    """Use Pharma business models where known; otherwise use reported industry."""
     for key, company in companies.items():
+        group = (company.get("pharma_profile") or {}).get("segment")
         industry = company.get("industry")
         valid = []
         as_of = company["market"].get("as_of")
-        if industry and as_of:
+        if (group or industry) and as_of:
             for other_key, other in companies.items():
                 pe = number(other["fundamentals"].get("trailing_pe"))
-                if other_key != key and other.get("industry") == industry and other["market"].get("as_of") == as_of and pe and pe > 0:
+                other_group = (other.get("pharma_profile") or {}).get("segment")
+                matches = group == other_group if group else industry == other.get("industry") and not other_group
+                if other_key != key and matches and other["market"].get("as_of") == as_of and pe and pe > 0:
                     valid.append({"symbol": other["symbol"], "trailing_pe": pe})
         fund = company["fundamentals"]
         fund["peers"] = valid
+        fund["peer_basis"] = f"Tracked {group} peers" if group else "Tracked same-industry peers"
         if len(valid) >= min_peers:
             fair = round(median(p["trailing_pe"] for p in valid), 2)
             fund["peer_median_pe"] = fair

@@ -142,7 +142,9 @@ export function filterSnapshotForUser(snapshot, allowedSchemeIds, isAdmin = fals
     if (!schemes.length) return [];
     const visible = (entries) => Array.isArray(entries) ? entries.filter((item) =>
       !item?.scheme_id || (typeof item.scheme_id === "string" && allowedSet.has(item.scheme_id.trim().toLowerCase()))) : entries;
-    return [[key, { ...comp, schemes, news: visible(comp.news), sources: visible(comp.sources),
+    const { pharma_profile: profile, ...shared } = comp;
+    const pharmaProfile = profile && allowedSet.has(profile.scheme_id) ? { pharma_profile: profile } : {};
+    return [[key, { ...shared, ...pharmaProfile, schemes, news: visible(comp.news), sources: visible(comp.sources),
       risks: visible(comp.risks), guidance: visible(comp.guidance),
       policy: visible(comp.policy), events: visible(comp.events), shareholding: visible(comp.shareholding),
       delivery: visible(comp.delivery), bulk_deals: visible(comp.bulk_deals), catalysts: visible(comp.catalysts) }]];

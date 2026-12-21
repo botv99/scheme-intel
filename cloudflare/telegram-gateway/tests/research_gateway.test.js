@@ -146,3 +146,25 @@ test("research commands resolve dynamically without trade calls", async () => {
   const empty = renderResearchSection({ research_companies: {} }, "example_theme", "timeline", false);
   assert.match(empty, /No dated source-linked entries/);
 });
+
+test("Pharma cards separate modality maturity, guidance source, and holder types", async () => {
+  const { renderResearchCard, renderResearchSection } = await import("../src/research.js");
+  const pharma = {
+    symbol: "EXAMPLE.NS", name: "Example Pharma", schemes: [{ id: "pharma_cdmo" }],
+    fundamentals: { trailing_pe: null, ttm_eps: -1, peer_basis: "Tracked CDMO peers" },
+    pharma_profile: { segment: "CDMO", earning_modalities: ["ADC"], building_modalities: ["Oligo"],
+      historical_guidance_note: "20% volume", source: "https://example.org/note" },
+    shareholding: [{ date: "2026-09-30", fii_pct: 0, promoter_pct: 33, mutual_fund_pct: 10,
+      qoq_pp: { promoter_pct: -4 } }],
+  };
+  const card = renderResearchCard(pharma);
+  assert.match(card, /Revenue-generating niches: ADC/);
+  assert.match(card, /Building \/ not yet established: Oligo/);
+  assert.match(card, /not current or issuer-verified/);
+  assert.match(card, /not meaningful when trailing earnings per share are zero or negative/);
+  assert.match(card, /Mutual funds 10%/);
+  assert.match(card, /DII Not available/);
+  const group = renderResearchSection({ research_companies: { EXAMPLE: pharma } }, "pharma_cdmo", "rank", false);
+  assert.match(group, /\*CDMO\*/);
+  assert.match(group, /missing data is not a low score/);
+});

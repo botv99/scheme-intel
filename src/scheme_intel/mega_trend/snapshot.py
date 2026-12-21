@@ -17,6 +17,7 @@ from ..schemes.registry import SchemeRegistry
 from .catalysts import company_catalysts
 from .fundamentals import add_comparables, change, fiscal_date, normalize_financials, number, quality_view, ratio, scenario_bands
 from .provider import YahooResearchProvider
+from .pharma import SCHEME_ID as PHARMA_ID, ownership_flags, profile_from_memory
 
 ROOT = Path(__file__).resolve().parents[3]
 logger = logging.getLogger(__name__)
@@ -156,14 +157,20 @@ def build_snapshot(schemes, ingested, provider, *, as_of: datetime, previous=Non
         themes[scheme.id] = {"scheme_id": scheme.id, "name": scheme.name, "description": scheme.description,
                              "watchlist_count": len(scheme.watchlist), "last_update": as_of.isoformat(),
                              "important_sources": [s.name for s in scheme.sources if s.enabled][:8]}
+        knowledge = scheme.structured_knowledge if scheme.id == PHARMA_ID else {}
+        profile_rows = {str(row.get("symbol", "")).upper(): row for row in knowledge.get("stocks", [])}
         for stock in scheme.watchlist:
             symbol = stock.symbol.upper()
             c = universe.setdefault(symbol, {"symbol": symbol, "name": stock.name, "aliases": [], "sectors": [], "schemes": []})
             c["aliases"] = list(dict.fromkeys(c["aliases"] + stock.aliases))
             c.setdefault("screener_id", stock.screener_id)
             c["sectors"] = list(dict.fromkeys(c["sectors"] + stock.sectors))
+            profile = profile_from_memory(profile_rows.get(symbol, {}), knowledge.get("last_updated"))
+            if profile:
+                c["pharma_profile"] = profile
             c["schemes"].append({"id": scheme.id, "name": scheme.name, "relationship": stock.relationship_type,
-                                 "rationale": stock.rationale, "evidence_url": url(stock.source), "evidence_date": stock.last_verified})
+                                 "rationale": f"Tracked in the {profile['segment']} segment" if profile else stock.rationale,
+                                 "evidence_url": url(stock.source), "evidence_date": stock.last_verified})
     if not universe:
         raise ValueError("No enabled research watchlist is configured")
     prices = {str(r.get("symbol") or "").upper(): r for r in ingested.get("prices", [])}
@@ -195,7 +202,7 @@ def build_snapshot(schemes, ingested, provider, *, as_of: datetime, previous=Non
         delivery_rows = dated_entries(notes.get("delivery") or ([delivery] if delivery else []), today, 1)
         if len(holdings) >= 2 and 75 <= (fiscal_date(holdings[0]["date"]) - fiscal_date(holdings[1]["date"])).days <= 108:
             latest, last = holdings[:2]
-            holdings[0] = {**latest, "qoq_pp": {k: round(a - b, 2) for k in ("promoter_pct", "fii_pct", "dii_pct", "pledge_pct")
+            holdings[0] = {**latest, "qoq_pp": {k: round(a - b, 2) for k in ("promoter_pct", "fii_pct", "dii_pct", "mutual_fund_pct", "pledge_pct")
                                               if (a := number(latest.get(k))) is not None and (b := number(last.get(k))) is not None}}
         c.update({"sector": source.get("sector") or (c["sectors"][0] if c["sectors"] else None),
                   "industry": source.get("industry"), "business": source.get("business"), "market": m,
@@ -210,6 +217,7 @@ def build_snapshot(schemes, ingested, provider, *, as_of: datetime, previous=Non
         previous_company = previous.get("research_companies", {}).get(symbol, {})
         c["memory"] = observation_memory(c, previous_company.get("memory", {}).get("observations", []), today)
         c["catalysts"] = company_catalysts(c, c["news"], previous_company.get("catalysts", []), as_of)
+        c["ownership_flags"] = ownership_flags(holdings)
         c["quality"] = quality_view(symbol, f)
         scenario = dated_entries([notes.get("scenarios")], today, 1)
         c["scenarios"] = scenario_bands(m.get("price"), f, c["quality"], scenario[0]) if scenario and m["status"] == "AVAILABLE" else {}

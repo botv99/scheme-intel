@@ -148,3 +148,40 @@ def test_market_flows_csv_is_date_scoped_and_market_wide():
     assert len(out) == 1
     assert out[0]["fii_net_crore"] == -1200.5 and out[0]["dii_net_crore"] == 1230
     assert "symbol" not in out[0]
+
+
+def test_pharma_profile_distinguishes_earning_from_building_and_omits_old_metrics():
+    from scheme_intel.mega_trend.pharma import profile_from_memory, ownership_flags
+
+    profile = profile_from_memory({"segment": "CDMO", "niches_detail": "1E: ADC; 2B: ADC, Biologics",
+                                   "guidance": "20% volume (2yr)", "ttm_pe": 300, "roce_pct": 20}, "2026-12-20")
+    assert profile["segment"] == "CDMO" and profile["earning_modalities"] == ["ADC"]
+    assert profile["building_modalities"] == ["Biologics"] and "ttm_pe" not in profile
+    assert profile["historical_guidance_note"] == "20% volume (2yr)"
+    assert profile["classification"] == "prior_research_note_not_issuer_verified"
+    flags = ownership_flags([{"date": "2026-09-30", "qoq_pp": {"promoter_pct": -3.2}, "pledge_pct": 31.0}])
+    assert [flag["unit"] for flag in flags] == ["% of promoter holdings", "pp"]
+    assert ownership_flags([{}]) == []
+
+
+def test_comparable_subsegments_not_pooled_and_missing_pe_not_ranked():
+    from scheme_intel.mega_trend.fundamentals import add_comparables
+
+    def row(symbol, segment, pe):
+        return {"symbol": symbol, "pharma_profile": {"segment": segment}, "industry": "Pharma",
+                "market": {"as_of": "2026-12-18"}, "fundamentals": {"trailing_pe": pe, "peer_median_pe": None}}
+
+    rows = {"A": row("A", "CDMO", 10), "B": row("B", "CDMO", 20),
+            "C": row("C", "CDMO", 30), "X": row("X", "CMO", 40), "Y": row("Y", "CDMO", None)}
+    add_comparables(rows)
+    assert rows["A"]["fundamentals"]["peer_median_pe"] == 25
+    assert rows["A"]["fundamentals"]["peer_basis"] == "Tracked CDMO peers"
+    assert {peer["symbol"] for peer in rows["A"]["fundamentals"]["peers"]} == {"B", "C"}
+    assert rows["X"]["fundamentals"]["peer_median_pe"] is None
+
+
+def test_deploy_is_manual_and_fails_closed():
+    workflow = yaml.load(Path(".github/workflows/deploy-cloudflare-worker.yml").read_text(), Loader=yaml.BaseLoader)
+    assert set(workflow["on"]) == {"workflow_dispatch"}
+    assert "refs/heads/main" in workflow["jobs"]["deploy"]["if"]
+    assert "exit 1" in next(step["run"] for step in workflow["jobs"]["deploy"]["steps"] if "run" in step)

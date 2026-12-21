@@ -51,6 +51,8 @@ export function renderResearchCard(company, { valuationOnly = false, stale = fal
     `ROCE: ${amount(fin.roce, "%")} | ROE: ${amount(fin.roe, "%")}`,
   ];
   if (company.industry) m.push(`Industry: ${label(company.industry)}`);
+  if (fin.ttm_eps != null && fin.ttm_eps <= 0) m.push("Trailing P/E is not meaningful when trailing earnings per share are zero or negative.");
+  if (fin.peer_basis) m.push(`Peer group: ${label(fin.peer_basis)}`);
   if (fin.relative_valuation) m.push(`Relative valuation: ${label(fin.relative_valuation)}`);
   if (company.quality) m.push(`Business quality: ${amount(company.quality.score, "/10")} (${amount(company.quality.coverage_pct, "%")} coverage)`);
   const q = array(fin.quarterly).slice(0, 3);
@@ -73,7 +75,17 @@ export function renderResearchCard(company, { valuationOnly = false, stale = fal
   const current = q[0];
   if (current) m.push(`QoQ / YoY: revenue ${signed(current.qoq?.revenue, "%")} / ${signed(current.yoy?.revenue, "%")}; EBITDA ${signed(current.qoq?.ebitda, "%")} / ${signed(current.yoy?.ebitda, "%")}; PAT ${signed(current.qoq?.pat, "%")} / ${signed(current.yoy?.pat, "%")}`);
   const positions = array(company.shareholding)[0];
-  if (positions) m.push(`Shareholding (${label(positions.date)}): FII/FPI ${amount(positions.fii_pct, "%")}, DII ${amount(positions.dii_pct, "%")}; promoter ${amount(positions.promoter_pct, "%")}`);
+  if (positions) {
+    const snap = (field, name) => {
+      const shift = positions.qoq_pp?.[field];
+      return `${name} ${amount(positions[field], "%")}${finite(shift) ? " (" + signed(shift, " pp QoQ") + ")" : ""}`;
+    };
+    m.push(`Shareholding (${cite(positions.url, positions.date || "undated")}): ${snap("promoter_pct", "Promoter")} | ${snap("fii_pct", "FII/FPI")} | ${snap("dii_pct", "DII")} | ${snap("mutual_fund_pct", "Mutual funds")}`);
+    if (finite(positions.pledge_pct)) m.push(`Promoter pledge: ${snap("pledge_pct", "pledged portion")}`);
+    for (const flag of array(company.ownership_flags).slice(0, 2)) {
+      m.push(`⚠ ${cite(flag.url, flag.kind)}: ${signed(flag.value, " " + label(flag.unit))}`);
+    }
+  }
   const delivery = array(company.delivery)[0];
   if (delivery) m.push(`NSE delivery (${label(delivery.date)}): ${amount(delivery.delivery_pct, "%")} (not FII/DII activity)`);
   const scenarios = Object.entries(company.scenarios || {}).filter(([key, item]) => ["bear", "base", "bull"].includes(key) && finite(item?.pct_from_observed_price));
@@ -82,6 +94,16 @@ export function renderResearchCard(company, { valuationOnly = false, stale = fal
     for (const [key, row] of scenarios) m.push(`• ${key}: ${signed(row.pct_from_observed_price, "%")} (${amount(row.horizon_months)}m, EPS ${signed(row.eps_growth_pct, "%")}, P/E ${amount(row.assumed_pe, "×")})`);
   }
   if (!valuationOnly) {
+    const pharma = company.pharma_profile;
+    if (pharma) {
+      m.push("", `*Pharma business model: ${label(pharma.segment)}*`);
+      m.push(`Revenue-generating niches: ${label(array(pharma.earning_modalities).join(", ") || "Not mapped")}`);
+      m.push(`Building / not yet established: ${label(array(pharma.building_modalities).join(", ") || "Not mapped")}`);
+      if (pharma.capability_note) m.push(`Business focus: ${label(pharma.capability_note)}`);
+      if (pharma.historical_guidance_note) m.push(`Prior research growth note (not current or issuer-verified): ${label(pharma.historical_guidance_note)}`);
+      if (pharma.watch_condition) m.push(`What to verify next: ${label(pharma.watch_condition, 170)}`);
+      m.push(cite(pharma.source, `Prior research notes · ${pharma.updated_on || "undated"}`));
+    }
     const thesis = company.thesis || {};
     m.push("", "*Why it’s on the watchlist*",
       `Thesis: ${label(thesis.state || "Not assessed")}${thesis.summary ? " · " + label(thesis.summary, 210) : ""}`);
@@ -98,10 +120,6 @@ export function renderResearchCard(company, { valuationOnly = false, stale = fal
     if (policy) m.push(`Policy: ${cite(policy.url, policy.title || policy.summary)}`);
     const event = array(company.events).find((row) => row?.title || row?.summary);
     if (event) m.push(`Event: ${cite(event.url, event.title || event.summary)}`);
-    const holders = array(company.shareholding)[0];
-    if (holders && [holders.promoter_pct, holders.fii_pct, holders.dii_pct].some(finite)) {
-      m.push(`Shareholding (${label(holders.date || "undated")}): Promoter ${amount(holders.promoter_pct, "%")} | FII ${amount(holders.fii_pct, "%")} | DII ${amount(holders.dii_pct, "%")}`);
-    }
     const schemes = array(company.schemes).slice(0, 3);
     for (const scheme of schemes) {
       if (!scheme) continue;
@@ -154,10 +172,20 @@ export function renderResearchSection(snapshot, schemeId, section, stale) {
   const lines = [`*${names[section]} · ${label(schemeId)}*`];
   if (stale) lines.push("⚠️ Snapshot is stale.");
   if (section === "rank") {
-    const ranked = companies.filter((c) => finite(c.quality?.score)).sort((a, b) => b.quality.score - a.quality.score);
-    for (const c of ranked.slice(0, 10)) lines.push(`• ${label(ticker(c.symbol))}: ${amount(c.quality.score, "/10")} quality · ${amount(c.fundamentals?.trailing_pe, "×")} trailing P/E`);
-    if (!ranked.length) lines.push("No companies meet the research coverage threshold.");
-    else lines.push("Quality is based on available fundamentals, not expected price performance.");
+    const sorted = (rows) => [...rows].sort((a, b) => (b.quality?.score ?? -1) - (a.quality?.score ?? -1));
+    const display = (c) => `• ${label(ticker(c.symbol))}: ${amount(c.quality?.score, "/10")} quality · ${amount(c.fundamentals?.trailing_pe, "×")} trailing P/E`;
+    if (schemeId === "pharma_cdmo") {
+      for (const segment of ["CRDMO", "CDMO", "CMO", "Unclassified"]) {
+        const peers = companies.filter((c) => (c.pharma_profile?.segment || "Unclassified") === segment);
+        if (peers.length) lines.push(`*${segment}*`, ...sorted(peers).map(display));
+      }
+      if (companies.length) lines.push("Grouped by business model. Quality and valuation are separate; missing data is not a low score.");
+    } else {
+      const ranked = sorted(companies.filter((c) => finite(c.quality?.score)));
+      for (const c of ranked.slice(0, 10)) lines.push(display(c));
+      if (!ranked.length) lines.push("No companies meet the research coverage threshold.");
+      else lines.push("Quality is based on available fundamentals, not expected price performance.");
+    }
     return lines.join("\n");
   }
   const entries = companies.flatMap((c) => array(section === "news" ? c.news : [...array(c.events), ...array(c.policy)]).map((r) => ({

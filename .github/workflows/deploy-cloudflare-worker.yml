@@ -1,11 +1,7 @@
 name: Deploy Cloudflare Worker
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "cloudflare/telegram-gateway/**"
+  # Keep a code merge separate from switching the live Telegram bot.
   workflow_dispatch:
 
 permissions:
@@ -14,23 +10,23 @@ permissions:
 jobs:
   deploy:
     name: Deploy Telegram Gateway Worker
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Check Cloudflare Credentials
-        id: check_creds
+        env:
+          CF_DEPLOY_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_DEPLOY_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          if [ -z "${{ secrets.CLOUDFLARE_API_TOKEN }}" ]; then
-            echo "CLOUDFLARE_API_TOKEN is not configured in GitHub Secrets. Skipping automated deploy."
-            echo "skipped=true" >> $GITHUB_OUTPUT
-          else
-            echo "skipped=false" >> $GITHUB_OUTPUT
+          if [ -z "$CF_DEPLOY_TOKEN" ] || [ -z "$CF_DEPLOY_ACCOUNT" ]; then
+            echo "::error::Cloudflare deployment token and account ID must be configured."
+            exit 1
           fi
 
       - name: Deploy to Cloudflare Workers
-        if: steps.check_creds.outputs.skipped == 'false'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
