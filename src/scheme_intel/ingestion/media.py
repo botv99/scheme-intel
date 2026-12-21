@@ -120,7 +120,7 @@ def _media_article(article: Article, aliases: list[str]) -> MediaArticle | None:
     )
 
 
-def fetch_rss(name: str, url: str, timeout: int = 20) -> list[Article]:
+def fetch_rss(name: str, url: str, timeout: int | tuple[int, int] = 20) -> list[Article]:
     """Read RSS over normal HTTP. A rejected or malformed response is not an empty feed."""
     response = requests.get(url, timeout=timeout, headers={"User-Agent": "scheme-intel/0.4"})
     response.raise_for_status()

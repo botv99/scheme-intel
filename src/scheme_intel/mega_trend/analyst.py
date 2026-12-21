@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field, ValidationError
 
 from ..schemes.models import SchemeConfig, SchemeStock
 from .evidence import (COMPANY_NEWS_DAYS, INDIA_TIME, attribute, canonical_url as url, carry_evidence, contains, normal)
+from .assessment import assessment_facts, pulse_fact
 from .fundamentals import add_comparables, fiscal_date
 
 logger = logging.getLogger(__name__)
@@ -43,7 +44,7 @@ def scoped_companies(companies: dict, allowed, scheme_id: str | None = None) -> 
             profile = company.get("pharma_profile")
             if profile and profile.get("scheme_id") not in allow:
                 result[symbol].pop("pharma_profile", None)
-            for name in ("policy", "guidance", "events", "risks", "news", "sources", "shareholding", "delivery", "bulk_deals", "catalysts", "sector_lenses", "guidance_disclosures", "sector_metrics"):
+            for name in ("policy", "guidance", "events", "risks", "news", "sources", "shareholding", "delivery", "bulk_deals", "catalysts", "sector_lenses", "guidance_disclosures", "sector_metrics", "filing_calendar"):
                 result[symbol][name] = [r for r in company.get(name, []) if isinstance(r, dict)
                                        and (not r.get("scheme_id") or str(r["scheme_id"]).lower() in allow)]
     for company in result.values():
@@ -280,10 +281,18 @@ def _theme_facts(scheme: dict | None, today, excluded=None) -> list[dict]:
             for row in linked if row["url"] not in (excluded or set())]
 
 
-_TRADE_DIRECTIVE = re.compile(r"\b(?:buy|sell|accumulate|short|trim|book profit|enter|exit)\b.{0,12}(?:at\b|now\b|above\b|below\b|shares?\b)|\b(?:stop[ -]?loss|price target|target price|guaranteed return)\b", re.I)
+_TRADE_DIRECTIVE = re.compile(r"\b(?:buy|sell|accumulate|short|trim|book profit|enter|exit)\b.{0,12}(?:at\b|now\b|above\b|below\b|shares?\b)|\b(?:stop[ -]?loss|price target|target price|guaranteed return|buy today|sell today|best time to (?:buy|sell|enter))\b", re.I)
 
 
 _SCENARIO_STYLE = re.compile(r"\b(?:bull(?:ish)?|bear(?:ish)?|base)[ -]+(?:case|scenario)\b|\b(?:bull\s*/\s*base\s*/\s*bear|upside target|downside target)\b", re.I)
+
+
+_STATED_METRIC = re.compile(r"(?<![\w.])([+−-]?\d[\d,]*(?:\.\d+)?)\s*(%|pp\b|[×x]\b|×)", re.I)
+
+
+def _numeric_claims(text):
+    return {(float(value.replace(",", "").replace("−", "-")), "x" if unit in ("x", "×") else unit.lower())
+            for value, unit in _STATED_METRIC.findall(text)}
 
 
 def _synthesize(provider, query: str, facts: list[dict]) -> Synthesis | None:
@@ -300,6 +309,9 @@ def _synthesize(provider, query: str, facts: list[dict]) -> Synthesis | None:
                 "from guidance, and market-wide flows from quarterly stock-specific holding changes. "
                 "Dated retained data is not newly refreshed. Never treat a checklist, document title, "
                 "historical growth or an unverified or expired note as current guidance. "
+                "A relative P/E gap is not a discount to intrinsic value or forecast return. "
+                "For timing use only review triggers, not entries. For dated catalysts explicitly distinguish "
+                "official schedule (subject to revision) from unconfirmed leads. A watchlist sample is not a sector index. "
                 "A theme-wide policy item does not establish an issuer's eligibility, contract, or financial effect. "
                 "An aggregator headline is a lead, not a filing. Do not cite a missed topic as proof it did not happen. "
                 "Do not write bull/base/bear cases, scenarios, trade recommendations, price targets, entries or stop losses. "
@@ -314,6 +326,9 @@ def _synthesize(provider, query: str, facts: list[dict]) -> Synthesis | None:
                 continue
             if (any(i < 1 or i > len(facts) for i in item.evidence_ids) or _TRADE_DIRECTIVE.search(item.text)
                     or _SCENARIO_STYLE.search(item.text) or "http" in item.text.lower()):
+                return None
+            observed = set().union(*(_numeric_claims(str(facts[i-1].get("text") or "")) for i in item.evidence_ids))
+            if not _numeric_claims(item.text) <= observed:
                 return None
         return result
     except (ValidationError, ValueError, AttributeError, RuntimeError):
@@ -357,27 +372,56 @@ def _memory_fallback(facts: list[dict], freshness: str) -> list[str]:
                          if freshness == "READY" else "Coverage is incomplete or stale; this does not mean no news occurred.")
         for fact in matches[:2]:
             lines.append(f"• {fact['date']} · {_clean(fact['text'])}\n{fact['url']}")
-    for fact in [r for r in facts if r["kind"].startswith("Theme policy")][:2]:
+    for fact in [r for r in facts if r["kind"].startswith(("Theme policy", "Sector reporting"))][:2]:
         lines.append(f"Theme context, not a company award: {_clean(fact['text'])}\n{fact['url']}")
     return lines
 
 
+def _publisher_research(scheme, today, lookup):
+    sid = (scheme or {}).get("scheme_id")
+    if not lookup or not sid:
+        return scheme, [], None
+    try:
+        rows, health = lookup(sid, today)
+        rows = [row for row in rows if row.get("scheme_id") == sid]
+        _, live_theme = attribute(rows, [SchemeConfig(id=sid, name=scheme.get("name") or sid)], today)
+        theme = {**scheme, "policy_news": carry_evidence(
+            scheme.get("policy_news", []), live_theme.get(sid), as_of=today, max_age=30, allowed_schemes={sid}, limit=24)}
+        healthy = sum(r.get("status") in {"OK", "FILTERED_EMPTY", "EMPTY"} for r in health)
+        coverage = f"Publisher check: {healthy}/{len(health)} feeds responded." if health else None
+        # A sector headline enters issuer research only if the normal exact-issuer
+        # screen independently attributes it; sector policy is still separate.
+        candidates = [{**row, "source_type": "PUBLISHER_RSS", "event_type": "DISCOVERY_LEAD"}
+                      for row in rows]
+        return theme, candidates, coverage
+    except Exception as exc:
+        logger.warning("Fresh sector publisher lookup unavailable (%s)", type(exc).__name__)
+        return scheme, [], "Fresh publisher check was unavailable."
+
+
 def answer_question(query, companies, *, provider, explicit=None, market_flows=None, fresh_lookup=fetch_fresh_news,
-                    now=None, scheme=None) -> str:
+                    now=None, scheme=None, publisher_lookup=None) -> str:
     today = (now or datetime.now(timezone.utc)).astimezone(INDIA_TIME).date()
     selected = _pick_rows(companies, query, explicit)
+    if not selected and explicit:
+        return "That ticker is not available on your authorized watchlist."
+    scheme, publisher_candidates, publisher_coverage = _publisher_research(scheme, today, publisher_lookup)
     if not selected:
-        if explicit:
-            return "That ticker is not available on your authorized watchlist."
         contextual = _theme_facts(scheme, today)
-        if contextual:
+        pulse = pulse_fact(companies, today)
+        if scheme and (contextual or pulse.get("url")):
             lines = [f"*{_clean(scheme.get('name') or scheme['scheme_id'])} · Sector & policy research*",
-                     "Theme developments are not proof of a company-specific benefit."]
+                     "Theme developments are not proof of a company-specific benefit.", pulse["text"]]
+            if publisher_coverage:
+                lines.append(publisher_coverage)
+            if not contextual:
+                lines.append("No source-linked sector or policy items were available.")
+            contextual = [pulse, *contextual]
             synthesis = _synthesize(provider, query, contextual)
             if synthesis:
                 lines.extend(_render_cited(synthesis, contextual))
             else:
-                lines.extend(f"• {r['date']} · {_clean(r['text'])}\n{r['url']}" for r in contextual[:4])
+                lines.extend(f"• {r['date']} · {_clean(r['text'])}\n{r['url']}" for r in contextual[1:5])
             return "\n".join(lines)[:3500]
         freshness = str((scheme or {}).get("intake_status") or "UNKNOWN")
         return ("No source-linked sector or policy evidence is available for the selected theme. "
@@ -386,11 +430,13 @@ def answer_question(query, companies, *, provider, explicit=None, market_flows=N
     responses = []
     for company in selected:
         try:
-            fresh = fresh_lookup(company)
+            fresh = [] if _scoped_fresh(publisher_candidates, company, today) else fresh_lookup(company)
         except Exception as exc:
             logger.warning("Fresh Mega Trend headlines unavailable (%s)", type(exc).__name__)
             fresh = None
-        facts = _facts(company, fresh, today, scheme, query)
+        facts = _facts(company, [*(fresh or []), *publisher_candidates], today, scheme, query)
+        assessment = assessment_facts(company, companies, today, (scheme or {}).get("scheme_id"))
+        facts = [*assessment, *facts]
         if market_flows:
             flow = market_flows[0]
             if url(flow.get("url")):
@@ -399,10 +445,21 @@ def answer_question(query, companies, *, provider, explicit=None, market_flows=N
                               f"DII {_metric(flow.get('dii_net_crore'), ' cr')}."})
         observed = str(company.get("news_status") or "UNKNOWN")
         lines = [f"*{_clean(company['name'])} ({_clean(company['symbol'])})*"]
+        if publisher_coverage:
+            lines.append(publisher_coverage)
         if observed != "READY" or fresh is None:
             lines.append("Coverage: " + ("fresh lookup unavailable; " if fresh is None else "")
                          + f"stored intake {_clean(observed).lower()}. Missing items do not prove nothing happened.")
+        if re.search(r"\b(valu\w*|cheap|discount|expensive|position|timing|catalyst\w*|when|sector|research)\b", query, re.I):
+            lines.extend(f"• {fact['kind']}: {_clean(fact['text'])}" + (f"\n{fact['url']}" if fact.get("url") and fact["kind"].startswith("Review trigger") else "")
+                         for fact in assessment[:5] if fact["kind"] in
+                         {"Valuation assessment", "Watchlist performance", "Review trigger, not a trade signal"})
+        if re.search(r"\b(catalyst\w*|upcoming|when|timing|position|timeline)\b", query, re.I):
+            for fact in [r for r in assessment if r["kind"] in {"Officially scheduled checkpoint", "Unconfirmed catalyst date"}][:3]:
+                lines.append(f"• {fact['kind']} · {fact['date']}: {_clean(fact['text'])}\n{fact['url']}")
         synthesis = _synthesize(provider, query, facts)
+        if not synthesis and not re.search(r"\b(valu\w*|cheap|discount|expensive|position|timing|catalyst\w*|when|sector|research)\b", query, re.I):
+            lines.extend("• " + _clean(r["text"]) for r in assessment[:2])
         lines.extend(_render_cited(synthesis, facts) if synthesis else _memory_fallback(facts, observed))
         responses.append("\n".join(lines))
     # Preserve complete lines (especially URLs) for the Telegram message limit.

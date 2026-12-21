@@ -97,3 +97,32 @@ company-specific guidance and operational KPIs, e.g. realised vs announced CBG c
 deepwater project awards and milestones, and CDMO lines with revenue vs projects in development.
 The Pharma matrix supplies the desired fields; it is not copied into this public repository.
 Do not commit private files or market-data content you are not entitled to publish.
+
+### On-demand research: numbers, evidence, next checkpoint
+
+For an authorized Telegram research query, the service resolves the exact ticker and theme, then
+re-checks two public publisher feeds for that theme at request time. Publisher hits still go
+through date, publisher and issuer checks; a sector story is not proof of company impact.
+A separate ticker headline lookup is only a lead. The answer identifies live source failures and
+uses dated memory when a provider is unavailable. There is no daily Telegram push.
+
+The research calculation compares current positive TTM P/E with matched peers and the ticker's
+own observed median, when enough fresh, comparable evidence exists. For example, 12× against
+15× is 20% below that benchmark, not 20% below intrinsic value or an expected price gain.
+It flags depressed earnings, weak cash conversion or thin quality coverage as reasons to check
+the apparent discount. It does not assign a fair value based on one multiple.
+
+Market context uses the median return of covered watchlist stocks vs Nifty 50 over matched trading
+sessions (1, 21 and 63, when coverage permits), with breadth and sample size. The subject stock
+is excluded from its watchlist benchmark. This is a watchlist sample, not a tradable sector index.
+Large relative moves are flagged, not attributed to a headline without evidence.
+
+Upcoming catalysts separate official dated issuer/exchange schedules from unconfirmed leads.
+An explicit board meeting date on a linked structured issuer filing can seed the calendar;
+a publication date never substitutes for a meeting date. A notice of postponement or cancellation
+blocks older automatically extracted dates in that theme. The 0–30 day / 31–90 day labels are
+review horizons. The terminal can say what to re-check after a filing or milestone, but does not
+declare a best entry, target, stop or holding period. If no dated catalyst is confirmed, it says so.
+Archived company facts, planned metrics, sector developments, and date-stamped issuer news
+go into optional model synthesis with numbered source references. A deterministic readout remains
+available when fresh lookup, model validation, or the model itself fails.

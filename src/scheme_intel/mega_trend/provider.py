@@ -83,5 +83,5 @@ class YahooResearchProvider:
 
     def benchmark(self) -> dict[str, float]:
         import yfinance as yf
-        history = yf.Ticker("^NSEI").history(period="3mo", auto_adjust=False, timeout=12)
+        history = yf.Ticker("^NSEI").history(period="6mo", auto_adjust=False, timeout=12)
         return {str(k)[:10]: value for k, close in history["Close"].items() if (value := number(close)) and value > 0}

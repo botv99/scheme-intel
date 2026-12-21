@@ -42,7 +42,9 @@ class ComplexQueryEngine:
         self,
         provider_manager: Optional[LLMProviderManager] = None,
         orchestrator: Optional[ResearchOrchestrator] = None,
+        publisher_lookup=None,
     ):
+        self.publisher_lookup = publisher_lookup
         self.provider_manager = provider_manager or LLMProviderManager()
         self.orchestrator = orchestrator or ResearchOrchestrator(provider_manager=self.provider_manager)
 
@@ -72,7 +74,8 @@ class ComplexQueryEngine:
             rows = scoped_companies(snapshot.research_companies, snapshot.scheme_ids, effective_scheme)
             theme = snapshot.schemes.get(effective_scheme)
             return answer_question(query, rows, provider=self.provider_manager, explicit=target_symbol,
-                                   market_flows=snapshot.market_flows, scheme=theme.model_dump() if theme else None)
+                                   market_flows=snapshot.market_flows, scheme=theme.model_dump() if theme else None,
+                                   **({"publisher_lookup": self.publisher_lookup} if self.publisher_lookup else {}))
 
         # 1. Genuine Research Query: Fan out to Research Orchestrator
         if intent == "RESEARCH_REQUEST" or classification in (QueryType.RESEARCH_QUERY, QueryType.DEEP_RESEARCH):

@@ -15,6 +15,7 @@ import yaml
 
 from ..schemes.registry import SchemeRegistry
 from .catalysts import company_catalysts
+from .assessment import exchange_calendar
 from .company_memory import LENSES, disclosure_memory, holding_memory, lift_legacy_memory, sector_metric_memory, statement_memory
 from .evidence import (COMPANY_NEWS_DAYS, INDIA_TIME, POLICY_NEWS_DAYS, attribute, build_intake,
                        carry_evidence, scheme_intake_status, source_kind)
@@ -55,15 +56,20 @@ def market_metrics(raw: dict, benchmark: dict[str, float], as_of: date) -> dict:
     volumes = [v for key in dates[-20:] if (v := number(history[key].get("volume"))) is not None and v >= 0]
     volume = number(raw.get("volume"))
     relative = {}
+    windows = {}
+    if prior_day and day_change is not None and bench_change is not None:
+        windows["1d"] = {"start": prior_day, "stock_pct": day_change, "benchmark_pct": bench_change}
     for label, sessions in (("1m", 21), ("3m", 63)):
         if len(dates) >= sessions:
             start = dates[-sessions]
             lhs, rhs = change(price, closes[start]), change(benchmark.get(date_key), benchmark.get(start))
             relative[label] = round(lhs - rhs, 2) if lhs is not None and rhs is not None else None
+            if lhs is not None and rhs is not None:
+                windows[label] = {"start": start, "stock_pct": lhs, "benchmark_pct": rhs}
     return {
         "as_of": date_key, "price": price, "change_pct": day_change, "benchmark_change_pct": bench_change,
         "relative_change_pp": round(day_change - bench_change, 2) if day_change is not None and bench_change is not None else None,
-        "relative_strength_pp": relative, "volume": volume,
+        "relative_strength_pp": relative, "comparable_windows": windows, "volume": volume,
         "volume_ratio": ratio(volume, mean(volumes)) if len(volumes) == 20 else None,
         "rsi14": number(raw.get("rsi14")), "distance_200dma_pct": change(price, raw.get("dma200")),
         "distance_52w_high_pct": change(price, raw.get("high_52w")),
@@ -81,7 +87,11 @@ def dated_entries(value, as_of: date, limit: int = 6) -> list[dict]:
         stamp = fiscal_date(item.get("date"))
         source = url(item.get("url"))
         if stamp and stamp <= as_of and source:
-            result.append({**item, "date": stamp.isoformat(), "url": source})
+            row = {**item, "date": stamp.isoformat(), "url": source}
+            if "event_date" in row:
+                actual = fiscal_date(row["event_date"])
+                row["event_date"] = actual.isoformat() if actual else None
+            result.append(row)
     return sorted(result, key=lambda r: r["date"], reverse=True)[:limit]
 
 
@@ -232,6 +242,18 @@ def build_snapshot(schemes, ingested, provider, *, as_of: datetime, previous=Non
         card_status = next((state for state in ("UNKNOWN", "STALE", "PARTIAL", "READY") if state in scoped_status), "UNKNOWN")
         prior_catalysts = [r for r in previous_company.get("catalysts", [])
                            if r.get("scheme_id") in memberships and r.get("relevance") == "issuer_named"]
+        # Keep future dates past the seven-day headline window, but discard events
+        # after their calendar date. Revisions in new issuer filings invalidate older auto picks.
+        current_issuer = company_evidence.get(symbol) or []
+        changed = {r.get("scheme_id") for r in current_issuer if r.get("source_kind") == "filing"
+                   and r.get("match_reason") == "exchange issuer symbol"
+                   and re.search(r"\bboard meeting\b", r.get("title", ""), re.I)
+                   and re.search(r"\b(?:cancel\w*|postpon\w*|reschedul\w*|adjourn\w*)\b", r.get("title", ""), re.I)}
+        carried_calendar = [r for r in previous_company.get("filing_calendar", [])
+                            if r.get("scheme_id") in memberships - changed
+                            and (day := fiscal_date(r.get("event_date"))) and day >= today]
+        found_calendar = [r for r in exchange_calendar(current_issuer, today) if r.get("scheme_id") not in changed]
+        filing_calendar = list({(r.get("scheme_id"), r["url"]): r for r in [*carried_calendar, *found_calendar]}.values())[-12:]
         c.update({"sector": source.get("sector") or (c["sectors"][0] if c["sectors"] else None),
                   "industry": source.get("industry") or previous_company.get("industry"),
                   "business": source.get("business") or previous_company.get("business"), "market": m,
@@ -245,7 +267,8 @@ def build_snapshot(schemes, ingested, provider, *, as_of: datetime, previous=Non
                   "coverage_notes": source.get("failures", []) + (["No quarterly financials available"] if not f["quarterly"] else []),
                   "news": news_memory, "news_snapshot_at": intake["generated_at"], "news_status": card_status, "guidance": guidance,
                   "risks": dated_entries(notes.get("risks"), today), "policy": dated_entries(notes.get("policy"), today),
-                  "events": dated_entries(notes.get("events"), today), "shareholding": holdings,
+                  "filing_calendar": filing_calendar,
+                  "events": dated_entries([*(notes.get("events") or []), *filing_calendar], today, 14), "shareholding": holdings,
                   "delivery": delivery_rows,
                   "bulk_deals": [r for r in ingested.get("bulk_deals", []) if str(r.get("symbol", "")).upper() == symbol.split(".")[0]
                                  and (d := fiscal_date(r.get("date"))) and 0 <= (today-d).days < 7 and url(r.get("source_url"))][:5]})

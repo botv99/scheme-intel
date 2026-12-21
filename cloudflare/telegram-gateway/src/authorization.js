@@ -153,7 +153,7 @@ export function filterSnapshotForUser(snapshot, allowedSchemeIds, isAdmin = fals
     const views = Object.fromEntries(Object.entries(comp.peer_views || {}).filter(([sid]) => memberships.has(sid) && allowedSet.has(sid)));
     return [[key, { ...shared, ...pharmaProfile, schemes, news, peer_views: views, sources: visible(comp.sources),
       risks: visible(comp.risks), guidance: visible(comp.guidance),
-      sector_lenses: visible(comp.sector_lenses), sector_metrics: visible(comp.sector_metrics), guidance_disclosures: visible(comp.guidance_disclosures),
+      filing_calendar: visible(comp.filing_calendar), sector_lenses: visible(comp.sector_lenses), sector_metrics: visible(comp.sector_metrics), guidance_disclosures: visible(comp.guidance_disclosures),
       policy: visible(comp.policy), events: visible(comp.events), shareholding: visible(comp.shareholding),
       delivery: visible(comp.delivery), bulk_deals: visible(comp.bulk_deals), catalysts: visible(comp.catalysts) }]];
   }));
@@ -270,7 +270,7 @@ export function scopeCompanyToScheme(company, schemeId, snapshot = null) {
     ...(profile && schemeKey(profile.scheme_id) === sid ? { pharma_profile: profile } : {}),
     schemes: Array.isArray(company.schemes) ? company.schemes.filter((entry) => schemeKey(entry?.id) === sid) : [],
     news: rows(company.news), sources: rows(company.sources), risks: rows(company.risks),
-    guidance: rows(company.guidance), sector_lenses: rows(company.sector_lenses), sector_metrics: rows(company.sector_metrics),
+    guidance: rows(company.guidance), filing_calendar: rows(company.filing_calendar), sector_lenses: rows(company.sector_lenses), sector_metrics: rows(company.sector_metrics),
     guidance_disclosures: rows(company.guidance_disclosures), policy: rows(company.policy), events: rows(company.events),
     shareholding: rows(company.shareholding), delivery: rows(company.delivery),
     bulk_deals: rows(company.bulk_deals), catalysts: rows(company.catalysts),

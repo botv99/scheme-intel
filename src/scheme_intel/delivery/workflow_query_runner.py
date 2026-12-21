@@ -176,7 +176,12 @@ def process_workflow_query(
             return True
 
         # 4. Synthesize Answer
-        engine = query_engine or ComplexQueryEngine()
+        if query_engine:
+            engine = query_engine
+        else:
+            from ..ingestion.sector_news import search_sector_publishers
+
+            engine = ComplexQueryEngine(publisher_lookup=search_sector_publishers if modern else None)
         answer = engine.process_query(
             query=query,
             snapshot=snapshot,
