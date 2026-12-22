@@ -1,7 +1,7 @@
 {
-  "snapshot_id": "MEGA-20261221-165636",
+  "snapshot_id": "MEGA-20261222-032857",
   "schema_version": "2.0",
-  "generated_at": "2026-12-21T16:56:36.378802+00:00",
+  "generated_at": "2026-12-22T03:28:57.262214+00:00",
   "scheme_ids": [
     "gobardhan",
     "samudra_manthan",
@@ -13,7 +13,7 @@
       "name": "GOBARdhan (Galvanizing Organic Bio-Agro Resources Dhan)",
       "description": "Government umbrella initiative covering CBG, Bio-CNG, SATAT, and organic bio-fertilizer commercialization.",
       "watchlist_count": 7,
-      "last_update": "2026-12-21T16:56:36.378802+00:00",
+      "last_update": "2026-12-22T03:28:57.262214+00:00",
       "important_sources": [
         "PIB Ministry of Petroleum & Natural Gas",
         "GOBARdhan Unified Registration Portal",
@@ -312,14 +312,14 @@
         }
       ],
       "intake_status": "PARTIAL",
-      "news_as_of": "2026-12-21T16:55:07.476910+00:00"
+      "news_as_of": "2026-12-22T03:27:41.792263+00:00"
     },
     "samudra_manthan": {
       "scheme_id": "samudra_manthan",
       "name": "Samudra Manthan (National Offshore Exploration Scheme)",
       "description": "Government umbrella initiative covering deepwater and ultra-deepwater oil and gas exploration, OALP block development, seismic surveys, and offshore drilling.",
       "watchlist_count": 4,
-      "last_update": "2026-12-21T16:56:36.378802+00:00",
+      "last_update": "2026-12-22T03:28:57.262214+00:00",
       "important_sources": [
         "Directorate General of Hydrocarbons (DGH)",
         "PIB Ministry of Petroleum & Natural Gas",
@@ -387,14 +387,14 @@
         }
       ],
       "intake_status": "PARTIAL",
-      "news_as_of": "2026-12-21T16:55:07.476910+00:00"
+      "news_as_of": "2026-12-22T03:27:41.792263+00:00"
     },
     "pharma_cdmo": {
       "scheme_id": "pharma_cdmo",
       "name": "Pharma CDMO, CRDMO & CMO",
       "description": "Isolated scheme tracking Indian Pharma CDMO, CRDMO, and CMO companies (8 GREEN active, 6 YELLOW watch, 7 ORANGE excluded) alongside regulatory, capex, trade-deal, and BIOSECURE catalysts.",
       "watchlist_count": 14,
-      "last_update": "2026-12-21T16:56:36.378802+00:00",
+      "last_update": "2026-12-22T03:28:57.262214+00:00",
       "important_sources": [
         "USFDA Warning Letters & Inspections",
         "USFDA Recalls & MedWatch Safety Alerts",
@@ -444,7 +444,7 @@
         }
       ],
       "intake_status": "PARTIAL",
-      "news_as_of": "2026-12-21T16:55:07.476910+00:00",
+      "news_as_of": "2026-12-22T03:27:41.792263+00:00",
       "pharma_cdmo_meta": {
         "scheme_id": "pharma_cdmo",
         "last_updated": "2026-12-20",
@@ -1033,7 +1033,7 @@
       "scheme_id": "gobardhan",
       "scheme_name": "GOBARdhan (Galvanizing Organic Bio-Agro Resources Dhan)",
       "price": 186.5,
-      "change_pct": -1.6,
+      "change_pct": 1.11,
       "updated_at": "2026-12-21",
       "mapping_rationale": "National gas grid operator; mandated CBG offtake under SATAT; setting up 500+ CBG plants.",
       "evidence": []
@@ -2666,7 +2666,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -4240,7 +4240,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -5744,7 +5744,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -7305,7 +7305,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -8932,7 +8932,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -9213,27 +9213,27 @@
       "market": {
         "as_of": "2026-12-21",
         "price": 186.5,
-        "change_pct": -1.6,
+        "change_pct": 1.11,
         "benchmark_change_pct": -0.65,
-        "relative_change_pp": -0.95,
+        "relative_change_pp": 1.76,
         "relative_strength_pp": {
-          "1m": -3.11,
-          "3m": -1.42
+          "1m": -0.43,
+          "3m": 1.57
         },
         "comparable_windows": {
           "1d": {
             "start": "2026-12-18",
-            "stock_pct": -1.6,
+            "stock_pct": 1.11,
             "benchmark_pct": -0.65
           },
           "1m": {
             "start": "2026-11-19",
-            "stock_pct": -2.92,
+            "stock_pct": -0.24,
             "benchmark_pct": 0.19
           },
           "3m": {
             "start": "2026-09-17",
-            "stock_pct": 8.43,
+            "stock_pct": 11.42,
             "benchmark_pct": 9.85
           }
         },
@@ -10555,7 +10555,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -12160,7 +12160,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -13727,7 +13727,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -15324,7 +15324,7 @@
           "relevance": "issuer_named"
         }
       ],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -16958,7 +16958,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [],
       "risks": [],
@@ -18502,7 +18502,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [],
       "risks": [],
@@ -20076,7 +20076,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -21616,7 +21616,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -23228,7 +23228,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -24942,7 +24942,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -26581,7 +26581,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -28282,7 +28282,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -29967,7 +29967,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -31592,7 +31592,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -33244,7 +33244,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -34909,7 +34909,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -35622,18 +35622,18 @@
             "interest_expense": 238500000.0,
             "tax": 375700000.0,
             "depreciation": 312500000.0,
-            "observed_on": "2026-12-21",
+            "observed_on": "2026-12-22",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-21",
-              "pat": "2026-12-21",
-              "diluted_eps": "2026-12-21",
-              "ebit": "2026-12-21",
-              "operating_income": "2026-12-21",
-              "gross_profit": "2026-12-21",
-              "interest_expense": "2026-12-21",
-              "tax": "2026-12-21",
-              "depreciation": "2026-12-21"
+              "revenue": "2026-12-22",
+              "pat": "2026-12-22",
+              "diluted_eps": "2026-12-22",
+              "ebit": "2026-12-22",
+              "operating_income": "2026-12-22",
+              "gross_profit": "2026-12-22",
+              "interest_expense": "2026-12-22",
+              "tax": "2026-12-22",
+              "depreciation": "2026-12-22"
             },
             "source_url": "https://finance.yahoo.com/quote/SENORES.NS/financials/",
             "ebitda_margin_pct": null,
@@ -35683,18 +35683,18 @@
             "interest_expense": 203700000.0,
             "tax": 122300000.0,
             "depreciation": 168400000.0,
-            "observed_on": "2026-12-21",
+            "observed_on": "2026-12-22",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-21",
-              "pat": "2026-12-21",
-              "diluted_eps": "2026-12-21",
-              "ebit": "2026-12-21",
-              "operating_income": "2026-12-21",
-              "gross_profit": "2026-12-21",
-              "interest_expense": "2026-12-21",
-              "tax": "2026-12-21",
-              "depreciation": "2026-12-21"
+              "revenue": "2026-12-22",
+              "pat": "2026-12-22",
+              "diluted_eps": "2026-12-22",
+              "ebit": "2026-12-22",
+              "operating_income": "2026-12-22",
+              "gross_profit": "2026-12-22",
+              "interest_expense": "2026-12-22",
+              "tax": "2026-12-22",
+              "depreciation": "2026-12-22"
             },
             "source_url": "https://finance.yahoo.com/quote/SENORES.NS/financials/",
             "ebitda_margin_pct": null,
@@ -36265,18 +36265,18 @@
             "interest_expense": 238500000.0,
             "tax": 375700000.0,
             "depreciation": 312500000.0,
-            "observed_on": "2026-12-21",
+            "observed_on": "2026-12-22",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-21",
-              "pat": "2026-12-21",
-              "diluted_eps": "2026-12-21",
-              "ebit": "2026-12-21",
-              "operating_income": "2026-12-21",
-              "gross_profit": "2026-12-21",
-              "interest_expense": "2026-12-21",
-              "tax": "2026-12-21",
-              "depreciation": "2026-12-21"
+              "revenue": "2026-12-22",
+              "pat": "2026-12-22",
+              "diluted_eps": "2026-12-22",
+              "ebit": "2026-12-22",
+              "operating_income": "2026-12-22",
+              "gross_profit": "2026-12-22",
+              "interest_expense": "2026-12-22",
+              "tax": "2026-12-22",
+              "depreciation": "2026-12-22"
             },
             "source_url": "https://finance.yahoo.com/quote/SENORES.NS/financials/"
           },
@@ -36291,18 +36291,18 @@
             "interest_expense": 203700000.0,
             "tax": 122300000.0,
             "depreciation": 168400000.0,
-            "observed_on": "2026-12-21",
+            "observed_on": "2026-12-22",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-21",
-              "pat": "2026-12-21",
-              "diluted_eps": "2026-12-21",
-              "ebit": "2026-12-21",
-              "operating_income": "2026-12-21",
-              "gross_profit": "2026-12-21",
-              "interest_expense": "2026-12-21",
-              "tax": "2026-12-21",
-              "depreciation": "2026-12-21"
+              "revenue": "2026-12-22",
+              "pat": "2026-12-22",
+              "diluted_eps": "2026-12-22",
+              "ebit": "2026-12-22",
+              "operating_income": "2026-12-22",
+              "gross_profit": "2026-12-22",
+              "interest_expense": "2026-12-22",
+              "tax": "2026-12-22",
+              "depreciation": "2026-12-22"
             },
             "source_url": "https://finance.yahoo.com/quote/SENORES.NS/financials/"
           },
@@ -36549,7 +36549,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -38169,7 +38169,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -38888,18 +38888,18 @@
             "interest_expense": 48260000.0,
             "tax": 205210000.0,
             "depreciation": 307430000.0,
-            "observed_on": "2026-12-21",
+            "observed_on": "2026-12-22",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-21",
-              "pat": "2026-12-21",
-              "diluted_eps": "2026-12-21",
-              "ebit": "2026-12-21",
-              "operating_income": "2026-12-21",
-              "gross_profit": "2026-12-21",
-              "interest_expense": "2026-12-21",
-              "tax": "2026-12-21",
-              "depreciation": "2026-12-21"
+              "revenue": "2026-12-22",
+              "pat": "2026-12-22",
+              "diluted_eps": "2026-12-22",
+              "ebit": "2026-12-22",
+              "operating_income": "2026-12-22",
+              "gross_profit": "2026-12-22",
+              "interest_expense": "2026-12-22",
+              "tax": "2026-12-22",
+              "depreciation": "2026-12-22"
             },
             "source_url": "https://finance.yahoo.com/quote/WINDLAS.NS/financials/",
             "ebitda_margin_pct": null,
@@ -38949,18 +38949,18 @@
             "interest_expense": 43820000.0,
             "tax": 187640000.0,
             "depreciation": 279850000.0,
-            "observed_on": "2026-12-21",
+            "observed_on": "2026-12-22",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-21",
-              "pat": "2026-12-21",
-              "diluted_eps": "2026-12-21",
-              "ebit": "2026-12-21",
-              "operating_income": "2026-12-21",
-              "gross_profit": "2026-12-21",
-              "interest_expense": "2026-12-21",
-              "tax": "2026-12-21",
-              "depreciation": "2026-12-21"
+              "revenue": "2026-12-22",
+              "pat": "2026-12-22",
+              "diluted_eps": "2026-12-22",
+              "ebit": "2026-12-22",
+              "operating_income": "2026-12-22",
+              "gross_profit": "2026-12-22",
+              "interest_expense": "2026-12-22",
+              "tax": "2026-12-22",
+              "depreciation": "2026-12-22"
             },
             "source_url": "https://finance.yahoo.com/quote/WINDLAS.NS/financials/",
             "ebitda_margin_pct": null,
@@ -39511,18 +39511,18 @@
             "interest_expense": 48260000.0,
             "tax": 205210000.0,
             "depreciation": 307430000.0,
-            "observed_on": "2026-12-21",
+            "observed_on": "2026-12-22",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-21",
-              "pat": "2026-12-21",
-              "diluted_eps": "2026-12-21",
-              "ebit": "2026-12-21",
-              "operating_income": "2026-12-21",
-              "gross_profit": "2026-12-21",
-              "interest_expense": "2026-12-21",
-              "tax": "2026-12-21",
-              "depreciation": "2026-12-21"
+              "revenue": "2026-12-22",
+              "pat": "2026-12-22",
+              "diluted_eps": "2026-12-22",
+              "ebit": "2026-12-22",
+              "operating_income": "2026-12-22",
+              "gross_profit": "2026-12-22",
+              "interest_expense": "2026-12-22",
+              "tax": "2026-12-22",
+              "depreciation": "2026-12-22"
             },
             "source_url": "https://finance.yahoo.com/quote/WINDLAS.NS/financials/"
           },
@@ -39537,18 +39537,18 @@
             "interest_expense": 43820000.0,
             "tax": 187640000.0,
             "depreciation": 279850000.0,
-            "observed_on": "2026-12-21",
+            "observed_on": "2026-12-22",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-21",
-              "pat": "2026-12-21",
-              "diluted_eps": "2026-12-21",
-              "ebit": "2026-12-21",
-              "operating_income": "2026-12-21",
-              "gross_profit": "2026-12-21",
-              "interest_expense": "2026-12-21",
-              "tax": "2026-12-21",
-              "depreciation": "2026-12-21"
+              "revenue": "2026-12-22",
+              "pat": "2026-12-22",
+              "diluted_eps": "2026-12-22",
+              "ebit": "2026-12-22",
+              "operating_income": "2026-12-22",
+              "gross_profit": "2026-12-22",
+              "interest_expense": "2026-12-22",
+              "tax": "2026-12-22",
+              "depreciation": "2026-12-22"
             },
             "source_url": "https://finance.yahoo.com/quote/WINDLAS.NS/financials/"
           },
@@ -39795,7 +39795,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -41393,7 +41393,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-21T16:55:07.476910+00:00",
+      "news_snapshot_at": "2026-12-22T03:27:41.792263+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -41597,7 +41597,7 @@
   "total_companies_monitored": 25,
   "market_flows": [],
   "intake": {
-    "generated_at": "2026-12-21T16:55:07.476910+00:00",
+    "generated_at": "2026-12-22T03:27:41.792263+00:00",
     "stale": false,
     "status": "PARTIAL",
     "age_hours": 0.0,
@@ -41856,6 +41856,7 @@
     "media::https://energy.economictimes.indiatimes.com/rss/oil-and-gas": "OK",
     "media::https://www.business-standard.com/rss/companies-news.rss": "FAILED",
     "media::https://www.offshore-technology.com/feed/": "OK",
+    "media::https://www.business-standard.com/rss/markets-106.rss": "OK",
     "media::https://feeds.reuters.com/reuters/healthNews": "FAILED",
     "media::https://pharma.economictimes.indiatimes.com/rss/pharma-industry": "OK",
     "media::https://pharma.economictimes.indiatimes.com/rss/regulatory-update": "OK",
