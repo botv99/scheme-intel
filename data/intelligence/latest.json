@@ -1,7 +1,7 @@
 {
-  "snapshot_id": "MEGA-20261224-025401",
+  "snapshot_id": "MEGA-20261225-024414",
   "schema_version": "2.0",
-  "generated_at": "2026-12-24T02:54:01.984535+00:00",
+  "generated_at": "2026-12-25T02:44:14.712861+00:00",
   "scheme_ids": [
     "gobardhan",
     "samudra_manthan",
@@ -13,7 +13,7 @@
       "name": "GOBARdhan (Galvanizing Organic Bio-Agro Resources Dhan)",
       "description": "Government umbrella initiative covering CBG, Bio-CNG, SATAT, and organic bio-fertilizer commercialization.",
       "watchlist_count": 7,
-      "last_update": "2026-12-24T02:54:01.984535+00:00",
+      "last_update": "2026-12-25T02:44:14.712861+00:00",
       "important_sources": [
         "PIB Ministry of Petroleum & Natural Gas",
         "GOBARdhan Unified Registration Portal",
@@ -22,6 +22,24 @@
         "Central Public Procurement Portal (tenders)"
       ],
       "policy_news": [
+        {
+          "evidence_id": "n-2aef0ebeca3b8f8b6df6",
+          "title": "101 CBG applications under earlier MNRE programme not eligible for Gobardhan Scheme: Government",
+          "url": "https://bioenergytimes.com/101-cbg-applications-under-earlier-mnre-programme-not-eligible-for-gobardhan-scheme-government/",
+          "date": "2026-12-24",
+          "published_at": "2026-12-24T07:44:20+00:00",
+          "source": "BioEnergy Times: Biogas & CBG",
+          "source_id": "bioenergy-times-cbg",
+          "upstream_event_id": "",
+          "event_type": "SECTOR_NEWS",
+          "geography": "",
+          "source_kind": "editorial",
+          "official": false,
+          "summary": "",
+          "scheme_id": "gobardhan",
+          "match_reason": "sector headline: gobardhan",
+          "relevance": "theme_context_only"
+        },
         {
           "evidence_id": "n-570b053bc501e38e5b0c",
           "title": "BPCL, FACT tie up to market organic manure from Kochi’s Brahmapuram CBG plant",
@@ -33,6 +51,24 @@
           "upstream_event_id": "",
           "event_type": "SECTOR_NEWS",
           "geography": "",
+          "source_kind": "editorial",
+          "official": false,
+          "summary": "",
+          "scheme_id": "gobardhan",
+          "match_reason": "sector headline: cbg plant",
+          "relevance": "theme_context_only"
+        },
+        {
+          "evidence_id": "n-88fb1758da0cf3bd3cb7",
+          "title": "Panki CBG plant to be operational by 2028",
+          "url": "https://cgdindia.net/panki-cbg-plant-to-be-operational-by-2028/",
+          "date": "2026-12-23",
+          "published_at": "2026-12-23T09:05:41+00:00",
+          "source": "CGD India",
+          "source_id": "cgd-india",
+          "upstream_event_id": "",
+          "event_type": "SECTOR_NEWS",
+          "geography": "IN",
           "source_kind": "editorial",
           "official": false,
           "summary": "",
@@ -56,6 +92,24 @@
           "summary": "",
           "scheme_id": "gobardhan",
           "match_reason": "sector headline: biogas",
+          "relevance": "theme_context_only"
+        },
+        {
+          "evidence_id": "n-87aab307dc8e5233e47f",
+          "title": "About 217 CBG plants commissioned as of December 2026",
+          "url": "https://cgdindia.net/about-217-cbg-plants-commissioned-as-of-december-2026/",
+          "date": "2026-12-22",
+          "published_at": "2026-12-22T09:19:44+00:00",
+          "source": "CGD India",
+          "source_id": "cgd-india",
+          "upstream_event_id": "",
+          "event_type": "SECTOR_NEWS",
+          "geography": "IN",
+          "source_kind": "editorial",
+          "official": false,
+          "summary": "",
+          "scheme_id": "gobardhan",
+          "match_reason": "sector headline: cbg plants",
           "relevance": "theme_context_only"
         },
         {
@@ -348,14 +402,14 @@
         }
       ],
       "intake_status": "PARTIAL",
-      "news_as_of": "2026-12-24T02:52:37.986251+00:00"
+      "news_as_of": "2026-12-25T02:43:08.695514+00:00"
     },
     "samudra_manthan": {
       "scheme_id": "samudra_manthan",
       "name": "Samudra Manthan (National Offshore Exploration Scheme)",
       "description": "Government umbrella initiative covering deepwater and ultra-deepwater oil and gas exploration, OALP block development, seismic surveys, and offshore drilling.",
       "watchlist_count": 4,
-      "last_update": "2026-12-24T02:54:01.984535+00:00",
+      "last_update": "2026-12-25T02:44:14.712861+00:00",
       "important_sources": [
         "Directorate General of Hydrocarbons (DGH)",
         "PIB Ministry of Petroleum & Natural Gas",
@@ -367,6 +421,24 @@
         "Reliance Industries Investor Disclosures"
       ],
       "policy_news": [
+        {
+          "evidence_id": "n-2739c55e59743f141e0d",
+          "title": "bp signs HoA for northern Gabon deepwater PSA talks",
+          "url": "https://www.offshore-technology.com/news/bp-northern-gabon-deepwater-psa/",
+          "date": "2026-12-23",
+          "published_at": "2026-12-23T12:28:10+00:00",
+          "source": "Offshore Technology",
+          "source_id": "offshore-technology",
+          "upstream_event_id": "",
+          "event_type": "SECTOR_NEWS",
+          "geography": "",
+          "source_kind": "editorial",
+          "official": false,
+          "summary": "",
+          "scheme_id": "samudra_manthan",
+          "match_reason": "sector headline: deepwater",
+          "relevance": "theme_context_only"
+        },
         {
           "evidence_id": "n-6db296aed617612da63a",
           "title": "Mubadala reaches FID on Indonesia’s Tangkulo deepwater gas project",
@@ -423,14 +495,14 @@
         }
       ],
       "intake_status": "PARTIAL",
-      "news_as_of": "2026-12-24T02:52:37.986251+00:00"
+      "news_as_of": "2026-12-25T02:43:08.695514+00:00"
     },
     "pharma_cdmo": {
       "scheme_id": "pharma_cdmo",
       "name": "Pharma CDMO, CRDMO & CMO",
       "description": "Isolated scheme tracking Indian Pharma CDMO, CRDMO, and CMO companies (8 GREEN active, 6 YELLOW watch, 7 ORANGE excluded) alongside regulatory, capex, trade-deal, and BIOSECURE catalysts.",
       "watchlist_count": 14,
-      "last_update": "2026-12-24T02:54:01.984535+00:00",
+      "last_update": "2026-12-25T02:44:14.712861+00:00",
       "important_sources": [
         "USFDA Warning Letters & Inspections",
         "USFDA Recalls & MedWatch Safety Alerts",
@@ -480,7 +552,7 @@
         }
       ],
       "intake_status": "PARTIAL",
-      "news_as_of": "2026-12-24T02:52:37.986251+00:00",
+      "news_as_of": "2026-12-25T02:43:08.695514+00:00",
       "pharma_cdmo_meta": {
         "scheme_id": "pharma_cdmo",
         "last_updated": "2026-12-20",
@@ -1008,9 +1080,9 @@
       "name": "Praj Industries",
       "scheme_id": "gobardhan",
       "scheme_name": "GOBARdhan (Galvanizing Organic Bio-Agro Resources Dhan)",
-      "price": 230.67,
-      "change_pct": 1.55,
-      "updated_at": "2026-12-23",
+      "price": 230.37,
+      "change_pct": -0.13,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Leading technology provider for 1G/2G ethanol, CBG (Compressed Bio-Gas), and brewery plants.",
       "evidence": []
     },
@@ -1020,9 +1092,9 @@
       "name": "TruAlt Bioenergy",
       "scheme_id": "gobardhan",
       "scheme_name": "GOBARdhan (Galvanizing Organic Bio-Agro Resources Dhan)",
-      "price": 293.55,
-      "change_pct": 19.99,
-      "updated_at": "2026-12-23",
+      "price": 337.7,
+      "change_pct": 15.04,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Largest ethanol producer in India; major CBG plant setup under SATAT scheme.",
       "evidence": []
     },
@@ -1032,9 +1104,9 @@
       "name": "Ion Exchange",
       "scheme_id": "gobardhan",
       "scheme_name": "GOBARdhan (Galvanizing Organic Bio-Agro Resources Dhan)",
-      "price": 250.85,
-      "change_pct": 2.08,
-      "updated_at": "2026-12-23",
+      "price": 255.95,
+      "change_pct": 2.03,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Water treatment and effluent management for bio-CNG plants; Gobardhan slurry handling.",
       "evidence": []
     },
@@ -1044,9 +1116,9 @@
       "name": "VA Tech Wabag",
       "scheme_id": "gobardhan",
       "scheme_name": "GOBARdhan (Galvanizing Organic Bio-Agro Resources Dhan)",
-      "price": 1886.3,
-      "change_pct": -0.26,
-      "updated_at": "2026-12-23",
+      "price": 1844.9,
+      "change_pct": -2.19,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Municipal and industrial wastewater-to-energy projects; biogas generation from sewage.",
       "evidence": []
     },
@@ -1056,9 +1128,9 @@
       "name": "Kirloskar Pneumatic",
       "scheme_id": "gobardhan",
       "scheme_name": "GOBARdhan (Galvanizing Organic Bio-Agro Resources Dhan)",
-      "price": 753.65,
-      "change_pct": 1.13,
-      "updated_at": "2026-12-23",
+      "price": 743.8,
+      "change_pct": -1.31,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Gas compressors for CNG/CBG booster stations, essential for SATAT grid injection.",
       "evidence": []
     },
@@ -1068,9 +1140,9 @@
       "name": "GAIL (India)",
       "scheme_id": "gobardhan",
       "scheme_name": "GOBARdhan (Galvanizing Organic Bio-Agro Resources Dhan)",
-      "price": 182.7,
-      "change_pct": 0.04,
-      "updated_at": "2026-12-23",
+      "price": 180.61,
+      "change_pct": -1.14,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "National gas grid operator; mandated CBG offtake under SATAT; setting up 500+ CBG plants.",
       "evidence": []
     },
@@ -1080,9 +1152,9 @@
       "name": "Indian Oil Corporation",
       "scheme_id": "gobardhan",
       "scheme_name": "GOBARdhan (Galvanizing Organic Bio-Agro Resources Dhan)",
-      "price": 146.14,
-      "change_pct": 0.72,
-      "updated_at": "2026-12-23",
+      "price": 146.69,
+      "change_pct": 0.38,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Largest OMC with CBG offtake agreements (IndiGreen brand); SATAT commercial offtake.",
       "evidence": [
         {
@@ -1111,9 +1183,9 @@
       "name": "Oil and Natural Gas Corporation",
       "scheme_id": "samudra_manthan",
       "scheme_name": "Samudra Manthan (National Offshore Exploration Scheme)",
-      "price": 217.89,
-      "change_pct": 0.39,
-      "updated_at": "2026-12-23",
+      "price": 216.54,
+      "change_pct": -0.62,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Primary national E&P operator leading deepwater offshore development (KG-DWN-98/2, Mumbai High, Andaman basin) and primary beneficiary of offshore exploration incentives.",
       "evidence": []
     },
@@ -1123,30 +1195,11 @@
       "name": "Oil India Limited",
       "scheme_id": "samudra_manthan",
       "scheme_name": "Samudra Manthan (National Offshore Exploration Scheme)",
-      "price": 418.5,
-      "change_pct": 0.72,
-      "updated_at": "2026-12-23",
+      "price": 416.3,
+      "change_pct": -0.53,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "National upstream exploration company expanding offshore drilling footprint in Andaman, Mahanadi, and Kerala-Konkan offshore blocks.",
-      "evidence": [
-        {
-          "evidence_id": "n-3941c70e5ec3b49873e6",
-          "title": "IndianOil, Oil India, ONGC Videsh join Repsol, RIL in deal to revive Venezuela oil block",
-          "url": "https://energy.economictimes.indiatimes.com/news/oil-and-gas/indianoil-oil-india-ongc-videsh-join-repsol-ril-in-deal-to-revive-venezuela-oil-block/136816540",
-          "date": "2026-12-17",
-          "published_at": "2026-12-17T09:44:58+00:00",
-          "source": "The Economic Times EnergyWorld (Oil & Gas)",
-          "source_id": "",
-          "upstream_event_id": "",
-          "event_type": "",
-          "geography": "",
-          "source_kind": "editorial",
-          "official": false,
-          "summary": "The revised agreement increases IndianOil and Oil India’s respective stakes to 6.48% each, paving the way for fresh investments and phased development of the Carabobo 1 block.",
-          "scheme_id": "samudra_manthan",
-          "match_reason": "distinctive issuer name in headline",
-          "relevance": "issuer_named"
-        }
-      ]
+      "evidence": []
     },
     "RELIANCE.NS": {
       "symbol": "RELIANCE.NS",
@@ -1154,9 +1207,9 @@
       "name": "Reliance Industries",
       "scheme_id": "samudra_manthan",
       "scheme_name": "Samudra Manthan (National Offshore Exploration Scheme)",
-      "price": 1235.0,
-      "change_pct": 0.0,
-      "updated_at": "2026-12-23",
+      "price": 1228.8,
+      "change_pct": -0.5,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Pioneer in Indian ultra-deepwater gas production in the KG-D6 basin in partnership with bp; key stakeholder in deepwater infrastructure.",
       "evidence": []
     },
@@ -1166,9 +1219,9 @@
       "name": "Vedanta Limited",
       "scheme_id": "samudra_manthan",
       "scheme_name": "Samudra Manthan (National Offshore Exploration Scheme)",
-      "price": 222.8,
-      "change_pct": -0.15,
-      "updated_at": "2026-12-23",
+      "price": 222.0,
+      "change_pct": -0.36,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Cairn was demerged into Vedanta Oil & Gas, listed separately as VOGL. Do not attribute VOGL production, capex or offshore milestones to VEDL.",
       "evidence": []
     },
@@ -1178,9 +1231,9 @@
       "name": "Anthem Biosciences",
       "scheme_id": "pharma_cdmo",
       "scheme_name": "Pharma CDMO, CRDMO & CMO",
-      "price": 1071.0,
-      "change_pct": 2.84,
-      "updated_at": "2026-12-23",
+      "price": 1068.2,
+      "change_pct": -0.26,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Tracked in the CRDMO segment",
       "evidence": []
     },
@@ -1190,11 +1243,30 @@
       "name": "Sai Life Sciences",
       "scheme_id": "pharma_cdmo",
       "scheme_name": "Pharma CDMO, CRDMO & CMO",
-      "price": 2217.9,
-      "change_pct": 4.71,
-      "updated_at": "2026-12-23",
+      "price": 2250.6,
+      "change_pct": 1.47,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Tracked in the CRDMO segment",
-      "evidence": []
+      "evidence": [
+        {
+          "evidence_id": "n-3226df5e389032782d80",
+          "title": "Laurus Labs, Sai Life hit new highs in weak market; zoom up to 163% YTD",
+          "url": "https://www.business-standard.com/markets/news/laurus-labs-sai-life-hit-new-highs-in-weak-market-zoom-up-to-163-ytd-126122400270_1.html",
+          "date": "2026-12-24",
+          "published_at": "2026-12-24T06:00:03+00:00",
+          "source": "Business Standard",
+          "source_id": "",
+          "upstream_event_id": "",
+          "event_type": "",
+          "geography": "",
+          "source_kind": "editorial",
+          "official": false,
+          "summary": "In the past six months, the stock price of Laurus Labs zoomed 101% and Sai Life Sciences surged 87%, against a 7% rise in the BSE Sensex.",
+          "scheme_id": "pharma_cdmo",
+          "match_reason": "distinctive issuer name in headline",
+          "relevance": "issuer_named"
+        }
+      ]
     },
     "ACUTAAS.NS": {
       "symbol": "ACUTAAS.NS",
@@ -1202,9 +1274,9 @@
       "name": "Acutaas Chemicals",
       "scheme_id": "pharma_cdmo",
       "scheme_name": "Pharma CDMO, CRDMO & CMO",
-      "price": 4525.0,
-      "change_pct": 1.83,
-      "updated_at": "2026-12-23",
+      "price": 4540.0,
+      "change_pct": 0.33,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Tracked in the CDMO segment",
       "evidence": []
     },
@@ -1214,11 +1286,29 @@
       "name": "Laurus Labs",
       "scheme_id": "pharma_cdmo",
       "scheme_name": "Pharma CDMO, CRDMO & CMO",
-      "price": 2881.3,
-      "change_pct": 0.74,
-      "updated_at": "2026-12-23",
+      "price": 2916.0,
+      "change_pct": 1.2,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Tracked in the CDMO segment",
       "evidence": [
+        {
+          "evidence_id": "n-3226df5e389032782d80",
+          "title": "Laurus Labs, Sai Life hit new highs in weak market; zoom up to 163% YTD",
+          "url": "https://www.business-standard.com/markets/news/laurus-labs-sai-life-hit-new-highs-in-weak-market-zoom-up-to-163-ytd-126122400270_1.html",
+          "date": "2026-12-24",
+          "published_at": "2026-12-24T06:00:03+00:00",
+          "source": "Business Standard",
+          "source_id": "",
+          "upstream_event_id": "",
+          "event_type": "",
+          "geography": "",
+          "source_kind": "editorial",
+          "official": false,
+          "summary": "In the past six months, the stock price of Laurus Labs zoomed 101% and Sai Life Sciences surged 87%, against a 7% rise in the BSE Sensex.",
+          "scheme_id": "pharma_cdmo",
+          "match_reason": "distinctive issuer name in headline",
+          "relevance": "issuer_named"
+        },
         {
           "evidence_id": "n-3c17f94112dba7a1e530",
           "title": "Laurus Labs rallies 5% in weak market; Jefferies upgrades stock to 'BUY'",
@@ -1245,9 +1335,9 @@
       "name": "Neuland Laboratories",
       "scheme_id": "pharma_cdmo",
       "scheme_name": "Pharma CDMO, CRDMO & CMO",
-      "price": 23865.0,
-      "change_pct": 5.02,
-      "updated_at": "2026-12-23",
+      "price": 23675.0,
+      "change_pct": -0.8,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Tracked in the CDMO segment",
       "evidence": []
     },
@@ -1257,9 +1347,9 @@
       "name": "Divi's Laboratories",
       "scheme_id": "pharma_cdmo",
       "scheme_name": "Pharma CDMO, CRDMO & CMO",
-      "price": 12887.0,
-      "change_pct": -0.29,
-      "updated_at": "2026-12-23",
+      "price": 12929.0,
+      "change_pct": 0.33,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Tracked in the CDMO segment",
       "evidence": [
         {
@@ -1288,9 +1378,9 @@
       "name": "Blue Jet Healthcare",
       "scheme_id": "pharma_cdmo",
       "scheme_name": "Pharma CDMO, CRDMO & CMO",
-      "price": 480.2,
-      "change_pct": -0.86,
-      "updated_at": "2026-12-23",
+      "price": 483.05,
+      "change_pct": 0.59,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Tracked in the CDMO segment",
       "evidence": []
     },
@@ -1300,9 +1390,9 @@
       "name": "Innova Captab",
       "scheme_id": "pharma_cdmo",
       "scheme_name": "Pharma CDMO, CRDMO & CMO",
-      "price": 962.1,
-      "change_pct": 3.1,
-      "updated_at": "2026-12-23",
+      "price": 962.65,
+      "change_pct": 0.06,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Tracked in the CMO segment",
       "evidence": []
     },
@@ -1312,9 +1402,9 @@
       "name": "Syngene International",
       "scheme_id": "pharma_cdmo",
       "scheme_name": "Pharma CDMO, CRDMO & CMO",
-      "price": 440.9,
-      "change_pct": 2.31,
-      "updated_at": "2026-12-23",
+      "price": 447.6,
+      "change_pct": 1.52,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Tracked in the CRDMO segment",
       "evidence": []
     },
@@ -1324,9 +1414,9 @@
       "name": "Navin Fluorine International",
       "scheme_id": "pharma_cdmo",
       "scheme_name": "Pharma CDMO, CRDMO & CMO",
-      "price": 11778.0,
-      "change_pct": 1.22,
-      "updated_at": "2026-12-23",
+      "price": 12005.0,
+      "change_pct": 1.93,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Tracked in the CDMO segment",
       "evidence": []
     },
@@ -1336,9 +1426,9 @@
       "name": "Senores Pharmaceuticals",
       "scheme_id": "pharma_cdmo",
       "scheme_name": "Pharma CDMO, CRDMO & CMO",
-      "price": 1163.7,
-      "change_pct": -0.41,
-      "updated_at": "2026-12-23",
+      "price": 1136.5,
+      "change_pct": -2.34,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Tracked in the CDMO segment",
       "evidence": []
     },
@@ -1348,9 +1438,9 @@
       "name": "Gland Pharma",
       "scheme_id": "pharma_cdmo",
       "scheme_name": "Pharma CDMO, CRDMO & CMO",
-      "price": 3355.4,
-      "change_pct": 0.82,
-      "updated_at": "2026-12-23",
+      "price": 3362.1,
+      "change_pct": 0.2,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Tracked in the CDMO segment",
       "evidence": []
     },
@@ -1360,9 +1450,9 @@
       "name": "Windlas Biotech",
       "scheme_id": "pharma_cdmo",
       "scheme_name": "Pharma CDMO, CRDMO & CMO",
-      "price": 922.75,
-      "change_pct": 0.32,
-      "updated_at": "2026-12-23",
+      "price": 924.35,
+      "change_pct": 0.17,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Tracked in the CMO segment",
       "evidence": []
     },
@@ -1372,9 +1462,9 @@
       "name": "Akums Drugs & Pharmaceuticals",
       "scheme_id": "pharma_cdmo",
       "scheme_name": "Pharma CDMO, CRDMO & CMO",
-      "price": 963.85,
-      "change_pct": 0.78,
-      "updated_at": "2026-12-23",
+      "price": 960.8,
+      "change_pct": -0.32,
+      "updated_at": "2026-12-24",
       "mapping_rationale": "Tracked in the CMO segment",
       "evidence": []
     }
@@ -1406,37 +1496,37 @@
       "industry": "Engineering & Construction",
       "business": "Praj Industries Limited operates in the field of bio-based technologies and engineering in India and internationally. It offers solutions for the ethanol industry, including multi-feed multi-product plants, modernization of existing plants, and renewable fuels comprising BioCNG, iso-butanol, etc.; and high purity system solutions for the biopharma industry, sterile formulations, topical and oral formulations, personal care, and nutraceutical industry. The company also provides customized plants, and equipment and technology solutions to customers in the brewing and beverage industry; reactors, pressure vessels, heat exchangers, columns, and proprietary equipment to hydrocarbon industry, petr",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 230.67,
-        "change_pct": 1.55,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": 1.31,
+        "as_of": "2026-12-24",
+        "price": 230.37,
+        "change_pct": -0.13,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": 0.83,
         "relative_strength_pp": {
-          "1m": -1.21,
-          "3m": -35.12
+          "1m": 3.44,
+          "3m": -35.81
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": 1.55,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": -0.13,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": -0.51,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": 1.35,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": -26.1,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": -27.45,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 563677.0,
-        "volume_ratio": 0.1813,
-        "rsi14": 38.7,
-        "distance_200dma_pct": -25.32,
-        "distance_52w_high_pct": -46.11,
+        "volume": 403256.0,
+        "volume_ratio": 0.1305,
+        "rsi14": 38.5,
+        "distance_200dma_pct": -25.23,
+        "distance_52w_high_pct": -46.18,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)"
@@ -2264,7 +2354,7 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 1.851,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 124.6191,
+        "trailing_pe": 124.4571,
         "industry_pe": null,
         "peer_median_pe": null,
         "roce": 4.88,
@@ -2312,11 +2402,11 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [
           {
             "symbol": "WABAG.NS",
-            "trailing_pe": 27.8956
+            "trailing_pe": 27.2833
           }
         ],
         "peer_basis": "Tracked same-industry peers",
@@ -2759,7 +2849,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -3004,12 +3094,18 @@
             "trailing_pe": 124.6191,
             "price": 230.67,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 124.4571,
+            "price": 230.37,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
-          "trailing_pe": 122.7175,
-          "price": 227.15,
+          "as_of": "2026-12-23",
+          "trailing_pe": 124.6191,
+          "price": 230.67,
           "ttm_period": "2026-09-30"
         },
         "new_financial_period": false
@@ -3031,7 +3127,7 @@
           "peers": [
             {
               "symbol": "WABAG.NS",
-              "trailing_pe": 27.8956
+              "trailing_pe": 27.2833
             }
           ],
           "peer_basis": "Tracked same-industry peers",
@@ -3067,41 +3163,41 @@
       "industry": "Oil & Gas Refining & Marketing",
       "business": "TruAlt Bioenergy Limited produces and sells ethanol and other products derived from distillery processes and compressed biogas in India. Its products include ethanol, green hydrogen, compressed biogas, extra neutral alcohol, and fermented organic manure. In addition, it provides biofuel dispensing stations, CO2, sustainable aviation fuel, liquid fermented organic manure, motor spirit and high-speed diesel, and dried distillers grains with solubles. The company was formerly known as TruAlt Energy Limited and changed its name to TruAlt Bioenergy Limited in July 2022. TruAlt Bioenergy Limited was incorporated in 2021 and is based in Bengaluru, India.",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 293.55,
-        "change_pct": 19.99,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": 19.75,
+        "as_of": "2026-12-24",
+        "price": 337.7,
+        "change_pct": 15.04,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": 16.0,
         "relative_strength_pp": {
-          "1m": -11.28,
-          "3m": -38.29
+          "1m": 7.89,
+          "3m": -26.88
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": 19.99,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": 15.04,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": -10.58,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": 5.8,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": -29.27,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": -18.52,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 4350517.0,
-        "volume_ratio": 8.6124,
-        "rsi14": 49.6,
-        "distance_200dma_pct": -27.09,
-        "distance_52w_high_pct": -45.84,
+        "volume": 5104203.0,
+        "volume_ratio": 7.18,
+        "rsi14": 61.0,
+        "distance_200dma_pct": -15.99,
+        "distance_52w_high_pct": -37.69,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)",
-        "peer_relative_change_pp": 19.63,
+        "peer_relative_change_pp": 15.1,
         "peer_benchmark_count": 2
       },
       "fundamentals": {
@@ -3873,7 +3969,7 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 25.77,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 11.3912,
+        "trailing_pe": 13.1044,
         "industry_pe": null,
         "peer_median_pe": null,
         "roce": 10.56,
@@ -3921,11 +4017,11 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [
           {
             "symbol": "IOC.NS",
-            "trailing_pe": 4.2606
+            "trailing_pe": 4.2767
           }
         ],
         "peer_basis": "Tracked same-industry peers",
@@ -4350,7 +4446,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -4464,12 +4560,18 @@
             "trailing_pe": 11.3912,
             "price": 293.55,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 13.1044,
+            "price": 337.7,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
-          "trailing_pe": 9.4936,
-          "price": 244.65,
+          "as_of": "2026-12-23",
+          "trailing_pe": 11.3912,
+          "price": 293.55,
           "ttm_period": "2026-09-30"
         },
         "new_financial_period": false
@@ -4491,7 +4593,7 @@
           "peers": [
             {
               "symbol": "IOC.NS",
-              "trailing_pe": 4.2606
+              "trailing_pe": 4.2767
             }
           ],
           "peer_basis": "Tracked same-industry peers",
@@ -4527,37 +4629,37 @@
       "industry": "Pollution & Treatment Controls",
       "business": "Ion Exchange (India) Limited, together with its subsidiaries, provides water and environmental management solutions in India and internationally. It operates through Engineering, Chemicals, and Consumer Products segments. The company offers raw water, process, post, and drinking water treatment; waste water, water recycling, and zero liquid discharge systems; sludge dewatering and waste to energy systems; ion exchange process, membrane process, ion exchange membrane process, and 3D modelling systems; and resin, incudes water purification equipment; and catalyst grade, adsorbent grade, chemical and special process, pharma grade, nuclear grade, hydrometallurgy, food and beverage, bio diesel, a",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 250.85,
-        "change_pct": 2.08,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": 1.84,
+        "as_of": "2026-12-24",
+        "price": 255.95,
+        "change_pct": 2.03,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": 2.99,
         "relative_strength_pp": {
-          "1m": -12.84,
-          "3m": -50.99
+          "1m": -3.97,
+          "3m": -48.81
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": 2.08,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": 2.03,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": -12.14,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": -6.06,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": -41.97,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": -40.45,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 1618894.0,
-        "volume_ratio": 2.6056,
-        "rsi14": 33.2,
-        "distance_200dma_pct": -30.35,
-        "distance_52w_high_pct": -48.38,
+        "volume": 468013.0,
+        "volume_ratio": 0.688,
+        "rsi14": 38.7,
+        "distance_200dma_pct": -28.72,
+        "distance_52w_high_pct": -47.34,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)"
@@ -5871,7 +5973,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -6131,37 +6233,37 @@
       "industry": "Engineering & Construction",
       "business": "VA Tech Wabag Limited, together with its subsidiaries, engages in the design, supply, installation, construction, operation, and maintenance of drinking water, waste and industrial water treatment, and desalination plants in India and internationally. The company offers drinking water treatment, desalination, wastewater treatment, industrial water treatment, effluent treatment, sludge treatment, water reclamation, industrial water recycling, zero liquid discharge, potable reuse, vio CNG, and high purity water solutions. It also provides engineering, procurement, construction, and operation and maintenance of water and wastewater treatment plants including PPP projects under HAM and BOOT Mode",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 1886.3,
-        "change_pct": -0.26,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": -0.5,
+        "as_of": "2026-12-24",
+        "price": 1844.9,
+        "change_pct": -2.19,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": -1.23,
         "relative_strength_pp": {
-          "1m": 1.74,
-          "3m": -19.17
+          "1m": 3.32,
+          "3m": -19.32
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": -0.26,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": -2.19,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": 2.44,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": 1.23,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": -10.15,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": -10.96,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 134474.0,
-        "volume_ratio": 0.4307,
-        "rsi14": 54.5,
-        "distance_200dma_pct": 5.34,
-        "distance_52w_high_pct": -18.69,
+        "volume": 217115.0,
+        "volume_ratio": 0.7108,
+        "rsi14": 47.6,
+        "distance_200dma_pct": 3.0,
+        "distance_52w_high_pct": -20.48,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)"
@@ -6945,7 +7047,7 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 67.62,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 27.8956,
+        "trailing_pe": 27.2833,
         "industry_pe": null,
         "peer_median_pe": null,
         "roce": 16.29,
@@ -6993,11 +7095,11 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [
           {
             "symbol": "PRAJIND.NS",
-            "trailing_pe": 124.6191
+            "trailing_pe": 124.4571
           }
         ],
         "peer_basis": "Tracked same-industry peers",
@@ -7432,7 +7534,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -7665,12 +7767,18 @@
             "trailing_pe": 27.8956,
             "price": 1886.3,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 27.2833,
+            "price": 1844.9,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
-          "trailing_pe": 27.9681,
-          "price": 1891.2,
+          "as_of": "2026-12-23",
+          "trailing_pe": 27.8956,
+          "price": 1886.3,
           "ttm_period": "2026-09-30"
         },
         "new_financial_period": false
@@ -7692,7 +7800,7 @@
           "peers": [
             {
               "symbol": "PRAJIND.NS",
-              "trailing_pe": 124.6191
+              "trailing_pe": 124.4571
             }
           ],
           "peer_basis": "Tracked same-industry peers",
@@ -7728,37 +7836,37 @@
       "industry": "Specialty Industrial Machinery",
       "business": "Kirloskar Pneumatic Company Limited, together with its subsdiary, engages manufacture and sale of compression and transmission products in India. It operates through Compression Systems and Other non-reportable segments. The company offers reciprocating refrigeration compressors, screw refrigeration compressors and packages, industrial refrigeration packages, marine HVAC and R, steam driven vapour absorption chillers, hot water driven vapour absorption chillers, and customised vapour absorption chiller solutions; and centrifugal air, reciprocating horizontal balanced opposed air, reciprocating gas, vertical reciprocating, and PET compressors, as well as compressor for railway brake systems. ",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 753.65,
-        "change_pct": 1.13,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": 0.89,
+        "as_of": "2026-12-24",
+        "price": 743.8,
+        "change_pct": -1.31,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": -0.35,
         "relative_strength_pp": {
-          "1m": 19.87,
-          "3m": -3.53
+          "1m": 25.11,
+          "3m": -3.13
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": 1.13,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": -1.31,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": 20.57,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": 23.02,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": 5.49,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": 5.23,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 180095.0,
-        "volume_ratio": 0.7196,
-        "rsi14": 73.1,
-        "distance_200dma_pct": 10.59,
-        "distance_52w_high_pct": -31.42,
+        "volume": 302368.0,
+        "volume_ratio": 1.1862,
+        "rsi14": 69.1,
+        "distance_200dma_pct": 9.04,
+        "distance_52w_high_pct": -32.32,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)"
@@ -8586,7 +8694,7 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 19.89,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 37.8909,
+        "trailing_pe": 37.3957,
         "industry_pe": null,
         "peer_median_pe": null,
         "roce": 26.44,
@@ -8634,7 +8742,7 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [],
         "peer_basis": "Tracked same-industry peers",
         "peer_premium_pct": null,
@@ -9076,7 +9184,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -9314,12 +9422,18 @@
             "trailing_pe": 37.8909,
             "price": 753.65,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 37.3957,
+            "price": 743.8,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
-          "trailing_pe": 37.4661,
-          "price": 745.2,
+          "as_of": "2026-12-23",
+          "trailing_pe": 37.8909,
+          "price": 753.65,
           "ttm_period": "2026-09-30"
         },
         "new_financial_period": false
@@ -9372,37 +9486,37 @@
       "industry": "Utilities - Regulated Gas",
       "business": "GAIL (India) Limited operates as a natural gas processing and distribution company in India and internationally. It operates through Transmission Services, Natural Gas Marketing, Petrochemicals, LPG and Other Liquid Hydrocarbons, and Other segments. The company is involved in the transmission and marketing of natural gas through pipelines to the power, fertilizer, industrial, automotive, petrochemical, domestic, and commercial sectors; exploration and production activities; and marketing of compressed biogas, city gas, and biofuels. It also produces and markets liquefied petroleum gas (LPG), propane, pentane, naphtha, mixed fuel oil, ethylene, propylene, and polypropylene; and manufactures p",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 182.7,
-        "change_pct": 0.04,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": -0.2,
+        "as_of": "2026-12-24",
+        "price": 180.61,
+        "change_pct": -1.14,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": -0.18,
         "relative_strength_pp": {
-          "1m": 0.45,
-          "3m": -0.26
+          "1m": 1.07,
+          "3m": -0.36
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": 0.04,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": -1.14,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": 1.15,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": -1.02,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": 8.76,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": 8.0,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 4519734.0,
-        "volume_ratio": 0.3308,
-        "rsi14": 41.1,
-        "distance_200dma_pct": 3.78,
-        "distance_52w_high_pct": -10.44,
+        "volume": 3865728.0,
+        "volume_ratio": 0.2896,
+        "rsi14": 38.7,
+        "distance_200dma_pct": 2.57,
+        "distance_52w_high_pct": -11.47,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)"
@@ -10226,7 +10340,7 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 19.21,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 9.5107,
+        "trailing_pe": 9.4019,
         "industry_pe": null,
         "peer_median_pe": null,
         "roce": 9.12,
@@ -10274,7 +10388,7 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [],
         "peer_basis": "Tracked same-industry peers",
         "peer_premium_pct": null,
@@ -10716,7 +10830,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -10949,12 +11063,18 @@
             "trailing_pe": 9.5107,
             "price": 182.7,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 9.4019,
+            "price": 180.61,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
-          "trailing_pe": 9.5065,
-          "price": 182.62,
+          "as_of": "2026-12-23",
+          "trailing_pe": 9.5107,
+          "price": 182.7,
           "ttm_period": "2026-09-30"
         },
         "new_financial_period": false
@@ -11007,41 +11127,41 @@
       "industry": "Oil & Gas Refining & Marketing",
       "business": "Indian Oil Corporation Limited, together with its subsidiaries, engages in the oil, gas, petrochemicals, and alternative energy source businesses in India and internationally. It operates through Sale of Petroleum Products; Sale of Petrochemicals; Sale of Gas; and Other segments. The company is involved in the refining, pipeline transportation and marketing, exploration and production of crude oil and gas, petrochemicals, gas marketing, alternative energy sources; operates crude oil, petroleum product, and natural gas pipelines; research and development, marketing, and petrochemical businesses; wind mill and solar power generation and downstream operations. It also engages in provision of na",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 146.14,
-        "change_pct": 0.72,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": 0.48,
+        "as_of": "2026-12-24",
+        "price": 146.69,
+        "change_pct": 0.38,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": 1.34,
         "relative_strength_pp": {
-          "1m": 0.09,
-          "3m": -1.98
+          "1m": 1.35,
+          "3m": -1.91
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": 0.72,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": 0.38,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": 0.79,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": -0.74,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": 7.04,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": 6.45,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 8941650.0,
-        "volume_ratio": 0.8417,
-        "rsi14": 54.9,
-        "distance_200dma_pct": 2.49,
-        "distance_52w_high_pct": -22.68,
+        "volume": 9773281.0,
+        "volume_ratio": 0.9232,
+        "rsi14": 56.0,
+        "distance_200dma_pct": 2.85,
+        "distance_52w_high_pct": -22.39,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)",
-        "peer_relative_change_pp": -9.27,
+        "peer_relative_change_pp": -6.89,
         "peer_benchmark_count": 2
       },
       "fundamentals": {
@@ -11853,7 +11973,7 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 34.3,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 4.2606,
+        "trailing_pe": 4.2767,
         "industry_pe": null,
         "peer_median_pe": null,
         "roce": 20.53,
@@ -11901,11 +12021,11 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [
           {
             "symbol": "TRUALT.NS",
-            "trailing_pe": 11.3912
+            "trailing_pe": 13.1044
           }
         ],
         "peer_basis": "Tracked same-industry peers",
@@ -12357,7 +12477,7 @@
           "relevance": "issuer_named"
         }
       ],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -12595,12 +12715,18 @@
             "trailing_pe": 4.2606,
             "price": 146.14,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 4.2767,
+            "price": 146.69,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
-          "trailing_pe": 4.23,
-          "price": 145.09,
+          "as_of": "2026-12-23",
+          "trailing_pe": 4.2606,
+          "price": 146.14,
           "ttm_period": "2026-09-30"
         },
         "new_financial_period": false
@@ -12622,7 +12748,7 @@
           "peers": [
             {
               "symbol": "TRUALT.NS",
-              "trailing_pe": 11.3912
+              "trailing_pe": 13.1044
             }
           ],
           "peer_basis": "Tracked same-industry peers",
@@ -12660,37 +12786,37 @@
       "industry": "Oil & Gas Integrated",
       "business": "Oil and Natural Gas Corporation Limited, together with its subsidiaries, engages in the exploration, development, and production of crude oil, natural gas, and value-added products in India and internationally. It operates through Exploration and Production, Refining & Marketing, and Petrochemicals segments. The company offers LPG, naptha, ethane, propane and butane, superior kerosene oil, LSHS, high-speed diesel, aviation turbine fuel, liquefied petroleum gas, light diesel oil, MTO, and other products. It also engages in the refining and marketing of petroleum products; provision of petrochemicals, as well as helicopter services; power generation; LNG supply; pipeline transportation; SEZ de",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 217.89,
-        "change_pct": 0.39,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": 0.15,
+        "as_of": "2026-12-24",
+        "price": 216.54,
+        "change_pct": -0.62,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": 0.34,
         "relative_strength_pp": {
-          "1m": -2.93,
-          "3m": -13.29
+          "1m": -0.37,
+          "3m": -13.42
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": 0.39,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": -0.62,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": -2.23,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": -2.46,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": -4.27,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": -5.06,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 5982011.0,
-        "volume_ratio": 0.5695,
-        "rsi14": 42.1,
-        "distance_200dma_pct": -8.82,
-        "distance_52w_high_pct": -29.26,
+        "volume": 7404193.0,
+        "volume_ratio": 0.7541,
+        "rsi14": 39.5,
+        "distance_200dma_pct": -9.3,
+        "distance_52w_high_pct": -29.69,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)"
@@ -13464,7 +13590,7 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 39.33,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 5.54,
+        "trailing_pe": 5.5057,
         "industry_pe": null,
         "peer_median_pe": null,
         "roce": 12.57,
@@ -13512,11 +13638,11 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [
           {
             "symbol": "OIL.NS",
-            "trailing_pe": 7.3719
+            "trailing_pe": 7.3331
           }
         ],
         "peer_basis": "Tracked same-industry peers",
@@ -13941,7 +14067,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -14190,12 +14316,18 @@
             "trailing_pe": 5.54,
             "price": 217.89,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 5.5057,
+            "price": 216.54,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
-          "trailing_pe": 5.5184,
-          "price": 217.04,
+          "as_of": "2026-12-23",
+          "trailing_pe": 5.54,
+          "price": 217.89,
           "ttm_period": "2026-09-30"
         },
         "new_financial_period": false
@@ -14217,7 +14349,7 @@
           "peers": [
             {
               "symbol": "OIL.NS",
-              "trailing_pe": 7.3719
+              "trailing_pe": 7.3331
             }
           ],
           "peer_basis": "Tracked same-industry peers",
@@ -14255,37 +14387,37 @@
       "industry": "Oil & Gas Integrated",
       "business": "Oil India Limited engages in the exploration, development, and production of crude oil and natural gas in India. It operates through Crude Oil, Natural Gas, LPG, Pipeline Transportation, Renewable Energy, and Others segments. The company owns and operates crude oil trunk pipeline comprising an area of 1,157 kilometers; and drilling rigs and workover rigs. It is also involved in the transportation of crude oil and natural gas; and production of Liquefied Petroleum Gas (LPG) and condensate, as well as in the pipeline transportation services. In addition, it generates energy through wind and solar power projects. Oil India Limited was founded in 1889 and is based in Noida, India.",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 418.5,
-        "change_pct": 0.72,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": 0.48,
+        "as_of": "2026-12-24",
+        "price": 416.3,
+        "change_pct": -0.53,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": 0.43,
         "relative_strength_pp": {
-          "1m": -1.65,
-          "3m": -20.11
+          "1m": 0.04,
+          "3m": -17.77
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": 0.72,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": -0.53,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": -0.95,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": -2.05,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": -11.09,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": -9.41,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 4192883.0,
-        "volume_ratio": 3.0468,
-        "rsi14": 40.8,
-        "distance_200dma_pct": -6.93,
-        "distance_52w_high_pct": -21.19,
+        "volume": 1588002.0,
+        "volume_ratio": 1.0623,
+        "rsi14": 39.5,
+        "distance_200dma_pct": -7.35,
+        "distance_52w_high_pct": -21.6,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)"
@@ -15059,7 +15191,7 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 56.769999999999996,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 7.3719,
+        "trailing_pe": 7.3331,
         "industry_pe": null,
         "peer_median_pe": null,
         "roce": 9.97,
@@ -15107,11 +15239,11 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [
           {
             "symbol": "ONGC.NS",
-            "trailing_pe": 5.54
+            "trailing_pe": 5.5057
           }
         ],
         "peer_basis": "Tracked same-industry peers",
@@ -15535,27 +15667,8 @@
       "sector_metrics": [],
       "guidance_disclosures": [],
       "coverage_notes": [],
-      "news": [
-        {
-          "evidence_id": "n-3941c70e5ec3b49873e6",
-          "title": "IndianOil, Oil India, ONGC Videsh join Repsol, RIL in deal to revive Venezuela oil block",
-          "url": "https://energy.economictimes.indiatimes.com/news/oil-and-gas/indianoil-oil-india-ongc-videsh-join-repsol-ril-in-deal-to-revive-venezuela-oil-block/136816540",
-          "date": "2026-12-17",
-          "published_at": "2026-12-17T09:44:58+00:00",
-          "source": "The Economic Times EnergyWorld (Oil & Gas)",
-          "source_id": "",
-          "upstream_event_id": "",
-          "event_type": "",
-          "geography": "",
-          "source_kind": "editorial",
-          "official": false,
-          "summary": "The revised agreement increases IndianOil and Oil India’s respective stakes to 6.48% each, paving the way for fresh investments and phased development of the Carabobo 1 block.",
-          "scheme_id": "samudra_manthan",
-          "match_reason": "distinctive issuer name in headline",
-          "relevance": "issuer_named"
-        }
-      ],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news": [],
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -15814,12 +15927,18 @@
             "trailing_pe": 7.3719,
             "price": 418.5,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 7.3331,
+            "price": 416.3,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
-          "trailing_pe": 7.319,
-          "price": 415.5,
+          "as_of": "2026-12-23",
+          "trailing_pe": 7.3719,
+          "price": 418.5,
           "ttm_period": "2026-09-30"
         },
         "new_financial_period": false
@@ -15841,7 +15960,7 @@
           "peers": [
             {
               "symbol": "ONGC.NS",
-              "trailing_pe": 5.54
+              "trailing_pe": 5.5057
             }
           ],
           "peer_basis": "Tracked same-industry peers",
@@ -15880,41 +15999,41 @@
       "industry": "Oil & Gas Refining & Marketing",
       "business": "Reliance Industries Limited engages in hydrocarbon exploration and production, petroleum refining and marketing, petrochemicals, advanced materials and composites, renewable, financial services, retail, and digital services worldwide. It operates through the Oil to Chemicals, Oil and Gas, Retail, Digital Services, and Others segments. The company is involved in refining and marketing products, including liquefied petroleum gas, propylene, naphtha, gasoline, jet/aviation turbine fuel, kerosine oil, diesel, sulfur, and petroleum coke. It also provides polymers comprising high-density and low-density polyethylene (PE), linear low-density PE, homopolymer, random and impact copolymer, and polyvin",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 1235.0,
-        "change_pct": 0.0,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": -0.24,
+        "as_of": "2026-12-24",
+        "price": 1228.8,
+        "change_pct": -0.5,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": 0.46,
         "relative_strength_pp": {
-          "1m": -9.29,
-          "3m": -10.01
+          "1m": -8.47,
+          "3m": -9.3
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": 0.0,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": -0.5,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": -8.59,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": -10.56,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": -0.99,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": -0.94,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 6898926.0,
-        "volume_ratio": 0.4188,
-        "rsi14": 30.8,
-        "distance_200dma_pct": -5.94,
-        "distance_52w_high_pct": -23.39,
+        "volume": 9878944.0,
+        "volume_ratio": 0.623,
+        "rsi14": 29.5,
+        "distance_200dma_pct": -6.35,
+        "distance_52w_high_pct": -23.77,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)",
-        "peer_relative_change_pp": -10.35,
+        "peer_relative_change_pp": -8.21,
         "peer_benchmark_count": 2
       },
       "fundamentals": {
@@ -16726,7 +16845,7 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 60.68,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 20.3527,
+        "trailing_pe": 20.2505,
         "industry_pe": null,
         "peer_median_pe": null,
         "roce": 8.99,
@@ -16774,7 +16893,7 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [],
         "peer_basis": "Tracked same-industry peers",
         "peer_premium_pct": null,
@@ -17206,7 +17325,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [],
       "risks": [],
@@ -17427,10 +17546,16 @@
             "trailing_pe": 20.3527,
             "price": 1235.0,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 20.2505,
+            "price": 1228.8,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
+          "as_of": "2026-12-23",
           "trailing_pe": 20.3527,
           "price": 1235.0,
           "ttm_period": "2026-09-30"
@@ -17490,37 +17615,37 @@
       "industry": "Other Industrial Metals & Mining",
       "business": "Vedanta Limited, a diversified natural resources company, explores, extracts, and processes minerals, and oil and gas in India, Europe, China, the United States, Mexico, and internationally. The company explores, produces, and sells oil and gas, zinc, lead, silver, copper, aluminum, iron ores, and metallurgical coke. It also operates a thermal coal-based commercial power facility of 600 megawatts (MW) at Jharsuguda in Odisha; a 1,200 MW thermal coal-based power plants in the Chhattisgarh; 1,980 MW thermal coal- based commercial power facilities in Punjab; wind power plants; and a 1,000 MW coal-based power plant at Nellore, Andhra Pradesh. In addition, it manufactures and supplies billets, TM",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 222.8,
-        "change_pct": -0.15,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": -0.39,
+        "as_of": "2026-12-24",
+        "price": 222.0,
+        "change_pct": -0.36,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": 0.6,
         "relative_strength_pp": {
-          "1m": -6.1,
-          "3m": -21.79
+          "1m": -2.55,
+          "3m": -22.27
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": -0.15,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": -0.36,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": -5.4,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": -4.64,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": -12.77,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": -13.91,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 7443132.0,
-        "volume_ratio": 0.785,
-        "rsi14": 33.7,
-        "distance_200dma_pct": -11.47,
-        "distance_52w_high_pct": -38.28,
+        "volume": 4689606.0,
+        "volume_ratio": 0.5019,
+        "rsi14": 33.1,
+        "distance_200dma_pct": -11.69,
+        "distance_52w_high_pct": -38.5,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)"
@@ -18767,7 +18892,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [],
       "risks": [],
@@ -19036,37 +19161,37 @@
       "industry": "Biotechnology",
       "business": "Anthem Biosciences Limited operates as a contract research, development, and manufacturing organization in India, rest of Asia, North America, Europe, and internationally. It operates in two segments: Contract Manufacturing, Development & Discovery Services; and Speciality Ingredients. The company offers contract research development and manufacturing services, such as end-to-end services across the new chemical entity and new biological entity lifecycles, as well as engages in contract research, development, and manufacturing of development batches of molecules used for clinical trials up to commercial manufacturing for small molecules and biologics. It also manufactures and sells specializ",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 1071.0,
-        "change_pct": 2.84,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": 2.6,
+        "as_of": "2026-12-24",
+        "price": 1068.2,
+        "change_pct": -0.26,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": 0.7,
         "relative_strength_pp": {
-          "1m": 11.17,
-          "3m": 7.72
+          "1m": 12.42,
+          "3m": 11.43
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": 2.84,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": -0.26,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": 11.87,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": 10.33,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": 16.74,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": 19.79,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 1162630.0,
-        "volume_ratio": 1.061,
-        "rsi14": 62.8,
-        "distance_200dma_pct": 24.94,
-        "distance_52w_high_pct": -3.43,
+        "volume": 319056.0,
+        "volume_ratio": 0.2837,
+        "rsi14": 62.1,
+        "distance_200dma_pct": 24.31,
+        "distance_52w_high_pct": -3.68,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)"
@@ -19850,9 +19975,9 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 10.81,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 99.0749,
+        "trailing_pe": 98.8159,
         "industry_pe": null,
-        "peer_median_pe": 110.8,
+        "peer_median_pe": 112.45,
         "roce": 26.77,
         "roe": 19.45,
         "return_method": "Matched fiscal-year EBIT or PAT divided by closing capital employed or equity",
@@ -19898,19 +20023,19 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [
           {
             "symbol": "SAILIFE.NS",
-            "trailing_pe": 126.1604
+            "trailing_pe": 128.0205
           },
           {
             "symbol": "SYNGENE.NS",
-            "trailing_pe": 95.4329
+            "trailing_pe": 96.8831
           }
         ],
         "peer_basis": "Tracked CRDMO peers",
-        "peer_premium_pct": -10.58,
+        "peer_premium_pct": -12.12,
         "relative_valuation": "Near tracked-peer median"
       },
       "financial_memory": {
@@ -20341,7 +20466,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -20460,12 +20585,18 @@
             "trailing_pe": 99.0749,
             "price": 1071.0,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 98.8159,
+            "price": 1068.2,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
-          "trailing_pe": 96.3367,
-          "price": 1041.4,
+          "as_of": "2026-12-23",
+          "trailing_pe": 99.0749,
+          "price": 1071.0,
           "ttm_period": "2026-09-30"
         },
         "new_financial_period": false
@@ -20487,16 +20618,16 @@
           "peers": [
             {
               "symbol": "SAILIFE.NS",
-              "trailing_pe": 126.1604
+              "trailing_pe": 128.0205
             },
             {
               "symbol": "SYNGENE.NS",
-              "trailing_pe": 95.4329
+              "trailing_pe": 96.8831
             }
           ],
           "peer_basis": "Tracked CRDMO peers",
-          "peer_median_pe": 110.8,
-          "peer_premium_pct": -10.58,
+          "peer_median_pe": 112.45,
+          "peer_premium_pct": -12.12,
           "relative_valuation": "Near tracked-peer median"
         }
       }
@@ -20545,37 +20676,37 @@
       "industry": "Diagnostics & Research",
       "business": "Sai Life Sciences Limited operates as a contract research, development, and manufacturing organization (CRDMO) in India and internationally. It offers medicinal chemistry, pharmacokinetics, clinical and commercial manufacturing, and process development services. The company was formerly known as SAI Advantium Pharma Limited and changed its name to Sai Life Sciences Limited in July 2006. Sai Life Sciences Limited was incorporated in 1999 and is headquartered in Hyderabad, India.",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 2217.9,
-        "change_pct": 4.71,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": 4.47,
+        "as_of": "2026-12-24",
+        "price": 2250.6,
+        "change_pct": 1.47,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": 2.43,
         "relative_strength_pp": {
-          "1m": 21.9,
-          "3m": 28.91
+          "1m": 27.17,
+          "3m": 32.26
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": 4.71,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": 1.47,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": 22.6,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": 25.08,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": 37.93,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": 40.62,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 1173878.0,
-        "volume_ratio": 1.5035,
-        "rsi14": 75.0,
-        "distance_200dma_pct": 52.48,
-        "distance_52w_high_pct": -0.45,
+        "volume": 829785.0,
+        "volume_ratio": 1.0158,
+        "rsi14": 76.5,
+        "distance_200dma_pct": 53.89,
+        "distance_52w_high_pct": -0.42,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)"
@@ -21399,9 +21530,9 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 17.58,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 126.1604,
+        "trailing_pe": 128.0205,
         "industry_pe": null,
-        "peer_median_pe": 97.25,
+        "peer_median_pe": 97.85,
         "roce": 18.1,
         "roe": 14.05,
         "return_method": "Matched fiscal-year EBIT or PAT divided by closing capital employed or equity",
@@ -21447,19 +21578,19 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [
           {
             "symbol": "ANTHEM.NS",
-            "trailing_pe": 99.0749
+            "trailing_pe": 98.8159
           },
           {
             "symbol": "SYNGENE.NS",
-            "trailing_pe": 95.4329
+            "trailing_pe": 96.8831
           }
         ],
         "peer_basis": "Tracked CRDMO peers",
-        "peer_premium_pct": 29.73,
+        "peer_premium_pct": 30.83,
         "relative_valuation": "Above tracked-peer median"
       },
       "financial_memory": {
@@ -21897,8 +22028,27 @@
       "sector_metrics": [],
       "guidance_disclosures": [],
       "coverage_notes": [],
-      "news": [],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news": [
+        {
+          "evidence_id": "n-3226df5e389032782d80",
+          "title": "Laurus Labs, Sai Life hit new highs in weak market; zoom up to 163% YTD",
+          "url": "https://www.business-standard.com/markets/news/laurus-labs-sai-life-hit-new-highs-in-weak-market-zoom-up-to-163-ytd-126122400270_1.html",
+          "date": "2026-12-24",
+          "published_at": "2026-12-24T06:00:03+00:00",
+          "source": "Business Standard",
+          "source_id": "",
+          "upstream_event_id": "",
+          "event_type": "",
+          "geography": "",
+          "source_kind": "editorial",
+          "official": false,
+          "summary": "In the past six months, the stock price of Laurus Labs zoomed 101% and Sai Life Sciences surged 87%, against a 7% rise in the BSE Sensex.",
+          "scheme_id": "pharma_cdmo",
+          "match_reason": "distinctive issuer name in headline",
+          "relevance": "issuer_named"
+        }
+      ],
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -22068,12 +22218,18 @@
             "trailing_pe": 126.1604,
             "price": 2217.9,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 128.0205,
+            "price": 2250.6,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
-          "trailing_pe": 120.4835,
-          "price": 2118.1,
+          "as_of": "2026-12-23",
+          "trailing_pe": 126.1604,
+          "price": 2217.9,
           "ttm_period": "2026-09-30"
         },
         "new_financial_period": false
@@ -22095,16 +22251,16 @@
           "peers": [
             {
               "symbol": "ANTHEM.NS",
-              "trailing_pe": 99.0749
+              "trailing_pe": 98.8159
             },
             {
               "symbol": "SYNGENE.NS",
-              "trailing_pe": 95.4329
+              "trailing_pe": 96.8831
             }
           ],
           "peer_basis": "Tracked CRDMO peers",
-          "peer_median_pe": 97.25,
-          "peer_premium_pct": 29.73,
+          "peer_median_pe": 97.85,
+          "peer_premium_pct": 30.83,
           "relative_valuation": "Above tracked-peer median"
         }
       }
@@ -22150,37 +22306,37 @@
       "industry": "Specialty Chemicals",
       "business": "Acutaas Chemicals Limited engages in the research and development, manufacture, and sale of pharmaceutical intermediates in India and internationally. The company offers pharma intermediates for use in regulated and generic active pharmaceutical ingredients, as well as new chemical entities. It also provides specialty chemicals, including photoresist chemicals for semiconductor applications; electrolyte additives for lithium battery cells; and parabens, methyl salicylate, and other commodity chemicals for cosmetics, agrochemicals, and fine chemicals. The company was formerly known as Ami Organics Limited and changed its name to Acutaas Chemicals Limited in May 2025. Acutaas Chemicals Limited",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 4525.0,
-        "change_pct": 1.83,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": 1.59,
+        "as_of": "2026-12-24",
+        "price": 4540.0,
+        "change_pct": 0.33,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": 1.29,
         "relative_strength_pp": {
-          "1m": 16.07,
-          "3m": 23.07
+          "1m": 15.79,
+          "3m": 32.91
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": 1.83,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": 0.33,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": 16.77,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": 13.7,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": 32.09,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": 41.27,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 725974.0,
-        "volume_ratio": 1.6466,
-        "rsi14": 73.0,
-        "distance_200dma_pct": 39.58,
-        "distance_52w_high_pct": -0.94,
+        "volume": 385678.0,
+        "volume_ratio": 0.8469,
+        "rsi14": 73.5,
+        "distance_200dma_pct": 39.49,
+        "distance_52w_high_pct": -0.61,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)"
@@ -23008,9 +23164,9 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 53.42,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 84.7061,
+        "trailing_pe": 84.9869,
         "industry_pe": null,
-        "peer_median_pe": 66.41,
+        "peer_median_pe": 67.12,
         "roce": 27.69,
         "roe": 21.54,
         "return_method": "Matched fiscal-year EBIT or PAT divided by closing capital employed or equity",
@@ -23056,39 +23212,39 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [
           {
             "symbol": "LAURUSLABS.NS",
-            "trailing_pe": 116.2752
+            "trailing_pe": 117.6755
           },
           {
             "symbol": "NEULANDLAB.NS",
-            "trailing_pe": 67.6599
+            "trailing_pe": 67.1212
           },
           {
             "symbol": "DIVISLAB.NS",
-            "trailing_pe": 101.6886
+            "trailing_pe": 102.02
           },
           {
             "symbol": "BLUEJET.NS",
-            "trailing_pe": 30.0125
+            "trailing_pe": 30.1906
           },
           {
             "symbol": "NAVINFLUOR.NS",
-            "trailing_pe": 66.4073
+            "trailing_pe": 67.6872
           },
           {
             "symbol": "SENORES.NS",
-            "trailing_pe": 37.9426
+            "trailing_pe": 37.0558
           },
           {
             "symbol": "GLAND.NS",
-            "trailing_pe": 44.7745
+            "trailing_pe": 44.8639
           }
         ],
         "peer_basis": "Tracked CDMO peers",
-        "peer_premium_pct": 27.55,
+        "peer_premium_pct": 26.62,
         "relative_valuation": "Above tracked-peer median"
       },
       "financial_memory": {
@@ -23527,7 +23683,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -23776,12 +23932,18 @@
             "trailing_pe": 84.7061,
             "price": 4525.0,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 84.9869,
+            "price": 4540.0,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
-          "trailing_pe": 83.1805,
-          "price": 4443.5,
+          "as_of": "2026-12-23",
+          "trailing_pe": 84.7061,
+          "price": 4525.0,
           "ttm_period": "2026-09-30"
         },
         "new_financial_period": false
@@ -23803,36 +23965,36 @@
           "peers": [
             {
               "symbol": "LAURUSLABS.NS",
-              "trailing_pe": 116.2752
+              "trailing_pe": 117.6755
             },
             {
               "symbol": "NEULANDLAB.NS",
-              "trailing_pe": 67.6599
+              "trailing_pe": 67.1212
             },
             {
               "symbol": "DIVISLAB.NS",
-              "trailing_pe": 101.6886
+              "trailing_pe": 102.02
             },
             {
               "symbol": "BLUEJET.NS",
-              "trailing_pe": 30.0125
+              "trailing_pe": 30.1906
             },
             {
               "symbol": "NAVINFLUOR.NS",
-              "trailing_pe": 66.4073
+              "trailing_pe": 67.6872
             },
             {
               "symbol": "SENORES.NS",
-              "trailing_pe": 37.9426
+              "trailing_pe": 37.0558
             },
             {
               "symbol": "GLAND.NS",
-              "trailing_pe": 44.7745
+              "trailing_pe": 44.8639
             }
           ],
           "peer_basis": "Tracked CDMO peers",
-          "peer_median_pe": 66.41,
-          "peer_premium_pct": 27.55,
+          "peer_median_pe": 67.12,
+          "peer_premium_pct": 26.62,
           "relative_valuation": "Above tracked-peer median"
         }
       }
@@ -23883,41 +24045,41 @@
       "industry": "Drug Manufacturers - Specialty & Generic",
       "business": "Laurus Labs Limited, together with its subsidiaries, manufactures and sells medicines and active pharmaceutical ingredients (APIs) in India and internationally. The company offers Generics APIs and solid oral drug products for intermediates for anti-retroviral (ARV), anti-diabetic, cardiovascular, anti-asthma, ophthalmology, oncology, and gastroenterology. It also develops and manufactures animal-origin-free recombinant proteins and cell-culture media supplements and research and development services, including drug substance development, drug product development, and biologics development. In addition, the company offers non-human ingredients; rare disease therapeutics; and finished dosages",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 2881.3,
-        "change_pct": 0.74,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": 0.5,
+        "as_of": "2026-12-24",
+        "price": 2916.0,
+        "change_pct": 1.2,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": 2.16,
         "relative_strength_pp": {
-          "1m": 20.84,
-          "3m": 33.86
+          "1m": 20.63,
+          "3m": 37.03
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": 0.74,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": 1.2,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": 21.54,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": 18.54,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": 42.88,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": 45.39,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 2777024.0,
-        "volume_ratio": 1.1317,
-        "rsi14": 67.2,
-        "distance_200dma_pct": 54.76,
-        "distance_52w_high_pct": -0.61,
+        "volume": 2093045.0,
+        "volume_ratio": 0.8589,
+        "rsi14": 68.7,
+        "distance_200dma_pct": 55.75,
+        "distance_52w_high_pct": -0.51,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)",
-        "peer_relative_change_pp": -0.06,
+        "peer_relative_change_pp": 1.08,
         "peer_benchmark_count": 6
       },
       "fundamentals": {
@@ -24739,9 +24901,9 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 24.78,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 116.2752,
+        "trailing_pe": 117.6755,
         "industry_pe": null,
-        "peer_median_pe": 66.41,
+        "peer_median_pe": 67.12,
         "roce": 19.53,
         "roe": 16.77,
         "return_method": "Matched fiscal-year EBIT or PAT divided by closing capital employed or equity",
@@ -24787,39 +24949,39 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [
           {
             "symbol": "ACUTAAS.NS",
-            "trailing_pe": 84.7061
+            "trailing_pe": 84.9869
           },
           {
             "symbol": "NEULANDLAB.NS",
-            "trailing_pe": 67.6599
+            "trailing_pe": 67.1212
           },
           {
             "symbol": "DIVISLAB.NS",
-            "trailing_pe": 101.6886
+            "trailing_pe": 102.02
           },
           {
             "symbol": "BLUEJET.NS",
-            "trailing_pe": 30.0125
+            "trailing_pe": 30.1906
           },
           {
             "symbol": "NAVINFLUOR.NS",
-            "trailing_pe": 66.4073
+            "trailing_pe": 67.6872
           },
           {
             "symbol": "SENORES.NS",
-            "trailing_pe": 37.9426
+            "trailing_pe": 37.0558
           },
           {
             "symbol": "GLAND.NS",
-            "trailing_pe": 44.7745
+            "trailing_pe": 44.8639
           }
         ],
         "peer_basis": "Tracked CDMO peers",
-        "peer_premium_pct": 75.09,
+        "peer_premium_pct": 75.32,
         "relative_valuation": "Above tracked-peer median"
       },
       "financial_memory": {
@@ -25259,6 +25421,24 @@
       "coverage_notes": [],
       "news": [
         {
+          "evidence_id": "n-3226df5e389032782d80",
+          "title": "Laurus Labs, Sai Life hit new highs in weak market; zoom up to 163% YTD",
+          "url": "https://www.business-standard.com/markets/news/laurus-labs-sai-life-hit-new-highs-in-weak-market-zoom-up-to-163-ytd-126122400270_1.html",
+          "date": "2026-12-24",
+          "published_at": "2026-12-24T06:00:03+00:00",
+          "source": "Business Standard",
+          "source_id": "",
+          "upstream_event_id": "",
+          "event_type": "",
+          "geography": "",
+          "source_kind": "editorial",
+          "official": false,
+          "summary": "In the past six months, the stock price of Laurus Labs zoomed 101% and Sai Life Sciences surged 87%, against a 7% rise in the BSE Sensex.",
+          "scheme_id": "pharma_cdmo",
+          "match_reason": "distinctive issuer name in headline",
+          "relevance": "issuer_named"
+        },
+        {
           "evidence_id": "n-3c17f94112dba7a1e530",
           "title": "Laurus Labs rallies 5% in weak market; Jefferies upgrades stock to 'BUY'",
           "url": "https://www.business-standard.com/markets/news/laurus-labs-rallies-5-in-weak-market-jefferies-upgrades-stock-to-buy-126122200182_1.html",
@@ -25277,7 +25457,7 @@
           "relevance": "issuer_named"
         }
       ],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -25503,12 +25683,18 @@
             "trailing_pe": 116.2752,
             "price": 2881.3,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 117.6755,
+            "price": 2916.0,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
-          "trailing_pe": 115.4157,
-          "price": 2860.0,
+          "as_of": "2026-12-23",
+          "trailing_pe": 116.2752,
+          "price": 2881.3,
           "ttm_period": "2026-09-30"
         },
         "new_financial_period": false
@@ -25530,36 +25716,36 @@
           "peers": [
             {
               "symbol": "ACUTAAS.NS",
-              "trailing_pe": 84.7061
+              "trailing_pe": 84.9869
             },
             {
               "symbol": "NEULANDLAB.NS",
-              "trailing_pe": 67.6599
+              "trailing_pe": 67.1212
             },
             {
               "symbol": "DIVISLAB.NS",
-              "trailing_pe": 101.6886
+              "trailing_pe": 102.02
             },
             {
               "symbol": "BLUEJET.NS",
-              "trailing_pe": 30.0125
+              "trailing_pe": 30.1906
             },
             {
               "symbol": "NAVINFLUOR.NS",
-              "trailing_pe": 66.4073
+              "trailing_pe": 67.6872
             },
             {
               "symbol": "SENORES.NS",
-              "trailing_pe": 37.9426
+              "trailing_pe": 37.0558
             },
             {
               "symbol": "GLAND.NS",
-              "trailing_pe": 44.7745
+              "trailing_pe": 44.8639
             }
           ],
           "peer_basis": "Tracked CDMO peers",
-          "peer_median_pe": 66.41,
-          "peer_premium_pct": 75.09,
+          "peer_median_pe": 67.12,
+          "peer_premium_pct": 75.32,
           "relative_valuation": "Above tracked-peer median"
         }
       }
@@ -25606,41 +25792,41 @@
       "industry": "Drug Manufacturers - Specialty & Generic",
       "business": "Neuland Laboratories Limited engages in the manufacture and sale of active pharmaceutical ingredients (APIs) in India, Europe, the United States, and internationally. It also provides custom manufacturing solutions, generic drug substances, as well as peptide APIs and synthesis services. The company serves generic companies, regional and domestic pharmaceutical manufacturers, distributors, and other pharmaceutical and biotechnology companies. Neuland Laboratories Limited was incorporated in 1984 and is headquartered in Hyderabad, India.",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 23865.0,
-        "change_pct": 5.02,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": 4.78,
+        "as_of": "2026-12-24",
+        "price": 23675.0,
+        "change_pct": -0.8,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": 0.16,
         "relative_strength_pp": {
-          "1m": 15.43,
-          "3m": -3.47
+          "1m": 15.0,
+          "3m": -3.37
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": 5.02,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": -0.8,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": 16.13,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": 12.91,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": 5.55,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": 4.99,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 73868.0,
-        "volume_ratio": 1.7774,
-        "rsi14": 70.3,
-        "distance_200dma_pct": 22.79,
-        "distance_52w_high_pct": -1.53,
+        "volume": 22278.0,
+        "volume_ratio": 0.5123,
+        "rsi14": 67.4,
+        "distance_200dma_pct": 21.55,
+        "distance_52w_high_pct": -2.31,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)",
-        "peer_relative_change_pp": 4.26,
+        "peer_relative_change_pp": -0.99,
         "peer_benchmark_count": 6
       },
       "fundamentals": {
@@ -26422,9 +26608,9 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 352.71999999999997,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 67.6599,
+        "trailing_pe": 67.1212,
         "industry_pe": null,
-        "peer_median_pe": 66.41,
+        "peer_median_pe": 67.69,
         "roce": 22.87,
         "roe": 19.42,
         "return_method": "Matched fiscal-year EBIT or PAT divided by closing capital employed or equity",
@@ -26470,39 +26656,39 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [
           {
             "symbol": "ACUTAAS.NS",
-            "trailing_pe": 84.7061
+            "trailing_pe": 84.9869
           },
           {
             "symbol": "LAURUSLABS.NS",
-            "trailing_pe": 116.2752
+            "trailing_pe": 117.6755
           },
           {
             "symbol": "DIVISLAB.NS",
-            "trailing_pe": 101.6886
+            "trailing_pe": 102.02
           },
           {
             "symbol": "BLUEJET.NS",
-            "trailing_pe": 30.0125
+            "trailing_pe": 30.1906
           },
           {
             "symbol": "NAVINFLUOR.NS",
-            "trailing_pe": 66.4073
+            "trailing_pe": 67.6872
           },
           {
             "symbol": "SENORES.NS",
-            "trailing_pe": 37.9426
+            "trailing_pe": 37.0558
           },
           {
             "symbol": "GLAND.NS",
-            "trailing_pe": 44.7745
+            "trailing_pe": 44.8639
           }
         ],
         "peer_basis": "Tracked CDMO peers",
-        "peer_premium_pct": 1.88,
+        "peer_premium_pct": -0.84,
         "relative_valuation": "Near tracked-peer median"
       },
       "financial_memory": {
@@ -26933,7 +27119,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -27171,12 +27357,18 @@
             "trailing_pe": 67.6599,
             "price": 23865.0,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 67.1212,
+            "price": 23675.0,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
-          "trailing_pe": 64.4279,
-          "price": 22725.0,
+          "as_of": "2026-12-23",
+          "trailing_pe": 67.6599,
+          "price": 23865.0,
           "ttm_period": "2026-09-30"
         },
         "new_financial_period": false
@@ -27198,36 +27390,36 @@
           "peers": [
             {
               "symbol": "ACUTAAS.NS",
-              "trailing_pe": 84.7061
+              "trailing_pe": 84.9869
             },
             {
               "symbol": "LAURUSLABS.NS",
-              "trailing_pe": 116.2752
+              "trailing_pe": 117.6755
             },
             {
               "symbol": "DIVISLAB.NS",
-              "trailing_pe": 101.6886
+              "trailing_pe": 102.02
             },
             {
               "symbol": "BLUEJET.NS",
-              "trailing_pe": 30.0125
+              "trailing_pe": 30.1906
             },
             {
               "symbol": "NAVINFLUOR.NS",
-              "trailing_pe": 66.4073
+              "trailing_pe": 67.6872
             },
             {
               "symbol": "SENORES.NS",
-              "trailing_pe": 37.9426
+              "trailing_pe": 37.0558
             },
             {
               "symbol": "GLAND.NS",
-              "trailing_pe": 44.7745
+              "trailing_pe": 44.8639
             }
           ],
           "peer_basis": "Tracked CDMO peers",
-          "peer_median_pe": 66.41,
-          "peer_premium_pct": 1.88,
+          "peer_median_pe": 67.69,
+          "peer_premium_pct": -0.84,
           "relative_valuation": "Near tracked-peer median"
         }
       }
@@ -27276,41 +27468,41 @@
       "industry": "Drug Manufacturers - Specialty & Generic",
       "business": "Divi's Laboratories Limited engages in the manufacture and sale of generic active pharmaceutical ingredients (APIs), intermediates, and nutraceuticals in India, North America, Asia, Europe, and internationally. The company also undertakes custom synthesis contract manufacturing services of APIs and intermediates; and supplies a range of carotenoids, such as astaxanthin, beta-carotene, lycopene, canthaxanthin, apocarotenal, and vitamins used in the food, beverage, dietary supplement, pet food, and feed industries. It also exports its products. The company was formerly known as Divi's Research Center and changed its name to Divi's Laboratories Limited in 1994. Divi's Laboratories Limited was i",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 12887.0,
-        "change_pct": -0.29,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": -0.53,
+        "as_of": "2026-12-24",
+        "price": 12929.0,
+        "change_pct": 0.33,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": 1.29,
         "relative_strength_pp": {
-          "1m": 14.33,
-          "3m": 27.92
+          "1m": 12.44,
+          "3m": 29.89
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": -0.29,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": 0.33,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": 15.03,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": 10.35,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": 36.94,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": 38.25,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 533106.0,
-        "volume_ratio": 0.9522,
-        "rsi14": 67.8,
-        "distance_200dma_pct": 42.6,
-        "distance_52w_high_pct": -1.17,
+        "volume": 469401.0,
+        "volume_ratio": 0.8607,
+        "rsi14": 68.5,
+        "distance_200dma_pct": 42.45,
+        "distance_52w_high_pct": -0.85,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)",
-        "peer_relative_change_pp": -1.09,
+        "peer_relative_change_pp": 0.22,
         "peer_benchmark_count": 6
       },
       "fundamentals": {
@@ -28132,9 +28324,9 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 126.73,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 101.6886,
+        "trailing_pe": 102.02,
         "industry_pe": null,
-        "peer_median_pe": 66.41,
+        "peer_median_pe": 67.12,
         "roce": 18.96,
         "roe": 15.32,
         "return_method": "Matched fiscal-year EBIT or PAT divided by closing capital employed or equity",
@@ -28180,39 +28372,39 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [
           {
             "symbol": "ACUTAAS.NS",
-            "trailing_pe": 84.7061
+            "trailing_pe": 84.9869
           },
           {
             "symbol": "LAURUSLABS.NS",
-            "trailing_pe": 116.2752
+            "trailing_pe": 117.6755
           },
           {
             "symbol": "NEULANDLAB.NS",
-            "trailing_pe": 67.6599
+            "trailing_pe": 67.1212
           },
           {
             "symbol": "BLUEJET.NS",
-            "trailing_pe": 30.0125
+            "trailing_pe": 30.1906
           },
           {
             "symbol": "NAVINFLUOR.NS",
-            "trailing_pe": 66.4073
+            "trailing_pe": 67.6872
           },
           {
             "symbol": "SENORES.NS",
-            "trailing_pe": 37.9426
+            "trailing_pe": 37.0558
           },
           {
             "symbol": "GLAND.NS",
-            "trailing_pe": 44.7745
+            "trailing_pe": 44.8639
           }
         ],
         "peer_basis": "Tracked CDMO peers",
-        "peer_premium_pct": 53.12,
+        "peer_premium_pct": 52.0,
         "relative_valuation": "Above tracked-peer median"
       },
       "financial_memory": {
@@ -28670,7 +28862,7 @@
           "relevance": "issuer_named"
         }
       ],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -28896,12 +29088,18 @@
             "trailing_pe": 101.6886,
             "price": 12887.0,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 102.02,
+            "price": 12929.0,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
-          "trailing_pe": 101.9806,
-          "price": 12924.0,
+          "as_of": "2026-12-23",
+          "trailing_pe": 101.6886,
+          "price": 12887.0,
           "ttm_period": "2026-09-30"
         },
         "new_financial_period": false
@@ -28923,36 +29121,36 @@
           "peers": [
             {
               "symbol": "ACUTAAS.NS",
-              "trailing_pe": 84.7061
+              "trailing_pe": 84.9869
             },
             {
               "symbol": "LAURUSLABS.NS",
-              "trailing_pe": 116.2752
+              "trailing_pe": 117.6755
             },
             {
               "symbol": "NEULANDLAB.NS",
-              "trailing_pe": 67.6599
+              "trailing_pe": 67.1212
             },
             {
               "symbol": "BLUEJET.NS",
-              "trailing_pe": 30.0125
+              "trailing_pe": 30.1906
             },
             {
               "symbol": "NAVINFLUOR.NS",
-              "trailing_pe": 66.4073
+              "trailing_pe": 67.6872
             },
             {
               "symbol": "SENORES.NS",
-              "trailing_pe": 37.9426
+              "trailing_pe": 37.0558
             },
             {
               "symbol": "GLAND.NS",
-              "trailing_pe": 44.7745
+              "trailing_pe": 44.8639
             }
           ],
           "peer_basis": "Tracked CDMO peers",
-          "peer_median_pe": 66.41,
-          "peer_premium_pct": 53.12,
+          "peer_median_pe": 67.12,
+          "peer_premium_pct": 52.0,
           "relative_valuation": "Above tracked-peer median"
         }
       }
@@ -28999,37 +29197,37 @@
       "industry": "Biotechnology",
       "business": "Blue Jet Healthcare Limited engages in the manufacturing and sale of artificial sweeteners, pharmaceutical intermediates and active pharmaceutical ingredients (APIs) for use in products. It provides contrast media intermediates, as well as end-to-end solutions from process development and commercialization of NCEs, advance intermediates, API, and building blocks. The company develops, manufactures, and markets saccharin and related supplies to healthcare, pharma, animal feed, and food and beverages industries. It has operations in India, Norway, France, the United States, Denmark, Thailand, Spain, Italy, Sweden, and internationally. Blue Jet Healthcare Limited was incorporated in 1968 and is",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 480.2,
-        "change_pct": -0.86,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": -1.1,
+        "as_of": "2026-12-24",
+        "price": 483.05,
+        "change_pct": 0.59,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": 1.55,
         "relative_strength_pp": {
-          "1m": -7.25,
-          "3m": -26.18
+          "1m": -3.82,
+          "3m": -26.11
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": -0.86,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": 0.59,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": -6.55,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": -5.91,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": -17.16,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": -17.75,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 314008.0,
-        "volume_ratio": 0.6903,
-        "rsi14": 40.6,
-        "distance_200dma_pct": -9.28,
-        "distance_52w_high_pct": -25.9,
+        "volume": 527875.0,
+        "volume_ratio": 1.1572,
+        "rsi14": 42.1,
+        "distance_200dma_pct": -8.67,
+        "distance_52w_high_pct": -25.46,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)"
@@ -29853,9 +30051,9 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 16.0,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 30.0125,
+        "trailing_pe": 30.1906,
         "industry_pe": null,
-        "peer_median_pe": 67.66,
+        "peer_median_pe": 67.69,
         "roce": 23.96,
         "roe": 18.22,
         "return_method": "Matched fiscal-year EBIT or PAT divided by closing capital employed or equity",
@@ -29901,39 +30099,39 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [
           {
             "symbol": "ACUTAAS.NS",
-            "trailing_pe": 84.7061
+            "trailing_pe": 84.9869
           },
           {
             "symbol": "LAURUSLABS.NS",
-            "trailing_pe": 116.2752
+            "trailing_pe": 117.6755
           },
           {
             "symbol": "NEULANDLAB.NS",
-            "trailing_pe": 67.6599
+            "trailing_pe": 67.1212
           },
           {
             "symbol": "DIVISLAB.NS",
-            "trailing_pe": 101.6886
+            "trailing_pe": 102.02
           },
           {
             "symbol": "NAVINFLUOR.NS",
-            "trailing_pe": 66.4073
+            "trailing_pe": 67.6872
           },
           {
             "symbol": "SENORES.NS",
-            "trailing_pe": 37.9426
+            "trailing_pe": 37.0558
           },
           {
             "symbol": "GLAND.NS",
-            "trailing_pe": 44.7745
+            "trailing_pe": 44.8639
           }
         ],
         "peer_basis": "Tracked CDMO peers",
-        "peer_premium_pct": -55.64,
+        "peer_premium_pct": -55.4,
         "relative_valuation": "Below tracked-peer median"
       },
       "financial_memory": {
@@ -30372,7 +30570,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -30599,12 +30797,18 @@
             "trailing_pe": 30.0125,
             "price": 480.2,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 30.1906,
+            "price": 483.05,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
-          "trailing_pe": 30.2719,
-          "price": 484.35,
+          "as_of": "2026-12-23",
+          "trailing_pe": 30.0125,
+          "price": 480.2,
           "ttm_period": "2026-09-30"
         },
         "new_financial_period": false
@@ -30634,36 +30838,36 @@
           "peers": [
             {
               "symbol": "ACUTAAS.NS",
-              "trailing_pe": 84.7061
+              "trailing_pe": 84.9869
             },
             {
               "symbol": "LAURUSLABS.NS",
-              "trailing_pe": 116.2752
+              "trailing_pe": 117.6755
             },
             {
               "symbol": "NEULANDLAB.NS",
-              "trailing_pe": 67.6599
+              "trailing_pe": 67.1212
             },
             {
               "symbol": "DIVISLAB.NS",
-              "trailing_pe": 101.6886
+              "trailing_pe": 102.02
             },
             {
               "symbol": "NAVINFLUOR.NS",
-              "trailing_pe": 66.4073
+              "trailing_pe": 67.6872
             },
             {
               "symbol": "SENORES.NS",
-              "trailing_pe": 37.9426
+              "trailing_pe": 37.0558
             },
             {
               "symbol": "GLAND.NS",
-              "trailing_pe": 44.7745
+              "trailing_pe": 44.8639
             }
           ],
           "peer_basis": "Tracked CDMO peers",
-          "peer_median_pe": 67.66,
-          "peer_premium_pct": -55.64,
+          "peer_median_pe": 67.69,
+          "peer_premium_pct": -55.4,
           "relative_valuation": "Below tracked-peer median"
         }
       }
@@ -30707,41 +30911,41 @@
       "industry": "Drug Manufacturers - Specialty & Generic",
       "business": "Innova Captab Limited, an integrated pharmaceutical company, engages in the research and development, manufacture, distribution, and marketing of drugs and pharmaceutical products in India and internationally. The company provides contract development and manufacturing organization services to Indian pharmaceutical companies. It is also offers various generic formulation products, including cephalosporins, proton pump inhibitor, anticholinergic and heparin NSAIDs, analgesics and antipyretic, anticold and antiallergic, antiemetic, antidiabetic, antispasmodic, antifibrinolytic, cardiovascular, antioxidant and vitamins, antihyperuricemia and antigout, fluoroquinolone and macrolide, nootropics a",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 962.1,
-        "change_pct": 3.1,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": 2.86,
+        "as_of": "2026-12-24",
+        "price": 962.65,
+        "change_pct": 0.06,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": 1.02,
         "relative_strength_pp": {
-          "1m": -0.71,
-          "3m": -28.73
+          "1m": 1.82,
+          "3m": -29.89
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": 3.1,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": 0.06,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": -0.01,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": -0.27,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": -19.71,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": -21.53,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 33432.0,
-        "volume_ratio": 0.7801,
-        "rsi14": 46.8,
-        "distance_200dma_pct": -0.47,
-        "distance_52w_high_pct": -28.94,
+        "volume": 51795.0,
+        "volume_ratio": 1.2176,
+        "rsi14": 47.0,
+        "distance_200dma_pct": -0.41,
+        "distance_52w_high_pct": -28.9,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)",
-        "peer_relative_change_pp": 2.34,
+        "peer_relative_change_pp": -0.12,
         "peer_benchmark_count": 6
       },
       "fundamentals": {
@@ -31523,9 +31727,9 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 29.14,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 33.0165,
+        "trailing_pe": 33.0353,
         "industry_pe": null,
-        "peer_median_pe": 34.97,
+        "peer_median_pe": 34.93,
         "roce": 15.26,
         "roe": 12.92,
         "return_method": "Matched fiscal-year EBIT or PAT divided by closing capital employed or equity",
@@ -31571,19 +31775,19 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [
           {
             "symbol": "WINDLAS.NS",
-            "trailing_pe": 29.3682
+            "trailing_pe": 29.4192
           },
           {
             "symbol": "AKUMS.NS",
-            "trailing_pe": 40.5661
+            "trailing_pe": 40.4377
           }
         ],
         "peer_basis": "Tracked CMO peers",
-        "peer_premium_pct": -5.59,
+        "peer_premium_pct": -5.42,
         "relative_valuation": "Near tracked-peer median"
       },
       "financial_memory": {
@@ -32014,7 +32218,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -32240,12 +32444,18 @@
             "trailing_pe": 33.0165,
             "price": 962.1,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 33.0353,
+            "price": 962.65,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
-          "trailing_pe": 32.023,
-          "price": 933.15,
+          "as_of": "2026-12-23",
+          "trailing_pe": 33.0165,
+          "price": 962.1,
           "ttm_period": "2026-09-30"
         },
         "new_financial_period": false
@@ -32267,16 +32477,16 @@
           "peers": [
             {
               "symbol": "WINDLAS.NS",
-              "trailing_pe": 29.3682
+              "trailing_pe": 29.4192
             },
             {
               "symbol": "AKUMS.NS",
-              "trailing_pe": 40.5661
+              "trailing_pe": 40.4377
             }
           ],
           "peer_basis": "Tracked CMO peers",
-          "peer_median_pe": 34.97,
-          "peer_premium_pct": -5.59,
+          "peer_median_pe": 34.93,
+          "peer_premium_pct": -5.42,
           "relative_valuation": "Near tracked-peer median"
         }
       }
@@ -32326,37 +32536,37 @@
       "industry": "Diagnostics & Research",
       "business": "Syngene International Limited, a contract research and manufacturing company, provides drug discovery and development services in India, the United States of America, Europe, and internationally. The company provides discovery chemistry services, such as synthetic and medicinal chemistry, library and peptide synthesis, biomolecular science, organic electronic materials, and computational and analytical chemistry; discovery biology services in the areas of recombinant DNA engineering, cell line development, hybridoma technology, sequencing, protein sciences, screening and assay biology, DMPK, in vivo pharmacology, toxicology, and biologicals; and chemical, formulation, analytical, and clinica",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 440.9,
-        "change_pct": 2.31,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": 2.07,
+        "as_of": "2026-12-24",
+        "price": 447.6,
+        "change_pct": 1.52,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": 2.48,
         "relative_strength_pp": {
-          "1m": -1.32,
-          "3m": 5.45
+          "1m": 1.17,
+          "3m": 10.21
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": 2.31,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": 1.52,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": -0.62,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": -0.92,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": 14.47,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": 18.57,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 504748.0,
-        "volume_ratio": 0.6287,
-        "rsi14": 50.8,
-        "distance_200dma_pct": -0.81,
-        "distance_52w_high_pct": -35.07,
+        "volume": 806297.0,
+        "volume_ratio": 1.0322,
+        "rsi14": 53.2,
+        "distance_200dma_pct": 0.69,
+        "distance_52w_high_pct": -34.08,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)"
@@ -33184,9 +33394,9 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 4.62,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 95.4329,
+        "trailing_pe": 96.8831,
         "industry_pe": null,
-        "peer_median_pe": 112.62,
+        "peer_median_pe": 113.42,
         "roce": 8.28,
         "roe": 6.54,
         "return_method": "Matched fiscal-year EBIT or PAT divided by closing capital employed or equity",
@@ -33232,20 +33442,20 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [
           {
             "symbol": "ANTHEM.NS",
-            "trailing_pe": 99.0749
+            "trailing_pe": 98.8159
           },
           {
             "symbol": "SAILIFE.NS",
-            "trailing_pe": 126.1604
+            "trailing_pe": 128.0205
           }
         ],
         "peer_basis": "Tracked CRDMO peers",
-        "peer_premium_pct": -15.26,
-        "relative_valuation": "Below tracked-peer median"
+        "peer_premium_pct": -14.58,
+        "relative_valuation": "Near tracked-peer median"
       },
       "financial_memory": {
         "version": 1,
@@ -33683,7 +33893,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -33910,12 +34120,18 @@
             "trailing_pe": 95.4329,
             "price": 440.9,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 96.8831,
+            "price": 447.6,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
-          "trailing_pe": 93.2792,
-          "price": 430.95,
+          "as_of": "2026-12-23",
+          "trailing_pe": 95.4329,
+          "price": 440.9,
           "ttm_period": "2026-09-30"
         },
         "new_financial_period": false
@@ -33937,17 +34153,17 @@
           "peers": [
             {
               "symbol": "ANTHEM.NS",
-              "trailing_pe": 99.0749
+              "trailing_pe": 98.8159
             },
             {
               "symbol": "SAILIFE.NS",
-              "trailing_pe": 126.1604
+              "trailing_pe": 128.0205
             }
           ],
           "peer_basis": "Tracked CRDMO peers",
-          "peer_median_pe": 112.62,
-          "peer_premium_pct": -15.26,
-          "relative_valuation": "Below tracked-peer median"
+          "peer_median_pe": 113.42,
+          "peer_premium_pct": -14.58,
+          "relative_valuation": "Near tracked-peer median"
         }
       }
     },
@@ -33992,37 +34208,37 @@
       "industry": "Chemicals",
       "business": "Navin Fluorine International Limited manufactures and sells specialty fluorochemicals in India and internationally. The company offers refrigerants for various applications, including room air conditioning, commercial refrigeration, industrial cooling, mobile air conditioning, cold chain, and heat pumps under the Mafron brand for original equipment manufacturers, service technicians, and equipment owners. It also provides inorganic fluoride products, such as hydrogen fluoride, diluted hydrofluoric acid, ammonium bifluoride, potassium fluoride, sodium fluoride, hexafluorophosphoric acid, hydrogen fluoridepyridine complex, and fluoboric acid for oil and gas, steel and abrasives, industrial gl",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 11778.0,
-        "change_pct": 1.22,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": 0.98,
+        "as_of": "2026-12-24",
+        "price": 12005.0,
+        "change_pct": 1.93,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": 2.89,
         "relative_strength_pp": {
-          "1m": 15.29,
-          "3m": 29.89
+          "1m": 22.67,
+          "3m": 34.04
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": 1.22,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": 1.93,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": 15.99,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": 20.58,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": 38.91,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": 42.4,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 80687.0,
-        "volume_ratio": 0.4166,
-        "rsi14": 67.5,
-        "distance_200dma_pct": 41.34,
-        "distance_52w_high_pct": -3.06,
+        "volume": 109343.0,
+        "volume_ratio": 0.5839,
+        "rsi14": 70.4,
+        "distance_200dma_pct": 43.44,
+        "distance_52w_high_pct": -1.19,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)"
@@ -34846,9 +35062,9 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 177.36,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 66.4073,
+        "trailing_pe": 67.6872,
         "industry_pe": null,
-        "peer_median_pe": 67.66,
+        "peer_median_pe": 67.12,
         "roce": 18.66,
         "roe": 16.69,
         "return_method": "Matched fiscal-year EBIT or PAT divided by closing capital employed or equity",
@@ -34894,39 +35110,39 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [
           {
             "symbol": "ACUTAAS.NS",
-            "trailing_pe": 84.7061
+            "trailing_pe": 84.9869
           },
           {
             "symbol": "LAURUSLABS.NS",
-            "trailing_pe": 116.2752
+            "trailing_pe": 117.6755
           },
           {
             "symbol": "NEULANDLAB.NS",
-            "trailing_pe": 67.6599
+            "trailing_pe": 67.1212
           },
           {
             "symbol": "DIVISLAB.NS",
-            "trailing_pe": 101.6886
+            "trailing_pe": 102.02
           },
           {
             "symbol": "BLUEJET.NS",
-            "trailing_pe": 30.0125
+            "trailing_pe": 30.1906
           },
           {
             "symbol": "SENORES.NS",
-            "trailing_pe": 37.9426
+            "trailing_pe": 37.0558
           },
           {
             "symbol": "GLAND.NS",
-            "trailing_pe": 44.7745
+            "trailing_pe": 44.8639
           }
         ],
         "peer_basis": "Tracked CDMO peers",
-        "peer_premium_pct": -1.85,
+        "peer_premium_pct": 0.85,
         "relative_valuation": "Near tracked-peer median"
       },
       "financial_memory": {
@@ -35365,7 +35581,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -35591,12 +35807,18 @@
             "trailing_pe": 66.4073,
             "price": 11778.0,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 67.6872,
+            "price": 12005.0,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
-          "trailing_pe": 65.6067,
-          "price": 11636.0,
+          "as_of": "2026-12-23",
+          "trailing_pe": 66.4073,
+          "price": 11778.0,
           "ttm_period": "2026-09-30"
         },
         "new_financial_period": false
@@ -35618,36 +35840,36 @@
           "peers": [
             {
               "symbol": "ACUTAAS.NS",
-              "trailing_pe": 84.7061
+              "trailing_pe": 84.9869
             },
             {
               "symbol": "LAURUSLABS.NS",
-              "trailing_pe": 116.2752
+              "trailing_pe": 117.6755
             },
             {
               "symbol": "NEULANDLAB.NS",
-              "trailing_pe": 67.6599
+              "trailing_pe": 67.1212
             },
             {
               "symbol": "DIVISLAB.NS",
-              "trailing_pe": 101.6886
+              "trailing_pe": 102.02
             },
             {
               "symbol": "BLUEJET.NS",
-              "trailing_pe": 30.0125
+              "trailing_pe": 30.1906
             },
             {
               "symbol": "SENORES.NS",
-              "trailing_pe": 37.9426
+              "trailing_pe": 37.0558
             },
             {
               "symbol": "GLAND.NS",
-              "trailing_pe": 44.7745
+              "trailing_pe": 44.8639
             }
           ],
           "peer_basis": "Tracked CDMO peers",
-          "peer_median_pe": 67.66,
-          "peer_premium_pct": -1.85,
+          "peer_median_pe": 67.12,
+          "peer_premium_pct": 0.85,
           "relative_valuation": "Near tracked-peer median"
         }
       }
@@ -35695,37 +35917,37 @@
       "industry": "Drug Manufacturers - General",
       "business": "Senores Pharmaceuticals Limited develops, manufactures, sells, and trades in pharmaceutical and allied products in India, the United States, the United Kingdom, Canada, and internationally. It offers pharmaceutical solutions, such as analgesic/antipyretic, anesthetics and allied products, antibacterial/antibiotic, antiviral, antifungal, antioxidants, antineoplastic, blood line, cardiovascular, neurology, antacid, and vitamin and mineral preparation solutions; and analgesic/anti-inflammatory/antipyretic, anti-diabetic, antimalarial, nutritional supplements, and urinary tract generics, as well as management and consultancy services. The company was incorporated in 2017 and is based in Ahmedaba",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 1163.7,
-        "change_pct": -0.41,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": -0.65,
+        "as_of": "2026-12-24",
+        "price": 1136.5,
+        "change_pct": -2.34,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": -1.38,
         "relative_strength_pp": {
-          "1m": 8.21,
-          "3m": -25.61
+          "1m": 8.61,
+          "3m": -26.0
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": -0.41,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": -2.34,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": 8.91,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": 6.52,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": -16.59,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": -17.64,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 86347.0,
-        "volume_ratio": 0.5196,
-        "rsi14": 48.6,
-        "distance_200dma_pct": 0.19,
-        "distance_52w_high_pct": -27.27,
+        "volume": 104218.0,
+        "volume_ratio": 0.6423,
+        "rsi14": 43.8,
+        "distance_200dma_pct": -2.13,
+        "distance_52w_high_pct": -28.97,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)"
@@ -36095,18 +36317,18 @@
             "interest_expense": 238500000.0,
             "tax": 375700000.0,
             "depreciation": 312500000.0,
-            "observed_on": "2026-12-24",
+            "observed_on": "2026-12-25",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-24",
-              "pat": "2026-12-24",
-              "diluted_eps": "2026-12-24",
-              "ebit": "2026-12-24",
-              "operating_income": "2026-12-24",
-              "gross_profit": "2026-12-24",
-              "interest_expense": "2026-12-24",
-              "tax": "2026-12-24",
-              "depreciation": "2026-12-24"
+              "revenue": "2026-12-25",
+              "pat": "2026-12-25",
+              "diluted_eps": "2026-12-25",
+              "ebit": "2026-12-25",
+              "operating_income": "2026-12-25",
+              "gross_profit": "2026-12-25",
+              "interest_expense": "2026-12-25",
+              "tax": "2026-12-25",
+              "depreciation": "2026-12-25"
             },
             "source_url": "https://finance.yahoo.com/quote/SENORES.NS/financials/",
             "ebitda_margin_pct": null,
@@ -36156,18 +36378,18 @@
             "interest_expense": 203700000.0,
             "tax": 122300000.0,
             "depreciation": 168400000.0,
-            "observed_on": "2026-12-24",
+            "observed_on": "2026-12-25",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-24",
-              "pat": "2026-12-24",
-              "diluted_eps": "2026-12-24",
-              "ebit": "2026-12-24",
-              "operating_income": "2026-12-24",
-              "gross_profit": "2026-12-24",
-              "interest_expense": "2026-12-24",
-              "tax": "2026-12-24",
-              "depreciation": "2026-12-24"
+              "revenue": "2026-12-25",
+              "pat": "2026-12-25",
+              "diluted_eps": "2026-12-25",
+              "ebit": "2026-12-25",
+              "operating_income": "2026-12-25",
+              "gross_profit": "2026-12-25",
+              "interest_expense": "2026-12-25",
+              "tax": "2026-12-25",
+              "depreciation": "2026-12-25"
             },
             "source_url": "https://finance.yahoo.com/quote/SENORES.NS/financials/",
             "ebitda_margin_pct": null,
@@ -36507,9 +36729,9 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 30.67,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 37.9426,
+        "trailing_pe": 37.0558,
         "industry_pe": null,
-        "peer_median_pe": 67.66,
+        "peer_median_pe": 67.69,
         "roce": 15.51,
         "roe": 12.36,
         "return_method": "Matched fiscal-year EBIT or PAT divided by closing capital employed or equity",
@@ -36555,39 +36777,39 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [
           {
             "symbol": "ACUTAAS.NS",
-            "trailing_pe": 84.7061
+            "trailing_pe": 84.9869
           },
           {
             "symbol": "LAURUSLABS.NS",
-            "trailing_pe": 116.2752
+            "trailing_pe": 117.6755
           },
           {
             "symbol": "NEULANDLAB.NS",
-            "trailing_pe": 67.6599
+            "trailing_pe": 67.1212
           },
           {
             "symbol": "DIVISLAB.NS",
-            "trailing_pe": 101.6886
+            "trailing_pe": 102.02
           },
           {
             "symbol": "BLUEJET.NS",
-            "trailing_pe": 30.0125
+            "trailing_pe": 30.1906
           },
           {
             "symbol": "NAVINFLUOR.NS",
-            "trailing_pe": 66.4073
+            "trailing_pe": 67.6872
           },
           {
             "symbol": "GLAND.NS",
-            "trailing_pe": 44.7745
+            "trailing_pe": 44.8639
           }
         ],
         "peer_basis": "Tracked CDMO peers",
-        "peer_premium_pct": -43.92,
+        "peer_premium_pct": -45.26,
         "relative_valuation": "Below tracked-peer median"
       },
       "financial_memory": {
@@ -36738,18 +36960,18 @@
             "interest_expense": 238500000.0,
             "tax": 375700000.0,
             "depreciation": 312500000.0,
-            "observed_on": "2026-12-24",
+            "observed_on": "2026-12-25",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-24",
-              "pat": "2026-12-24",
-              "diluted_eps": "2026-12-24",
-              "ebit": "2026-12-24",
-              "operating_income": "2026-12-24",
-              "gross_profit": "2026-12-24",
-              "interest_expense": "2026-12-24",
-              "tax": "2026-12-24",
-              "depreciation": "2026-12-24"
+              "revenue": "2026-12-25",
+              "pat": "2026-12-25",
+              "diluted_eps": "2026-12-25",
+              "ebit": "2026-12-25",
+              "operating_income": "2026-12-25",
+              "gross_profit": "2026-12-25",
+              "interest_expense": "2026-12-25",
+              "tax": "2026-12-25",
+              "depreciation": "2026-12-25"
             },
             "source_url": "https://finance.yahoo.com/quote/SENORES.NS/financials/"
           },
@@ -36764,18 +36986,18 @@
             "interest_expense": 203700000.0,
             "tax": 122300000.0,
             "depreciation": 168400000.0,
-            "observed_on": "2026-12-24",
+            "observed_on": "2026-12-25",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-24",
-              "pat": "2026-12-24",
-              "diluted_eps": "2026-12-24",
-              "ebit": "2026-12-24",
-              "operating_income": "2026-12-24",
-              "gross_profit": "2026-12-24",
-              "interest_expense": "2026-12-24",
-              "tax": "2026-12-24",
-              "depreciation": "2026-12-24"
+              "revenue": "2026-12-25",
+              "pat": "2026-12-25",
+              "diluted_eps": "2026-12-25",
+              "ebit": "2026-12-25",
+              "operating_income": "2026-12-25",
+              "gross_profit": "2026-12-25",
+              "interest_expense": "2026-12-25",
+              "tax": "2026-12-25",
+              "depreciation": "2026-12-25"
             },
             "source_url": "https://finance.yahoo.com/quote/SENORES.NS/financials/"
           },
@@ -37022,7 +37244,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -37181,12 +37403,18 @@
             "trailing_pe": 37.9426,
             "price": 1163.7,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 37.0558,
+            "price": 1136.5,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
-          "trailing_pe": 38.0991,
-          "price": 1168.5,
+          "as_of": "2026-12-23",
+          "trailing_pe": 37.9426,
+          "price": 1163.7,
           "ttm_period": "2026-09-30"
         },
         "new_financial_period": false
@@ -37208,36 +37436,36 @@
           "peers": [
             {
               "symbol": "ACUTAAS.NS",
-              "trailing_pe": 84.7061
+              "trailing_pe": 84.9869
             },
             {
               "symbol": "LAURUSLABS.NS",
-              "trailing_pe": 116.2752
+              "trailing_pe": 117.6755
             },
             {
               "symbol": "NEULANDLAB.NS",
-              "trailing_pe": 67.6599
+              "trailing_pe": 67.1212
             },
             {
               "symbol": "DIVISLAB.NS",
-              "trailing_pe": 101.6886
+              "trailing_pe": 102.02
             },
             {
               "symbol": "BLUEJET.NS",
-              "trailing_pe": 30.0125
+              "trailing_pe": 30.1906
             },
             {
               "symbol": "NAVINFLUOR.NS",
-              "trailing_pe": 66.4073
+              "trailing_pe": 67.6872
             },
             {
               "symbol": "GLAND.NS",
-              "trailing_pe": 44.7745
+              "trailing_pe": 44.8639
             }
           ],
           "peer_basis": "Tracked CDMO peers",
-          "peer_median_pe": 67.66,
-          "peer_premium_pct": -43.92,
+          "peer_median_pe": 67.69,
+          "peer_premium_pct": -45.26,
           "relative_valuation": "Below tracked-peer median"
         }
       }
@@ -37284,41 +37512,41 @@
       "industry": "Drug Manufacturers - Specialty & Generic",
       "business": "Gland Pharma Limited engages in manufacturing and sale of injectable formulations in India, the United States, Europe, Canada, Australia, New Zealand, and internationally. It engages in research and development of active pharmaceutical ingredient products, including synthesis of complex drug molecules, such as low molecular weight heparins, corticosteroids, peptides, and cytotoxic molecules. The company also offers its products for various therapeutic categories, such as anti- diabetic, anti-malarial, anti-infectives, anti-neoplastic, and neurological and central nervous system; blood related, ophthalmics and otologicals, cardiac, gastro-intestinal, and hormonal products; pain, neuromuscular",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 3355.4,
-        "change_pct": 0.82,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": 0.58,
+        "as_of": "2026-12-24",
+        "price": 3362.1,
+        "change_pct": 0.2,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": 1.16,
         "relative_strength_pp": {
-          "1m": 1.06,
-          "3m": 5.1
+          "1m": 2.5,
+          "3m": 6.91
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": 0.82,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": 0.2,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": 1.76,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": 0.41,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": 14.12,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": 15.27,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 265181.0,
-        "volume_ratio": 1.0179,
-        "rsi14": 52.4,
-        "distance_200dma_pct": 23.67,
-        "distance_52w_high_pct": -5.08,
+        "volume": 389338.0,
+        "volume_ratio": 1.4858,
+        "rsi14": 53.0,
+        "distance_200dma_pct": 23.62,
+        "distance_52w_high_pct": -4.89,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)",
-        "peer_relative_change_pp": 0.06,
+        "peer_relative_change_pp": 0.09,
         "peer_benchmark_count": 6
       },
       "fundamentals": {
@@ -38140,9 +38368,9 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 74.94,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 44.7745,
+        "trailing_pe": 44.8639,
         "industry_pe": null,
-        "peer_median_pe": 67.66,
+        "peer_median_pe": 67.69,
         "roce": 13.7,
         "roe": 9.92,
         "return_method": "Matched fiscal-year EBIT or PAT divided by closing capital employed or equity",
@@ -38188,39 +38416,39 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [
           {
             "symbol": "ACUTAAS.NS",
-            "trailing_pe": 84.7061
+            "trailing_pe": 84.9869
           },
           {
             "symbol": "LAURUSLABS.NS",
-            "trailing_pe": 116.2752
+            "trailing_pe": 117.6755
           },
           {
             "symbol": "NEULANDLAB.NS",
-            "trailing_pe": 67.6599
+            "trailing_pe": 67.1212
           },
           {
             "symbol": "DIVISLAB.NS",
-            "trailing_pe": 101.6886
+            "trailing_pe": 102.02
           },
           {
             "symbol": "BLUEJET.NS",
-            "trailing_pe": 30.0125
+            "trailing_pe": 30.1906
           },
           {
             "symbol": "NAVINFLUOR.NS",
-            "trailing_pe": 66.4073
+            "trailing_pe": 67.6872
           },
           {
             "symbol": "SENORES.NS",
-            "trailing_pe": 37.9426
+            "trailing_pe": 37.0558
           }
         ],
         "peer_basis": "Tracked CDMO peers",
-        "peer_premium_pct": -33.82,
+        "peer_premium_pct": -33.72,
         "relative_valuation": "Below tracked-peer median"
       },
       "financial_memory": {
@@ -38659,7 +38887,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -38885,12 +39113,18 @@
             "trailing_pe": 44.7745,
             "price": 3355.4,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 44.8639,
+            "price": 3362.1,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
-          "trailing_pe": 44.4115,
-          "price": 3328.2,
+          "as_of": "2026-12-23",
+          "trailing_pe": 44.7745,
+          "price": 3355.4,
           "ttm_period": "2026-09-30"
         },
         "new_financial_period": false
@@ -38920,36 +39154,36 @@
           "peers": [
             {
               "symbol": "ACUTAAS.NS",
-              "trailing_pe": 84.7061
+              "trailing_pe": 84.9869
             },
             {
               "symbol": "LAURUSLABS.NS",
-              "trailing_pe": 116.2752
+              "trailing_pe": 117.6755
             },
             {
               "symbol": "NEULANDLAB.NS",
-              "trailing_pe": 67.6599
+              "trailing_pe": 67.1212
             },
             {
               "symbol": "DIVISLAB.NS",
-              "trailing_pe": 101.6886
+              "trailing_pe": 102.02
             },
             {
               "symbol": "BLUEJET.NS",
-              "trailing_pe": 30.0125
+              "trailing_pe": 30.1906
             },
             {
               "symbol": "NAVINFLUOR.NS",
-              "trailing_pe": 66.4073
+              "trailing_pe": 67.6872
             },
             {
               "symbol": "SENORES.NS",
-              "trailing_pe": 37.9426
+              "trailing_pe": 37.0558
             }
           ],
           "peer_basis": "Tracked CDMO peers",
-          "peer_median_pe": 67.66,
-          "peer_premium_pct": -33.82,
+          "peer_median_pe": 67.69,
+          "peer_premium_pct": -33.72,
           "relative_valuation": "Below tracked-peer median"
         }
       }
@@ -38993,41 +39227,41 @@
       "industry": "Drug Manufacturers - Specialty & Generic",
       "business": "Windlas Biotech Limited, a contract development and manufacturing organization, manufactures and trades in pharmaceutical products in India. The company offers contract manufacturing; customized formulations; contract research and manufacturing services; customized formulation; and regulatory services. It also manufactures tablets, capsules, oral solids, modified-release formulations, chewable and dispersible tablets, customized generics, and complex generics and multi-drug combinations, as well as injectables, including liquid vials, lyophilized vials, and ampoules. In addition, the company offers generic drugs for respiratory, anti-diabetic, gastroenterology, cardiovascular and multivitami",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 922.75,
-        "change_pct": 0.32,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": 0.08,
+        "as_of": "2026-12-24",
+        "price": 924.35,
+        "change_pct": 0.17,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": 1.13,
         "relative_strength_pp": {
-          "1m": -2.76,
-          "3m": -27.32
+          "1m": -0.3,
+          "3m": -24.5
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": 0.32,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": 0.17,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": -2.06,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": -2.39,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": -18.3,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": -16.14,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 17612.0,
-        "volume_ratio": 0.4592,
-        "rsi14": 46.8,
-        "distance_200dma_pct": 0.22,
-        "distance_52w_high_pct": -21.93,
+        "volume": 11400.0,
+        "volume_ratio": 0.3003,
+        "rsi14": 47.2,
+        "distance_200dma_pct": 0.39,
+        "distance_52w_high_pct": -21.8,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)",
-        "peer_relative_change_pp": -0.48,
+        "peer_relative_change_pp": 0.04,
         "peer_benchmark_count": 6
       },
       "fundamentals": {
@@ -39395,18 +39629,18 @@
             "interest_expense": 48260000.0,
             "tax": 205210000.0,
             "depreciation": 307430000.0,
-            "observed_on": "2026-12-24",
+            "observed_on": "2026-12-25",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-24",
-              "pat": "2026-12-24",
-              "diluted_eps": "2026-12-24",
-              "ebit": "2026-12-24",
-              "operating_income": "2026-12-24",
-              "gross_profit": "2026-12-24",
-              "interest_expense": "2026-12-24",
-              "tax": "2026-12-24",
-              "depreciation": "2026-12-24"
+              "revenue": "2026-12-25",
+              "pat": "2026-12-25",
+              "diluted_eps": "2026-12-25",
+              "ebit": "2026-12-25",
+              "operating_income": "2026-12-25",
+              "gross_profit": "2026-12-25",
+              "interest_expense": "2026-12-25",
+              "tax": "2026-12-25",
+              "depreciation": "2026-12-25"
             },
             "source_url": "https://finance.yahoo.com/quote/WINDLAS.NS/financials/",
             "ebitda_margin_pct": null,
@@ -39456,18 +39690,18 @@
             "interest_expense": 43820000.0,
             "tax": 187640000.0,
             "depreciation": 279850000.0,
-            "observed_on": "2026-12-24",
+            "observed_on": "2026-12-25",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-24",
-              "pat": "2026-12-24",
-              "diluted_eps": "2026-12-24",
-              "ebit": "2026-12-24",
-              "operating_income": "2026-12-24",
-              "gross_profit": "2026-12-24",
-              "interest_expense": "2026-12-24",
-              "tax": "2026-12-24",
-              "depreciation": "2026-12-24"
+              "revenue": "2026-12-25",
+              "pat": "2026-12-25",
+              "diluted_eps": "2026-12-25",
+              "ebit": "2026-12-25",
+              "operating_income": "2026-12-25",
+              "gross_profit": "2026-12-25",
+              "interest_expense": "2026-12-25",
+              "tax": "2026-12-25",
+              "depreciation": "2026-12-25"
             },
             "source_url": "https://finance.yahoo.com/quote/WINDLAS.NS/financials/",
             "ebitda_margin_pct": null,
@@ -39807,9 +40041,9 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 31.42,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 29.3682,
+        "trailing_pe": 29.4192,
         "industry_pe": null,
-        "peer_median_pe": 36.79,
+        "peer_median_pe": 36.74,
         "roce": 15.65,
         "roe": 11.44,
         "return_method": "Matched fiscal-year EBIT or PAT divided by closing capital employed or equity",
@@ -39855,19 +40089,19 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [
           {
             "symbol": "INNOVACAP.NS",
-            "trailing_pe": 33.0165
+            "trailing_pe": 33.0353
           },
           {
             "symbol": "AKUMS.NS",
-            "trailing_pe": 40.5661
+            "trailing_pe": 40.4377
           }
         ],
         "peer_basis": "Tracked CMO peers",
-        "peer_premium_pct": -20.17,
+        "peer_premium_pct": -19.93,
         "relative_valuation": "Below tracked-peer median"
       },
       "financial_memory": {
@@ -40018,18 +40252,18 @@
             "interest_expense": 48260000.0,
             "tax": 205210000.0,
             "depreciation": 307430000.0,
-            "observed_on": "2026-12-24",
+            "observed_on": "2026-12-25",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-24",
-              "pat": "2026-12-24",
-              "diluted_eps": "2026-12-24",
-              "ebit": "2026-12-24",
-              "operating_income": "2026-12-24",
-              "gross_profit": "2026-12-24",
-              "interest_expense": "2026-12-24",
-              "tax": "2026-12-24",
-              "depreciation": "2026-12-24"
+              "revenue": "2026-12-25",
+              "pat": "2026-12-25",
+              "diluted_eps": "2026-12-25",
+              "ebit": "2026-12-25",
+              "operating_income": "2026-12-25",
+              "gross_profit": "2026-12-25",
+              "interest_expense": "2026-12-25",
+              "tax": "2026-12-25",
+              "depreciation": "2026-12-25"
             },
             "source_url": "https://finance.yahoo.com/quote/WINDLAS.NS/financials/"
           },
@@ -40044,18 +40278,18 @@
             "interest_expense": 43820000.0,
             "tax": 187640000.0,
             "depreciation": 279850000.0,
-            "observed_on": "2026-12-24",
+            "observed_on": "2026-12-25",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-24",
-              "pat": "2026-12-24",
-              "diluted_eps": "2026-12-24",
-              "ebit": "2026-12-24",
-              "operating_income": "2026-12-24",
-              "gross_profit": "2026-12-24",
-              "interest_expense": "2026-12-24",
-              "tax": "2026-12-24",
-              "depreciation": "2026-12-24"
+              "revenue": "2026-12-25",
+              "pat": "2026-12-25",
+              "diluted_eps": "2026-12-25",
+              "ebit": "2026-12-25",
+              "operating_income": "2026-12-25",
+              "gross_profit": "2026-12-25",
+              "interest_expense": "2026-12-25",
+              "tax": "2026-12-25",
+              "depreciation": "2026-12-25"
             },
             "source_url": "https://finance.yahoo.com/quote/WINDLAS.NS/financials/"
           },
@@ -40302,7 +40536,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -40528,12 +40762,18 @@
             "trailing_pe": 29.3682,
             "price": 922.75,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 29.4192,
+            "price": 924.35,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
-          "trailing_pe": 29.2743,
-          "price": 919.8,
+          "as_of": "2026-12-23",
+          "trailing_pe": 29.3682,
+          "price": 922.75,
           "ttm_period": "2026-09-30"
         },
         "new_financial_period": false
@@ -40555,16 +40795,16 @@
           "peers": [
             {
               "symbol": "INNOVACAP.NS",
-              "trailing_pe": 33.0165
+              "trailing_pe": 33.0353
             },
             {
               "symbol": "AKUMS.NS",
-              "trailing_pe": 40.5661
+              "trailing_pe": 40.4377
             }
           ],
           "peer_basis": "Tracked CMO peers",
-          "peer_median_pe": 36.79,
-          "peer_premium_pct": -20.17,
+          "peer_median_pe": 36.74,
+          "peer_premium_pct": -19.93,
           "relative_valuation": "Below tracked-peer median"
         }
       }
@@ -40610,41 +40850,41 @@
       "industry": "Drug Manufacturers - Specialty & Generic",
       "business": "Akums Drugs and Pharmaceuticals Limited manufactures and sells pharmaceutical products and active pharmaceutical ingredients India and internationally. The company provides drugs, ayurvedic, nutraceuticals, food and dietary supplements, derma and cosmetics, healthcare and hospital products, over-the-counter (OTC) products, active pharmaceutical ingredients, excipients, and compounds. It also offers branded formulations on various dosage forms, including tablets, hard and soft gelatin capsules, liquid orals, sachets, vials, ampoules, form-fill-seal products, topical preparations, eye drops, dry powder injections, and gummies for therapeutic areas, such as antiinfectives, pain management, gast",
       "market": {
-        "as_of": "2026-12-23",
-        "price": 963.85,
-        "change_pct": 0.78,
-        "benchmark_change_pct": 0.24,
-        "relative_change_pp": 0.54,
+        "as_of": "2026-12-24",
+        "price": 960.8,
+        "change_pct": -0.32,
+        "benchmark_change_pct": -0.96,
+        "relative_change_pp": 0.64,
         "relative_strength_pp": {
-          "1m": 32.85,
-          "3m": 8.32
+          "1m": 33.21,
+          "3m": 10.57
         },
         "comparable_windows": {
           "1d": {
-            "start": "2026-12-22",
-            "stock_pct": 0.78,
-            "benchmark_pct": 0.24
+            "start": "2026-12-23",
+            "stock_pct": -0.32,
+            "benchmark_pct": -0.96
           },
           "1m": {
-            "start": "2026-11-23",
-            "stock_pct": 33.55,
-            "benchmark_pct": 0.7
+            "start": "2026-11-25",
+            "stock_pct": 31.12,
+            "benchmark_pct": -2.09
           },
           "3m": {
-            "start": "2026-09-21",
-            "stock_pct": 17.34,
-            "benchmark_pct": 9.02
+            "start": "2026-09-22",
+            "stock_pct": 18.93,
+            "benchmark_pct": 8.36
           }
         },
-        "volume": 229489.0,
-        "volume_ratio": 0.497,
-        "rsi14": 76.7,
-        "distance_200dma_pct": 38.39,
-        "distance_52w_high_pct": -2.64,
+        "volume": 330570.0,
+        "volume_ratio": 0.7239,
+        "rsi14": 75.6,
+        "distance_200dma_pct": 37.43,
+        "distance_52w_high_pct": -2.95,
         "status": "AVAILABLE",
         "source": "screener.in",
         "benchmark": "NIFTY 50 (same sessions)",
-        "peer_relative_change_pp": 0.0,
+        "peer_relative_change_pp": -0.51,
         "peer_benchmark_count": 6
       },
       "fundamentals": {
@@ -41426,9 +41666,9 @@
         "cash_flow_unit": "INR",
         "ttm_eps": 23.76,
         "ttm_period": "2026-09-30",
-        "trailing_pe": 40.5661,
+        "trailing_pe": 40.4377,
         "industry_pe": null,
-        "peer_median_pe": 31.19,
+        "peer_median_pe": 31.23,
         "roce": 10.82,
         "roe": 7.7,
         "return_method": "Matched fiscal-year EBIT or PAT divided by closing capital employed or equity",
@@ -41474,19 +41714,19 @@
         "pe_change_7d_pct": null,
         "pe_change_30d_pct": null,
         "observed_pe_median": null,
-        "observed_pe_count": 3,
+        "observed_pe_count": 4,
         "peers": [
           {
             "symbol": "INNOVACAP.NS",
-            "trailing_pe": 33.0165
+            "trailing_pe": 33.0353
           },
           {
             "symbol": "WINDLAS.NS",
-            "trailing_pe": 29.3682
+            "trailing_pe": 29.4192
           }
         ],
         "peer_basis": "Tracked CMO peers",
-        "peer_premium_pct": 30.06,
+        "peer_premium_pct": 29.48,
         "relative_valuation": "Above tracked-peer median"
       },
       "financial_memory": {
@@ -41917,7 +42157,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-24T02:52:37.986251+00:00",
+      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -42093,12 +42333,18 @@
             "trailing_pe": 40.5661,
             "price": 963.85,
             "ttm_period": "2026-09-30"
+          },
+          {
+            "as_of": "2026-12-24",
+            "trailing_pe": 40.4377,
+            "price": 960.8,
+            "ttm_period": "2026-09-30"
           }
         ],
         "previous_observation": {
-          "as_of": "2026-12-22",
-          "trailing_pe": 40.2504,
-          "price": 956.35,
+          "as_of": "2026-12-23",
+          "trailing_pe": 40.5661,
+          "price": 963.85,
           "ttm_period": "2026-09-30"
         },
         "new_financial_period": false
@@ -42120,16 +42366,16 @@
           "peers": [
             {
               "symbol": "INNOVACAP.NS",
-              "trailing_pe": 33.0165
+              "trailing_pe": 33.0353
             },
             {
               "symbol": "WINDLAS.NS",
-              "trailing_pe": 29.3682
+              "trailing_pe": 29.4192
             }
           ],
           "peer_basis": "Tracked CMO peers",
-          "peer_median_pe": 31.19,
-          "peer_premium_pct": 30.06,
+          "peer_median_pe": 31.23,
+          "peer_premium_pct": 29.48,
           "relative_valuation": "Above tracked-peer median"
         }
       }
@@ -42138,7 +42384,7 @@
   "total_companies_monitored": 25,
   "market_flows": [],
   "intake": {
-    "generated_at": "2026-12-24T02:52:37.986251+00:00",
+    "generated_at": "2026-12-25T02:43:08.695514+00:00",
     "stale": false,
     "status": "PARTIAL",
     "age_hours": 0.0,
@@ -42156,14 +42402,6 @@
         "source": "BSE announcements (tenders/contracts)"
       },
       {
-        "source": "Financial Express (markets)",
-        "scheme_id": "gobardhan"
-      },
-      {
-        "source": "Financial Express (markets)",
-        "scheme_id": "pharma_cdmo"
-      },
-      {
         "source": "Reuters India Energy & Commodities",
         "scheme_id": "samudra_manthan"
       },
@@ -42173,10 +42411,6 @@
       },
       {
         "source": "Reuters",
-        "scheme_id": "pharma_cdmo"
-      },
-      {
-        "source": "US FDA: What's New Related to Drugs",
         "scheme_id": "pharma_cdmo"
       },
       {
@@ -42210,10 +42444,6 @@
       {
         "source": "coordinator::pharma_cdmo::dgtr_anti_dumping",
         "scheme_id": "pharma_cdmo"
-      },
-      {
-        "source": "coordinator::pharma_cdmo::fe_markets_rss",
-        "scheme_id": "pharma_cdmo"
       }
     ],
     "checked_sources": [
@@ -42223,6 +42453,14 @@
       },
       {
         "source": "Mint",
+        "scheme_id": "pharma_cdmo"
+      },
+      {
+        "source": "Financial Express (markets)",
+        "scheme_id": "gobardhan"
+      },
+      {
+        "source": "Financial Express (markets)",
         "scheme_id": "pharma_cdmo"
       },
       {
@@ -42259,6 +42497,10 @@
       },
       {
         "source": "Express Pharma",
+        "scheme_id": "pharma_cdmo"
+      },
+      {
+        "source": "US FDA: What's New Related to Drugs",
         "scheme_id": "pharma_cdmo"
       },
       {
@@ -42386,13 +42628,16 @@
         "scheme_id": "pharma_cdmo"
       },
       {
+        "source": "coordinator::pharma_cdmo::fe_markets_rss",
+        "scheme_id": "pharma_cdmo"
+      },
+      {
         "source": "coordinator::pharma_cdmo::reuters_healthcare_rss",
         "scheme_id": "pharma_cdmo"
       }
     ]
   },
   "source_health": {
-    "media::https://www.livemint.com/rss/markets": "OK",
     "media::https://www.moneycontrol.com/rss/marketreports.xml": "OK",
     "media::https://energy.economictimes.indiatimes.com/rss/oil-and-gas": "OK",
     "media::https://www.business-standard.com/rss/companies-news.rss": "FAILED",
@@ -42440,18 +42685,16 @@
     "coordinator::pharma_cdmo::et_pharma_rss": "OK",
     "coordinator::pharma_cdmo::mint_markets_rss": "OK",
     "coordinator::pharma_cdmo::bs_pharma_rss": "OK",
+    "coordinator::pharma_cdmo::fe_markets_rss": "OK",
     "coordinator::pharma_cdmo::reuters_healthcare_rss": "OK",
     "NSE block deals": "DEGRADED",
     "BSE bulk deals": "DEGRADED",
     "NSE announcements (tenders/contracts)": "DEGRADED",
     "BSE announcements (tenders/contracts)": "DEGRADED",
-    "Financial Express (markets)": "DEGRADED",
     "Reuters India Energy & Commodities": "DEGRADED",
     "Business Standard Hydrocarbon & Economy": "DEGRADED",
     "Reuters": "DEGRADED",
-    "US FDA: What's New Related to Drugs": "DEGRADED",
-    "coordinator::pharma_cdmo::dgtr_anti_dumping": "DEGRADED",
-    "coordinator::pharma_cdmo::fe_markets_rss": "DEGRADED"
+    "coordinator::pharma_cdmo::dgtr_anti_dumping": "DEGRADED"
   },
   "is_degraded": true
 }
