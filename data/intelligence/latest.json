@@ -1,7 +1,7 @@
 {
-  "snapshot_id": "MEGA-20261225-024414",
+  "snapshot_id": "MEGA-20261228-021916",
   "schema_version": "2.0",
-  "generated_at": "2026-12-25T02:44:14.712861+00:00",
+  "generated_at": "2026-12-28T02:19:16.562011+00:00",
   "scheme_ids": [
     "gobardhan",
     "samudra_manthan",
@@ -13,7 +13,7 @@
       "name": "GOBARdhan (Galvanizing Organic Bio-Agro Resources Dhan)",
       "description": "Government umbrella initiative covering CBG, Bio-CNG, SATAT, and organic bio-fertilizer commercialization.",
       "watchlist_count": 7,
-      "last_update": "2026-12-25T02:44:14.712861+00:00",
+      "last_update": "2026-12-28T02:19:16.562011+00:00",
       "important_sources": [
         "PIB Ministry of Petroleum & Natural Gas",
         "GOBARdhan Unified Registration Portal",
@@ -22,6 +22,60 @@
         "Central Public Procurement Portal (tenders)"
       ],
       "policy_news": [
+        {
+          "evidence_id": "n-1ff4b22e6b74d979098b",
+          "title": "Christmas food waste boosts Denmark’s biogas production by up to 60%",
+          "url": "https://bioenergytimes.com/christmas-food-waste-boosts-denmarks-biogas-production-by-up-to-60/",
+          "date": "2026-12-26",
+          "published_at": "2026-12-26T09:06:38+00:00",
+          "source": "BioEnergy Times: Biogas & CBG",
+          "source_id": "bioenergy-times-cbg",
+          "upstream_event_id": "",
+          "event_type": "SECTOR_NEWS",
+          "geography": "",
+          "source_kind": "editorial",
+          "official": false,
+          "summary": "",
+          "scheme_id": "gobardhan",
+          "match_reason": "sector headline: biogas",
+          "relevance": "theme_context_only"
+        },
+        {
+          "evidence_id": "n-499dc8f7f9b0c0f173e1",
+          "title": "Gorakhpur to get Rs 125 crore CBG plant with 200-tonne daily waste processing capacity",
+          "url": "https://bioenergytimes.com/gorakhpur-to-get-rs-125-crore-cbg-plant-with-200-tonne-daily-waste-processing-capacity/",
+          "date": "2026-12-25",
+          "published_at": "2026-12-25T10:11:29+00:00",
+          "source": "BioEnergy Times: Biogas & CBG",
+          "source_id": "bioenergy-times-cbg",
+          "upstream_event_id": "",
+          "event_type": "SECTOR_NEWS",
+          "geography": "",
+          "source_kind": "editorial",
+          "official": false,
+          "summary": "",
+          "scheme_id": "gobardhan",
+          "match_reason": "sector headline: cbg plant",
+          "relevance": "theme_context_only"
+        },
+        {
+          "evidence_id": "n-6bd1f79d8e0180866e19",
+          "title": "TruAlt arm gets in-principle nod for Rs 75 crore aid for three CBG plants",
+          "url": "https://bioenergytimes.com/trualt-arm-gets-in-principle-nod-for-rs-75-crore-aid-for-three-cbg-plants/",
+          "date": "2026-12-25",
+          "published_at": "2026-12-25T07:12:06+00:00",
+          "source": "BioEnergy Times: Biogas & CBG",
+          "source_id": "bioenergy-times-cbg",
+          "upstream_event_id": "",
+          "event_type": "SECTOR_NEWS",
+          "geography": "",
+          "source_kind": "editorial",
+          "official": false,
+          "summary": "",
+          "scheme_id": "gobardhan",
+          "match_reason": "sector headline: cbg plants",
+          "relevance": "theme_context_only"
+        },
         {
           "evidence_id": "n-2aef0ebeca3b8f8b6df6",
           "title": "101 CBG applications under earlier MNRE programme not eligible for Gobardhan Scheme: Government",
@@ -402,14 +456,14 @@
         }
       ],
       "intake_status": "PARTIAL",
-      "news_as_of": "2026-12-25T02:43:08.695514+00:00"
+      "news_as_of": "2026-12-28T02:18:01.369977+00:00"
     },
     "samudra_manthan": {
       "scheme_id": "samudra_manthan",
       "name": "Samudra Manthan (National Offshore Exploration Scheme)",
       "description": "Government umbrella initiative covering deepwater and ultra-deepwater oil and gas exploration, OALP block development, seismic surveys, and offshore drilling.",
       "watchlist_count": 4,
-      "last_update": "2026-12-25T02:44:14.712861+00:00",
+      "last_update": "2026-12-28T02:19:16.562011+00:00",
       "important_sources": [
         "Directorate General of Hydrocarbons (DGH)",
         "PIB Ministry of Petroleum & Natural Gas",
@@ -421,6 +475,24 @@
         "Reliance Industries Investor Disclosures"
       ],
       "policy_news": [
+        {
+          "evidence_id": "n-f01d790c52018c1f07c7",
+          "title": "India achieves 44% of FY27 offshore drilling target in first seven months",
+          "url": "https://energy.economictimes.indiatimes.com/news/oil-and-gas/india-achieves-44-of-fy27-offshore-drilling-target-in-first-seven-months/137057053",
+          "date": "2026-12-26",
+          "published_at": "2026-12-26T08:10:49+00:00",
+          "source": "The Economic Times EnergyWorld (Oil & Gas)",
+          "source_id": "",
+          "upstream_event_id": "",
+          "event_type": "",
+          "geography": "",
+          "source_kind": "editorial",
+          "official": false,
+          "summary": "Of the 56 offshore wells drilled during April–October, ONGC accounted for 54, while Oil India drilled the remaining two.",
+          "scheme_id": "samudra_manthan",
+          "match_reason": "theme cue: offshore drilling",
+          "relevance": "theme_context_only"
+        },
         {
           "evidence_id": "n-2739c55e59743f141e0d",
           "title": "bp signs HoA for northern Gabon deepwater PSA talks",
@@ -495,14 +567,14 @@
         }
       ],
       "intake_status": "PARTIAL",
-      "news_as_of": "2026-12-25T02:43:08.695514+00:00"
+      "news_as_of": "2026-12-28T02:18:01.369977+00:00"
     },
     "pharma_cdmo": {
       "scheme_id": "pharma_cdmo",
       "name": "Pharma CDMO, CRDMO & CMO",
       "description": "Isolated scheme tracking Indian Pharma CDMO, CRDMO, and CMO companies (8 GREEN active, 6 YELLOW watch, 7 ORANGE excluded) alongside regulatory, capex, trade-deal, and BIOSECURE catalysts.",
       "watchlist_count": 14,
-      "last_update": "2026-12-25T02:44:14.712861+00:00",
+      "last_update": "2026-12-28T02:19:16.562011+00:00",
       "important_sources": [
         "USFDA Warning Letters & Inspections",
         "USFDA Recalls & MedWatch Safety Alerts",
@@ -552,7 +624,7 @@
         }
       ],
       "intake_status": "PARTIAL",
-      "news_as_of": "2026-12-25T02:43:08.695514+00:00",
+      "news_as_of": "2026-12-28T02:18:01.369977+00:00",
       "pharma_cdmo_meta": {
         "scheme_id": "pharma_cdmo",
         "last_updated": "2026-12-20",
@@ -1158,6 +1230,42 @@
       "mapping_rationale": "Largest OMC with CBG offtake agreements (IndiGreen brand); SATAT commercial offtake.",
       "evidence": [
         {
+          "evidence_id": "n-3185ec086f8b025b59a8",
+          "title": "10 high dividend yield stocks for 2027: Coal India, REC, PTL Enterprises, Indian Oil and others to watch | List",
+          "url": "https://www.livemint.com/market/stock-market-news/10-high-dividend-yield-stocks-for-2027-coal-india-rec-ptl-enterprises-indian-oil-and-others-to-watch-list-11798349094508.html",
+          "date": "2026-12-27",
+          "published_at": "2026-12-27T06:01:51+00:00",
+          "source": "Mint",
+          "source_id": "",
+          "upstream_event_id": "",
+          "event_type": "",
+          "geography": "",
+          "source_kind": "editorial",
+          "official": false,
+          "summary": "Investors tracking potential dividend income in 2027 may consider the ten stocks featured, among them Taparia Tools, Coal India, REC and Indian Oil.",
+          "scheme_id": "gobardhan",
+          "match_reason": "distinctive issuer name in headline",
+          "relevance": "issuer_named"
+        },
+        {
+          "evidence_id": "n-760c5c8a6322e31c08a8",
+          "title": "Indian Oil dividend record date this week: Maharatna PSU to reward investors - Check amount, timeline and other details",
+          "url": "https://www.livemint.com/market/stock-market-news/indian-oil-dividend-record-date-this-week-maharatna-psu-to-reward-investors-check-amount-timeline-and-other-details-11798366605668.html",
+          "date": "2026-12-27",
+          "published_at": "2026-12-27T11:27:05+00:00",
+          "source": "Mint",
+          "source_id": "",
+          "upstream_event_id": "",
+          "event_type": "",
+          "geography": "",
+          "source_kind": "editorial",
+          "official": false,
+          "summary": "Indian Oil Corporation declared an interim dividend of ₹3 per share for FY2026–27, with December 30, 2026, set as the record date. Payment is due within 30 days of declaration. The shares closed 0.48% higher at ₹146.70 on December 24.",
+          "scheme_id": "gobardhan",
+          "match_reason": "distinctive issuer name in headline",
+          "relevance": "issuer_named"
+        },
+        {
           "evidence_id": "n-0dabad620521ee81b28f",
           "title": "Indian Oil dividend 2026: Good news for IOC shareholders! PSU stock declares ₹3/share payout | Check record date",
           "url": "https://www.livemint.com/market/stock-market-news/indian-oil-dividend-2026-good-news-for-ioc-shareholders-psu-stock-declares-rs-3-share-payout-check-record-date-11798013616827.html",
@@ -1291,6 +1399,24 @@
       "updated_at": "2026-12-24",
       "mapping_rationale": "Tracked in the CDMO segment",
       "evidence": [
+        {
+          "evidence_id": "n-3960d1f3d114964c1395",
+          "title": "Nifty Pharma stocks on a high-dose rally! Laurus Labs, Gland Pharma and 6 others rally up to 163%; what’s next in 2027?",
+          "url": "https://www.livemint.com/market/stock-market-news/nifty-pharma-stocks-on-a-high-dose-rally-laurus-labs-gland-pharma-and-6-others-rally-up-to-163-what-s-next-in-2027-11798361026015.html",
+          "date": "2026-12-27",
+          "published_at": "2026-12-27T09:25:14+00:00",
+          "source": "Mint",
+          "source_id": "",
+          "upstream_event_id": "",
+          "event_type": "",
+          "geography": "",
+          "source_kind": "editorial",
+          "official": false,
+          "summary": "Nifty Pharma surged 38.5% in 2026, led by Laurus Labs, Divi’s Laboratories and Gland Pharma. Gains were supported by resilient domestic demand, improving US generics profitability and opportunities from supply-chain shifts and weight-loss drugs.",
+          "scheme_id": "pharma_cdmo",
+          "match_reason": "distinctive issuer name in headline",
+          "relevance": "issuer_named"
+        },
         {
           "evidence_id": "n-3226df5e389032782d80",
           "title": "Laurus Labs, Sai Life hit new highs in weak market; zoom up to 163% YTD",
@@ -1442,7 +1568,26 @@
       "change_pct": 0.2,
       "updated_at": "2026-12-24",
       "mapping_rationale": "Tracked in the CDMO segment",
-      "evidence": []
+      "evidence": [
+        {
+          "evidence_id": "n-3960d1f3d114964c1395",
+          "title": "Nifty Pharma stocks on a high-dose rally! Laurus Labs, Gland Pharma and 6 others rally up to 163%; what’s next in 2027?",
+          "url": "https://www.livemint.com/market/stock-market-news/nifty-pharma-stocks-on-a-high-dose-rally-laurus-labs-gland-pharma-and-6-others-rally-up-to-163-what-s-next-in-2027-11798361026015.html",
+          "date": "2026-12-27",
+          "published_at": "2026-12-27T09:25:14+00:00",
+          "source": "Mint",
+          "source_id": "",
+          "upstream_event_id": "",
+          "event_type": "",
+          "geography": "",
+          "source_kind": "editorial",
+          "official": false,
+          "summary": "Nifty Pharma surged 38.5% in 2026, led by Laurus Labs, Divi’s Laboratories and Gland Pharma. Gains were supported by resilient domestic demand, improving US generics profitability and opportunities from supply-chain shifts and weight-loss drugs.",
+          "scheme_id": "pharma_cdmo",
+          "match_reason": "distinctive issuer name in headline",
+          "relevance": "issuer_named"
+        }
+      ]
     },
     "WINDLAS.NS": {
       "symbol": "WINDLAS.NS",
@@ -2849,7 +2994,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -4446,7 +4591,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -5973,7 +6118,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -7534,7 +7679,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -9184,7 +9329,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -10830,7 +10975,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -12459,6 +12604,42 @@
       "coverage_notes": [],
       "news": [
         {
+          "evidence_id": "n-3185ec086f8b025b59a8",
+          "title": "10 high dividend yield stocks for 2027: Coal India, REC, PTL Enterprises, Indian Oil and others to watch | List",
+          "url": "https://www.livemint.com/market/stock-market-news/10-high-dividend-yield-stocks-for-2027-coal-india-rec-ptl-enterprises-indian-oil-and-others-to-watch-list-11798349094508.html",
+          "date": "2026-12-27",
+          "published_at": "2026-12-27T06:01:51+00:00",
+          "source": "Mint",
+          "source_id": "",
+          "upstream_event_id": "",
+          "event_type": "",
+          "geography": "",
+          "source_kind": "editorial",
+          "official": false,
+          "summary": "Investors tracking potential dividend income in 2027 may consider the ten stocks featured, among them Taparia Tools, Coal India, REC and Indian Oil.",
+          "scheme_id": "gobardhan",
+          "match_reason": "distinctive issuer name in headline",
+          "relevance": "issuer_named"
+        },
+        {
+          "evidence_id": "n-760c5c8a6322e31c08a8",
+          "title": "Indian Oil dividend record date this week: Maharatna PSU to reward investors - Check amount, timeline and other details",
+          "url": "https://www.livemint.com/market/stock-market-news/indian-oil-dividend-record-date-this-week-maharatna-psu-to-reward-investors-check-amount-timeline-and-other-details-11798366605668.html",
+          "date": "2026-12-27",
+          "published_at": "2026-12-27T11:27:05+00:00",
+          "source": "Mint",
+          "source_id": "",
+          "upstream_event_id": "",
+          "event_type": "",
+          "geography": "",
+          "source_kind": "editorial",
+          "official": false,
+          "summary": "Indian Oil Corporation declared an interim dividend of ₹3 per share for FY2026–27, with December 30, 2026, set as the record date. Payment is due within 30 days of declaration. The shares closed 0.48% higher at ₹146.70 on December 24.",
+          "scheme_id": "gobardhan",
+          "match_reason": "distinctive issuer name in headline",
+          "relevance": "issuer_named"
+        },
+        {
           "evidence_id": "n-0dabad620521ee81b28f",
           "title": "Indian Oil dividend 2026: Good news for IOC shareholders! PSU stock declares ₹3/share payout | Check record date",
           "url": "https://www.livemint.com/market/stock-market-news/indian-oil-dividend-2026-good-news-for-ioc-shareholders-psu-stock-declares-rs-3-share-payout-check-record-date-11798013616827.html",
@@ -12477,7 +12658,7 @@
           "relevance": "issuer_named"
         }
       ],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -14067,7 +14248,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -15668,7 +15849,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -17325,7 +17506,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [],
       "risks": [],
@@ -18892,7 +19073,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [],
       "risks": [],
@@ -20466,7 +20647,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -22048,7 +22229,7 @@
           "relevance": "issuer_named"
         }
       ],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -23683,7 +23864,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -25421,6 +25602,24 @@
       "coverage_notes": [],
       "news": [
         {
+          "evidence_id": "n-3960d1f3d114964c1395",
+          "title": "Nifty Pharma stocks on a high-dose rally! Laurus Labs, Gland Pharma and 6 others rally up to 163%; what’s next in 2027?",
+          "url": "https://www.livemint.com/market/stock-market-news/nifty-pharma-stocks-on-a-high-dose-rally-laurus-labs-gland-pharma-and-6-others-rally-up-to-163-what-s-next-in-2027-11798361026015.html",
+          "date": "2026-12-27",
+          "published_at": "2026-12-27T09:25:14+00:00",
+          "source": "Mint",
+          "source_id": "",
+          "upstream_event_id": "",
+          "event_type": "",
+          "geography": "",
+          "source_kind": "editorial",
+          "official": false,
+          "summary": "Nifty Pharma surged 38.5% in 2026, led by Laurus Labs, Divi’s Laboratories and Gland Pharma. Gains were supported by resilient domestic demand, improving US generics profitability and opportunities from supply-chain shifts and weight-loss drugs.",
+          "scheme_id": "pharma_cdmo",
+          "match_reason": "distinctive issuer name in headline",
+          "relevance": "issuer_named"
+        },
+        {
           "evidence_id": "n-3226df5e389032782d80",
           "title": "Laurus Labs, Sai Life hit new highs in weak market; zoom up to 163% YTD",
           "url": "https://www.business-standard.com/markets/news/laurus-labs-sai-life-hit-new-highs-in-weak-market-zoom-up-to-163-ytd-126122400270_1.html",
@@ -25457,7 +25656,7 @@
           "relevance": "issuer_named"
         }
       ],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -27119,7 +27318,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -28862,7 +29061,7 @@
           "relevance": "issuer_named"
         }
       ],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -30570,7 +30769,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -32218,7 +32417,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -33893,7 +34092,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -35581,7 +35780,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -36317,18 +36516,18 @@
             "interest_expense": 238500000.0,
             "tax": 375700000.0,
             "depreciation": 312500000.0,
-            "observed_on": "2026-12-25",
+            "observed_on": "2026-12-28",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-25",
-              "pat": "2026-12-25",
-              "diluted_eps": "2026-12-25",
-              "ebit": "2026-12-25",
-              "operating_income": "2026-12-25",
-              "gross_profit": "2026-12-25",
-              "interest_expense": "2026-12-25",
-              "tax": "2026-12-25",
-              "depreciation": "2026-12-25"
+              "revenue": "2026-12-28",
+              "pat": "2026-12-28",
+              "diluted_eps": "2026-12-28",
+              "ebit": "2026-12-28",
+              "operating_income": "2026-12-28",
+              "gross_profit": "2026-12-28",
+              "interest_expense": "2026-12-28",
+              "tax": "2026-12-28",
+              "depreciation": "2026-12-28"
             },
             "source_url": "https://finance.yahoo.com/quote/SENORES.NS/financials/",
             "ebitda_margin_pct": null,
@@ -36378,18 +36577,18 @@
             "interest_expense": 203700000.0,
             "tax": 122300000.0,
             "depreciation": 168400000.0,
-            "observed_on": "2026-12-25",
+            "observed_on": "2026-12-28",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-25",
-              "pat": "2026-12-25",
-              "diluted_eps": "2026-12-25",
-              "ebit": "2026-12-25",
-              "operating_income": "2026-12-25",
-              "gross_profit": "2026-12-25",
-              "interest_expense": "2026-12-25",
-              "tax": "2026-12-25",
-              "depreciation": "2026-12-25"
+              "revenue": "2026-12-28",
+              "pat": "2026-12-28",
+              "diluted_eps": "2026-12-28",
+              "ebit": "2026-12-28",
+              "operating_income": "2026-12-28",
+              "gross_profit": "2026-12-28",
+              "interest_expense": "2026-12-28",
+              "tax": "2026-12-28",
+              "depreciation": "2026-12-28"
             },
             "source_url": "https://finance.yahoo.com/quote/SENORES.NS/financials/",
             "ebitda_margin_pct": null,
@@ -36960,18 +37159,18 @@
             "interest_expense": 238500000.0,
             "tax": 375700000.0,
             "depreciation": 312500000.0,
-            "observed_on": "2026-12-25",
+            "observed_on": "2026-12-28",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-25",
-              "pat": "2026-12-25",
-              "diluted_eps": "2026-12-25",
-              "ebit": "2026-12-25",
-              "operating_income": "2026-12-25",
-              "gross_profit": "2026-12-25",
-              "interest_expense": "2026-12-25",
-              "tax": "2026-12-25",
-              "depreciation": "2026-12-25"
+              "revenue": "2026-12-28",
+              "pat": "2026-12-28",
+              "diluted_eps": "2026-12-28",
+              "ebit": "2026-12-28",
+              "operating_income": "2026-12-28",
+              "gross_profit": "2026-12-28",
+              "interest_expense": "2026-12-28",
+              "tax": "2026-12-28",
+              "depreciation": "2026-12-28"
             },
             "source_url": "https://finance.yahoo.com/quote/SENORES.NS/financials/"
           },
@@ -36986,18 +37185,18 @@
             "interest_expense": 203700000.0,
             "tax": 122300000.0,
             "depreciation": 168400000.0,
-            "observed_on": "2026-12-25",
+            "observed_on": "2026-12-28",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-25",
-              "pat": "2026-12-25",
-              "diluted_eps": "2026-12-25",
-              "ebit": "2026-12-25",
-              "operating_income": "2026-12-25",
-              "gross_profit": "2026-12-25",
-              "interest_expense": "2026-12-25",
-              "tax": "2026-12-25",
-              "depreciation": "2026-12-25"
+              "revenue": "2026-12-28",
+              "pat": "2026-12-28",
+              "diluted_eps": "2026-12-28",
+              "ebit": "2026-12-28",
+              "operating_income": "2026-12-28",
+              "gross_profit": "2026-12-28",
+              "interest_expense": "2026-12-28",
+              "tax": "2026-12-28",
+              "depreciation": "2026-12-28"
             },
             "source_url": "https://finance.yahoo.com/quote/SENORES.NS/financials/"
           },
@@ -37244,7 +37443,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -38886,8 +39085,27 @@
       "sector_metrics": [],
       "guidance_disclosures": [],
       "coverage_notes": [],
-      "news": [],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news": [
+        {
+          "evidence_id": "n-3960d1f3d114964c1395",
+          "title": "Nifty Pharma stocks on a high-dose rally! Laurus Labs, Gland Pharma and 6 others rally up to 163%; what’s next in 2027?",
+          "url": "https://www.livemint.com/market/stock-market-news/nifty-pharma-stocks-on-a-high-dose-rally-laurus-labs-gland-pharma-and-6-others-rally-up-to-163-what-s-next-in-2027-11798361026015.html",
+          "date": "2026-12-27",
+          "published_at": "2026-12-27T09:25:14+00:00",
+          "source": "Mint",
+          "source_id": "",
+          "upstream_event_id": "",
+          "event_type": "",
+          "geography": "",
+          "source_kind": "editorial",
+          "official": false,
+          "summary": "Nifty Pharma surged 38.5% in 2026, led by Laurus Labs, Divi’s Laboratories and Gland Pharma. Gains were supported by resilient domestic demand, improving US generics profitability and opportunities from supply-chain shifts and weight-loss drugs.",
+          "scheme_id": "pharma_cdmo",
+          "match_reason": "distinctive issuer name in headline",
+          "relevance": "issuer_named"
+        }
+      ],
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -39629,18 +39847,18 @@
             "interest_expense": 48260000.0,
             "tax": 205210000.0,
             "depreciation": 307430000.0,
-            "observed_on": "2026-12-25",
+            "observed_on": "2026-12-28",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-25",
-              "pat": "2026-12-25",
-              "diluted_eps": "2026-12-25",
-              "ebit": "2026-12-25",
-              "operating_income": "2026-12-25",
-              "gross_profit": "2026-12-25",
-              "interest_expense": "2026-12-25",
-              "tax": "2026-12-25",
-              "depreciation": "2026-12-25"
+              "revenue": "2026-12-28",
+              "pat": "2026-12-28",
+              "diluted_eps": "2026-12-28",
+              "ebit": "2026-12-28",
+              "operating_income": "2026-12-28",
+              "gross_profit": "2026-12-28",
+              "interest_expense": "2026-12-28",
+              "tax": "2026-12-28",
+              "depreciation": "2026-12-28"
             },
             "source_url": "https://finance.yahoo.com/quote/WINDLAS.NS/financials/",
             "ebitda_margin_pct": null,
@@ -39690,18 +39908,18 @@
             "interest_expense": 43820000.0,
             "tax": 187640000.0,
             "depreciation": 279850000.0,
-            "observed_on": "2026-12-25",
+            "observed_on": "2026-12-28",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-25",
-              "pat": "2026-12-25",
-              "diluted_eps": "2026-12-25",
-              "ebit": "2026-12-25",
-              "operating_income": "2026-12-25",
-              "gross_profit": "2026-12-25",
-              "interest_expense": "2026-12-25",
-              "tax": "2026-12-25",
-              "depreciation": "2026-12-25"
+              "revenue": "2026-12-28",
+              "pat": "2026-12-28",
+              "diluted_eps": "2026-12-28",
+              "ebit": "2026-12-28",
+              "operating_income": "2026-12-28",
+              "gross_profit": "2026-12-28",
+              "interest_expense": "2026-12-28",
+              "tax": "2026-12-28",
+              "depreciation": "2026-12-28"
             },
             "source_url": "https://finance.yahoo.com/quote/WINDLAS.NS/financials/",
             "ebitda_margin_pct": null,
@@ -40252,18 +40470,18 @@
             "interest_expense": 48260000.0,
             "tax": 205210000.0,
             "depreciation": 307430000.0,
-            "observed_on": "2026-12-25",
+            "observed_on": "2026-12-28",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-25",
-              "pat": "2026-12-25",
-              "diluted_eps": "2026-12-25",
-              "ebit": "2026-12-25",
-              "operating_income": "2026-12-25",
-              "gross_profit": "2026-12-25",
-              "interest_expense": "2026-12-25",
-              "tax": "2026-12-25",
-              "depreciation": "2026-12-25"
+              "revenue": "2026-12-28",
+              "pat": "2026-12-28",
+              "diluted_eps": "2026-12-28",
+              "ebit": "2026-12-28",
+              "operating_income": "2026-12-28",
+              "gross_profit": "2026-12-28",
+              "interest_expense": "2026-12-28",
+              "tax": "2026-12-28",
+              "depreciation": "2026-12-28"
             },
             "source_url": "https://finance.yahoo.com/quote/WINDLAS.NS/financials/"
           },
@@ -40278,18 +40496,18 @@
             "interest_expense": 43820000.0,
             "tax": 187640000.0,
             "depreciation": 279850000.0,
-            "observed_on": "2026-12-25",
+            "observed_on": "2026-12-28",
             "basis": "source_unspecified",
             "field_observed_on": {
-              "revenue": "2026-12-25",
-              "pat": "2026-12-25",
-              "diluted_eps": "2026-12-25",
-              "ebit": "2026-12-25",
-              "operating_income": "2026-12-25",
-              "gross_profit": "2026-12-25",
-              "interest_expense": "2026-12-25",
-              "tax": "2026-12-25",
-              "depreciation": "2026-12-25"
+              "revenue": "2026-12-28",
+              "pat": "2026-12-28",
+              "diluted_eps": "2026-12-28",
+              "ebit": "2026-12-28",
+              "operating_income": "2026-12-28",
+              "gross_profit": "2026-12-28",
+              "interest_expense": "2026-12-28",
+              "tax": "2026-12-28",
+              "depreciation": "2026-12-28"
             },
             "source_url": "https://finance.yahoo.com/quote/WINDLAS.NS/financials/"
           },
@@ -40536,7 +40754,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -42157,7 +42375,7 @@
       "guidance_disclosures": [],
       "coverage_notes": [],
       "news": [],
-      "news_snapshot_at": "2026-12-25T02:43:08.695514+00:00",
+      "news_snapshot_at": "2026-12-28T02:18:01.369977+00:00",
       "news_status": "PARTIAL",
       "guidance": [
         {
@@ -42384,7 +42602,7 @@
   "total_companies_monitored": 25,
   "market_flows": [],
   "intake": {
-    "generated_at": "2026-12-25T02:43:08.695514+00:00",
+    "generated_at": "2026-12-28T02:18:01.369977+00:00",
     "stale": false,
     "status": "PARTIAL",
     "age_hours": 0.0,
@@ -42402,6 +42620,14 @@
         "source": "BSE announcements (tenders/contracts)"
       },
       {
+        "source": "Financial Express (markets)",
+        "scheme_id": "gobardhan"
+      },
+      {
+        "source": "Financial Express (markets)",
+        "scheme_id": "pharma_cdmo"
+      },
+      {
         "source": "Reuters India Energy & Commodities",
         "scheme_id": "samudra_manthan"
       },
@@ -42411,6 +42637,10 @@
       },
       {
         "source": "Reuters",
+        "scheme_id": "pharma_cdmo"
+      },
+      {
+        "source": "US FDA: What's New Related to Drugs",
         "scheme_id": "pharma_cdmo"
       },
       {
@@ -42444,6 +42674,10 @@
       {
         "source": "coordinator::pharma_cdmo::dgtr_anti_dumping",
         "scheme_id": "pharma_cdmo"
+      },
+      {
+        "source": "coordinator::pharma_cdmo::fe_markets_rss",
+        "scheme_id": "pharma_cdmo"
       }
     ],
     "checked_sources": [
@@ -42453,14 +42687,6 @@
       },
       {
         "source": "Mint",
-        "scheme_id": "pharma_cdmo"
-      },
-      {
-        "source": "Financial Express (markets)",
-        "scheme_id": "gobardhan"
-      },
-      {
-        "source": "Financial Express (markets)",
         "scheme_id": "pharma_cdmo"
       },
       {
@@ -42497,10 +42723,6 @@
       },
       {
         "source": "Express Pharma",
-        "scheme_id": "pharma_cdmo"
-      },
-      {
-        "source": "US FDA: What's New Related to Drugs",
         "scheme_id": "pharma_cdmo"
       },
       {
@@ -42628,23 +42850,19 @@
         "scheme_id": "pharma_cdmo"
       },
       {
-        "source": "coordinator::pharma_cdmo::fe_markets_rss",
-        "scheme_id": "pharma_cdmo"
-      },
-      {
         "source": "coordinator::pharma_cdmo::reuters_healthcare_rss",
         "scheme_id": "pharma_cdmo"
       }
     ]
   },
   "source_health": {
+    "media::https://www.livemint.com/rss/markets": "OK",
     "media::https://www.moneycontrol.com/rss/marketreports.xml": "OK",
     "media::https://energy.economictimes.indiatimes.com/rss/oil-and-gas": "OK",
     "media::https://www.business-standard.com/rss/companies-news.rss": "FAILED",
     "media::https://www.offshore-technology.com/feed/": "OK",
     "media::https://www.business-standard.com/rss/markets-106.rss": "OK",
     "media::https://feeds.reuters.com/reuters/healthNews": "FAILED",
-    "media::https://pharma.economictimes.indiatimes.com/rss/pharma-industry": "OK",
     "media::https://pharma.economictimes.indiatimes.com/rss/regulatory-update": "OK",
     "media::https://bioenergytimes.com/category/all-news/biogas-cbg/feed/": "OK",
     "media::https://cgdindia.net/feed/": "OK",
@@ -42685,16 +42903,18 @@
     "coordinator::pharma_cdmo::et_pharma_rss": "OK",
     "coordinator::pharma_cdmo::mint_markets_rss": "OK",
     "coordinator::pharma_cdmo::bs_pharma_rss": "OK",
-    "coordinator::pharma_cdmo::fe_markets_rss": "OK",
     "coordinator::pharma_cdmo::reuters_healthcare_rss": "OK",
     "NSE block deals": "DEGRADED",
     "BSE bulk deals": "DEGRADED",
     "NSE announcements (tenders/contracts)": "DEGRADED",
     "BSE announcements (tenders/contracts)": "DEGRADED",
+    "Financial Express (markets)": "DEGRADED",
     "Reuters India Energy & Commodities": "DEGRADED",
     "Business Standard Hydrocarbon & Economy": "DEGRADED",
     "Reuters": "DEGRADED",
-    "coordinator::pharma_cdmo::dgtr_anti_dumping": "DEGRADED"
+    "US FDA: What's New Related to Drugs": "DEGRADED",
+    "coordinator::pharma_cdmo::dgtr_anti_dumping": "DEGRADED",
+    "coordinator::pharma_cdmo::fe_markets_rss": "DEGRADED"
   },
   "is_degraded": true
 }
