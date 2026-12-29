@@ -16,6 +16,19 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Require a published Mega Trend snapshot
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          snapshot = json.loads(Path("data/intelligence/latest.json").read_text(encoding="utf-8"))
+          companies = snapshot.get("research_companies")
+          if snapshot.get("schema_version") != "2.0" or not isinstance(companies, dict) or not companies:
+              raise SystemExit("Run 01 Ingestion Pipeline on main and wait for 02 Intelligence Engine to publish a populated version 2.0 snapshot.")
+          print("Mega Trend snapshot present; company records:", len(companies))
+          PY
+
       - name: Check Cloudflare Credentials
         env:
           CF_DEPLOY_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
